@@ -697,7 +697,7 @@
   }
 }
 
-:global(.dark) .projectMarkImage:not([src*="researchie"]) {
+:global(.dark) .projectMarkImage:not([src*="researchie"], [src$="/carbon.svg"]) {
   filter: invert(1);
 }
 

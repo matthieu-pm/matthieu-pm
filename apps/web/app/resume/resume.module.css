@@ -272,7 +272,6 @@ summary.rowHeading:hover {
 
 :global(.dark) .brandLogo:is(
     [src$="/atrium.svg"],
-    [src$="/carbon.svg"],
     [src$="/forge.svg"],
     [src$="/xllence-logo.svg"]
   ) {
