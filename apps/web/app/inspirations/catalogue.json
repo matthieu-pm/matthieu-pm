@@ -730,6 +730,13 @@
         "icon": "/inspirations/catalogues/sketch-icon.webp",
         "name": "Sketch",
         "preview": "/inspirations/catalogues/sketch-preview.webp"
+      },
+      {
+        "description": "Independent app studio behind Gotcha and Combo.",
+        "href": "https://lio.studio/",
+        "icon": "/inspirations/catalogues/lio-studio-icon.webp",
+        "name": "Lio Studio",
+        "preview": "/inspirations/catalogues/lio-studio-preview.webp"
       }
     ],
     "title": "Interface Design"
