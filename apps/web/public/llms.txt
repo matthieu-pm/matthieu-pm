@@ -58,7 +58,7 @@ You can reach me at [**@matthieu\_pm**](<https://x.com/matthieu_pm>) or via ** e
 
 ### Carbon Sans
 
-A variable sans-serif I designed for Carbon. It sets this site.
+Carbon follows the design principles of simplicity, minimalism, and speed.
 
 https://carbonhq.sh/font
 

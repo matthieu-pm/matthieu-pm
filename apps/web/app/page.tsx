@@ -236,7 +236,10 @@ export default function Page() {
           >
             <div>
               <h3>Carbon Sans</h3>
-              <p>A variable sans-serif I designed for Carbon. It sets this site.</p>
+              <p>
+                Carbon follows the design principles of simplicity, minimalism,
+                and speed.
+              </p>
             </div>
           </a>
         </div>
