@@ -51,7 +51,7 @@ Give each gap one owner. Related text belongs close together; new sections need 
 - Never use full uppercase as a visual style. Do not use CSS capitalization to force text into uppercase.
 - Keep conventional acronyms and initialisms uppercase when that is their correct spelling, such as UI, UX, AI, CTA, SEO, API, A/B, and 404. Preserve proper product names and literal code.
 - Create hierarchy with font weight, spacing, color, and necessary borders rather than capitalization or excessive letter spacing.
-- Use the installed Geist Sans through `--font-sans`. Keep route-specific monospace setup for code and technical values; do not introduce a second body font.
+- Use Carbon Sans (local variable font in `apps/web/app/fonts`) through `--font-sans`. Keep route-specific monospace setup for code and technical values; do not introduce a second body font.
 - Use concrete nouns and active verbs. Explain what a project does before describing how impressive it is. Avoid hype, unsupported outcomes, and em dashes in newly authored prose.
 - Preserve qualifications, units, sources, and uncertainty when rewriting educational content. A rewrite should improve expression without changing the claim.
 

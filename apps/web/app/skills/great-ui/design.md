@@ -20,7 +20,7 @@ The demos carry the argument. Keep explanatory text close to its example and avo
 | --- | --- |
 | Canvas / ink / muted prose | `#fcfcfc` / `#1f1f1f` / `#6b6b6b` |
 | Page padding | 64px vertically, 24px horizontally on desktop |
-| Body | Geist Sans, 16px/1.5 |
+| Body | Carbon Sans, 16px/1.5 |
 | Page title | 36px, weight 500, line height 1.2 |
 | Lead | 24px/1.4, up to 570px wide |
 | Header controls | 36px circles, neutral fill, subtle press response |

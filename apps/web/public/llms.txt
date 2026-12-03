@@ -1,6 +1,6 @@
 # Matthieu Duchatellier — Full website content
 
-> Complete text of the 14 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
+> Complete text of the 15 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
 
 External project websites are linked rather than mirrored. The project descriptions explain their technology, architecture, features, and product decisions from the local project sources. Interactive examples are represented by their initial text and accompanying explanations.
 
@@ -15,6 +15,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 ## Contents
 
 - [Matthieu Duchatellier](https://matthieu.pm)
+- [Résumé · Matthieu Duchatellier](https://matthieu.pm/resume)
 - [Building, day by day](https://matthieu.pm/archive/building-day-by-day)
 - [HomeView — a home display concept](https://matthieu.pm/archive/homeview)
 - [My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations)
@@ -40,20 +41,26 @@ Source: https://matthieu.pm
 
 Product Manager · Design Engineer
 
-I love building AI products. Making my own, like Forge and Carbon, has taught me a lot about engineering, and it’s changed how I approach product and design. Currently, I'm pursuing a Product Management & UX Design MSc at SKEMA & POLIMI.
+I love building AI products. Making my own, like Forge and Carbon, has taught me a lot about engineering, and it’s changed how I approach product and design. Currently, I'm pursuing a Product Management & UX Design MSc at  SKEMA & POLIMI.
 
 Previously, I co-founded Wondertale, a design studio I ran for two and a half years, and worked on growth and product design at [**Avico**](<https://www.avico.com/en/>) and [**Xllence**](<https://www.xllence.fr/fr/>). I’m open to a Product Manager or Design Engineer role starting June 2027.
 
-You can reach me at [**@matthieu\_pm**](<https://x.com/matthieu_pm>) or via ** email  mattduchatellier@gmail.com ** and explore my code on [**GitLab**](<https://gitlab.com/wondertale-dev>).
+You can reach me at [**@matthieu\_pm**](<https://x.com/matthieu_pm>) or via ** email  mattduchatellier@gmail.com ** and explore my code on [**GitLab**](<https://gitlab.com/wondertale-dev>) / [**GitHub**](<https://github.com/matthieu-pm>).
 
 ## Tools and apps I built
 
 -   [**My collection** ~ Curated lists of tools and inspiring designs](<https://matthieu.pm/inspirations>)
--   [**Atlas** ~ Prepare your exams with AI-powered MCQs](<https://atlasapp.fr/>)
 -   [**Atrium** ~ Revenue teams meet agentic CRM workflows](<https://atriumcrm.com/>)
 -   [**Carbon** ~ A desktop home for your coding agents](<https://carbonhq.sh/>)
 -   [**Forge** ~ An agentic issue tracking workspace](<https://forgenow.tech/>)
--   [**Researchie** ~ Agentic research forms](<https://survey.matthieu-pm.chatgpt.site/>)
+
+## Typeface
+
+### Carbon Sans
+
+A variable sans-serif I designed for Carbon. It sets this site.
+
+https://carbonhq.sh/font
 
 ## Skills for agents
 
@@ -89,6 +96,120 @@ https://matthieu.pm/archive/building-day-by-day
 
 ---
 
+# Résumé · Matthieu Duchatellier
+
+Source: https://matthieu.pm/resume
+
+[Back](<https://matthieu.pm/>)
+
+[Download PDF](<https://matthieu.pm/english-resume-matthieu-duchatellier.pdf>)
+
+# Matthieu Duchatellier
+
+Product Manager · Design Engineer
+
+I build AI products and work across product management, UX design, and growth.
+I’m open to Product Manager and Design Engineer roles starting June 2027.
+
+[Email](<mailto:matthieu.duchatellier@gmail.com>) [LinkedIn](<https://www.linkedin.com/in/matthieu-duchatellier/>) [GitHub](<https://github.com/matthieu-pm>)
+
+## Experience
+
+ Wondertale  Oct 2024 – Dec 2026  Co-founder · Product Designer  Product Design  Client Delivery  UX Research
+
+-   Helped clients bring in $3M in revenue and funding through websites and app prototypes.
+-   Conducted user research that informed changes and helped lift overall NPS by 2.4 points.
+-   Partnered with clients’ product, marketing, and engineering teams on design and delivery.
+
+ Xllence  Sep 2024 – Aug 2025  Product Marketing Manager · Work-study  Growth  SEO  Automation  UX Research
+
+-   Led an SEO content initiative across subsidiaries, growing traffic by 210% on average.
+-   Turned recurring marketing tasks into reusable Zapier workflows, saving four hours a week.
+-   Designed an AI-assisted workflow for drafting and scheduling blog posts, saving six hours a week.
+
+ Avico  May 2023 – Sep 2024  Marketing Manager · Internship & work-study  Content Strategy  Social Analytics  Web Design
+
+-   Grew Avico’s LinkedIn following by 12% and generated 240,000 impressions for Privajet.
+-   Led visual identity and website design for the launch of the Ernestine subsidiary.
+
+ LDV Esport  Sep 2021 – Sep 2024  Head Coach · Volunteer  Coaching  Recruitment  Leadership
+
+-   Won three university championships with the League of Legends team from 2022 to 2024.
+-   Led player recruitment and coaching for the League of Legends division.
+
+## Selected projects
+
+ My collection  Curated lists of tools and inspiring designs  Bun  Next.js  Model Context Protocol
+
+-   Organizes curated design references, development tools, and resources by what they help people do.
+-   Makes the same collection browseable on the web and searchable through MCP.
+
+[Visit My collection](<https://matthieu.pm/inspirations>)
+
+ Atrium  Revenue teams meet agentic CRM workflows  TypeScript  oRPC  Next.js
+
+-   Brings company records, contacts, deals, enrichment, and follow-up into a shared CRM.
+-   Connects an AI assistant to CRM records and actions so teams can move from account context to their next step.
+
+[Visit Atrium](<https://atriumcrm.com/>)
+
+ Carbon  A desktop home for your coding agents  Rust  TypeScript  Tauri
+
+-   Runs Codex, Claude Code, and other coding agents in parallel on a Mac or remote server.
+-   Starts sessions from GitHub or Linear issues, with built-in browser testing and PR review.
+-   Pairs a design canvas with agent chat for sketching screens and sending pinned feedback.
+
+[Visit Carbon](<https://carbonhq.sh/>)
+
+ Forge  An agentic issue tracking workspace  TanStack Start  Neon Postgres  TypeScript
+
+-   Connects issue tracking, team planning, documents, and coding agents in one workspace.
+-   Keeps agent work tied to the source issue so teammates can review the result in context.
+
+[Visit Forge](<https://forgenow.tech/>)
+
+## My stack
+
+-   [![Figma](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fe1cf82f97ffa8593.png&w=48&q=75>)](<https://figma.com/>)
+-   [![Aside browser](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fstack%2Faside-icon.webp&w=48&q=75>)](<https://aside.com/>)
+-   [![Clay](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fstack%2Fclay-icon.webp&w=48&q=75>)](<https://www.clay.com/>)
+-   [![Attio](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fstack%2Fattio-icon.webp&w=48&q=75>)](<https://attio.com/>)
+-   [![Maze](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fstack%2Fmaze-icon.webp&w=48&q=75>)](<https://maze.co/>)
+-   [![PostHog](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fcatalogues%2Fa89cad4732e4b335.webp&w=48&q=75>)](<https://posthog.com/>)
+-   [![Linear](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fcatalogues%2F92dcbfdb72dbe69a.webp&w=48&q=75>)](<https://linear.app/>)
+-   [![Codex](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fstack%2Fcodex-app-icon.webp&w=48&q=75>)](<https://openai.com/codex/>)
+-   [![Ghostty](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fcatalogues%2Fd8538581ec62ff73.webp&w=48&q=75>)](<https://ghostty.org/>)
+-   [![GitHub](<https://matthieu.pm/logos/github.svg>)](<https://github.com/>)
+-   [![Bun](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fcatalogues%2Fbun-icon.webp&w=48&q=75>)](<https://bun.com/>)
+-   [![TypeScript](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fstack%2Ftypescript-icon.webp&w=48&q=75>)](<https://www.typescriptlang.org/>)
+-   [![Rust](<https://matthieu.pm/logos/technologies/rust.svg>)](<https://rust-lang.org/>)
+-   [![Tauri](<https://matthieu.pm/logos/technologies/tauri.svg>)](<https://tauri.app/>)
+-   [![React](<https://matthieu.pm/logos/technologies/react.svg>)](<https://react.dev/>)
+-   [![Next.js](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fstack%2Fnextjs-icon.webp&w=48&q=75>)](<https://nextjs.org/>)
+-   [![TanStack](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fstack%2Ftanstack-icon.webp&w=48&q=75>)](<https://tanstack.com/>)
+-   [![shadcn/ui](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fcatalogues%2F761852f20838893c.webp&w=48&q=75>)](<https://ui.shadcn.com/>)
+-   [![NeonDB](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fcatalogues%2Fneon-icon.webp&w=48&q=75>)](<https://neon.com/>)
+-   [![Convex](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fcatalogues%2Fconvex-icon.webp&w=48&q=75>)](<https://www.convex.dev/>)
+-   [![Vercel](<https://matthieu.pm/_next/image?url=%2Finspirations%2Fcatalogues%2F3c9d62d486a541a4.webp&w=48&q=75>)](<https://vercel.com/>)
+-   [![Notion](<https://matthieu.pm/logos/notion.svg>)](<https://www.notion.com/>)
+
+## Education
+
+ SKEMA Business School × Politecnico di Milano  2025 – 2027  MSc Product Management & UX Design
+
+ SKEMA Business School × Soochow University  2025 – 2027  DESMI · Specialized Degree in International Management
+
+ IIM Digital School  2021 – 2024  Bachelor’s in Digital Project Management
+
+### Certifications
+
+-    AI Product Management  IBM via Coursera 2025
+-    Design Thinking  Dthinking Academy 2022
+
+[Download résumé](<https://matthieu.pm/english-resume-matthieu-duchatellier.pdf>)[Back to top](<https://matthieu.pm/resume#top>)
+
+---
+
 # Building, day by day
 
 Source: https://matthieu.pm/archive/building-day-by-day
@@ -105,7 +226,7 @@ My GitLab activity as an interactive skyline. Switch between the calendar and 3D
 
 [GitLab](<https://gitlab.com/wondertale-dev>)
 
-###  1,807  contributions in the last year
+###  1,834  contributions in the last year
 
  Drag to orbit · double-click to reset
 
@@ -196,12 +317,14 @@ A collection of inspiring interfaces, component libraries, AI tools, and resourc
 - [Figma](<https://figma.com/>): Collaborative interface design and prototyping platform.
 - [tldraw](<https://tldraw.com/>): Infinite whiteboard and canvas SDK.
 - [Aside browser](<https://aside.com/>): A browser with an AI assistant for working across websites.
+- [Clay](<https://www.clay.com/>): Data enrichment and workflow automation for go-to-market teams.
+- [Attio](<https://attio.com/>): A CRM for managing customer relationships and revenue workflows.
 - [Maze](<https://maze.co/>): User research and usability testing platform.
 - [PostHog](<https://posthog.com/>): Product analytics, session replay, and experimentation tools.
 - [Linear](<https://linear.app/>): Project management software setting speed standards.
 - [Codex](<https://openai.com/codex/>): OpenAI coding agent for building, debugging, and reviewing code.
 - [Ghostty](<https://ghostty.org/>): Fast GPU-accelerated terminal emulator for developers.
-- [GitLab](<https://about.gitlab.com/>): Git repositories, code review, and continuous integration.
+- [GitHub](<https://github.com/>): Git repositories, code review, and continuous integration.
 - [Bun](<https://bun.com/>): JavaScript runtime, package manager, bundler, and test runner.
 - [TypeScript](<https://www.typescriptlang.org/>): JavaScript with syntax for types.
 - [Rust](<https://rust-lang.org/>): A programming language for reliable and efficient software.
@@ -327,6 +450,7 @@ Interface design canvases, tokens, and layout systems.
 - [UI Playbook](<https://uiplaybook.dev/>): Guide to common UI component states.
 - [Dessn](<https://www.dessn.com/>): Collaborative design canvas built from your production codebase.
 - [Sketch](<https://www.sketch.com/>): Mac design workspace for interfaces, prototypes, and collaboration.
+- [Lio Studio](<https://lio.studio/>): Independent app studio behind Gotcha and Combo.
 
 ## Reading
 
@@ -382,12 +506,14 @@ A collection of inspiring interfaces, component libraries, AI tools, and resourc
 - [Figma](<https://figma.com/>): Collaborative interface design and prototyping platform.
 - [tldraw](<https://tldraw.com/>): Infinite whiteboard and canvas SDK.
 - [Aside browser](<https://aside.com/>): A browser with an AI assistant for working across websites.
+- [Clay](<https://www.clay.com/>): Data enrichment and workflow automation for go-to-market teams.
+- [Attio](<https://attio.com/>): A CRM for managing customer relationships and revenue workflows.
 - [Maze](<https://maze.co/>): User research and usability testing platform.
 - [PostHog](<https://posthog.com/>): Product analytics, session replay, and experimentation tools.
 - [Linear](<https://linear.app/>): Project management software setting speed standards.
 - [Codex](<https://openai.com/codex/>): OpenAI coding agent for building, debugging, and reviewing code.
 - [Ghostty](<https://ghostty.org/>): Fast GPU-accelerated terminal emulator for developers.
-- [GitLab](<https://about.gitlab.com/>): Git repositories, code review, and continuous integration.
+- [GitHub](<https://github.com/>): Git repositories, code review, and continuous integration.
 - [Bun](<https://bun.com/>): JavaScript runtime, package manager, bundler, and test runner.
 - [TypeScript](<https://www.typescriptlang.org/>): JavaScript with syntax for types.
 - [Rust](<https://rust-lang.org/>): A programming language for reliable and efficient software.
@@ -563,12 +689,14 @@ A collection of inspiring interfaces, component libraries, AI tools, and resourc
 - [Figma](<https://figma.com/>): Collaborative interface design and prototyping platform.
 - [tldraw](<https://tldraw.com/>): Infinite whiteboard and canvas SDK.
 - [Aside browser](<https://aside.com/>): A browser with an AI assistant for working across websites.
+- [Clay](<https://www.clay.com/>): Data enrichment and workflow automation for go-to-market teams.
+- [Attio](<https://attio.com/>): A CRM for managing customer relationships and revenue workflows.
 - [Maze](<https://maze.co/>): User research and usability testing platform.
 - [PostHog](<https://posthog.com/>): Product analytics, session replay, and experimentation tools.
 - [Linear](<https://linear.app/>): Project management software setting speed standards.
 - [Codex](<https://openai.com/codex/>): OpenAI coding agent for building, debugging, and reviewing code.
 - [Ghostty](<https://ghostty.org/>): Fast GPU-accelerated terminal emulator for developers.
-- [GitLab](<https://about.gitlab.com/>): Git repositories, code review, and continuous integration.
+- [GitHub](<https://github.com/>): Git repositories, code review, and continuous integration.
 - [Bun](<https://bun.com/>): JavaScript runtime, package manager, bundler, and test runner.
 - [TypeScript](<https://www.typescriptlang.org/>): JavaScript with syntax for types.
 - [Rust](<https://rust-lang.org/>): A programming language for reliable and efficient software.
@@ -716,12 +844,14 @@ A collection of inspiring interfaces, component libraries, AI tools, and resourc
 - [Figma](<https://figma.com/>): Collaborative interface design and prototyping platform.
 - [tldraw](<https://tldraw.com/>): Infinite whiteboard and canvas SDK.
 - [Aside browser](<https://aside.com/>): A browser with an AI assistant for working across websites.
+- [Clay](<https://www.clay.com/>): Data enrichment and workflow automation for go-to-market teams.
+- [Attio](<https://attio.com/>): A CRM for managing customer relationships and revenue workflows.
 - [Maze](<https://maze.co/>): User research and usability testing platform.
 - [PostHog](<https://posthog.com/>): Product analytics, session replay, and experimentation tools.
 - [Linear](<https://linear.app/>): Project management software setting speed standards.
 - [Codex](<https://openai.com/codex/>): OpenAI coding agent for building, debugging, and reviewing code.
 - [Ghostty](<https://ghostty.org/>): Fast GPU-accelerated terminal emulator for developers.
-- [GitLab](<https://about.gitlab.com/>): Git repositories, code review, and continuous integration.
+- [GitHub](<https://github.com/>): Git repositories, code review, and continuous integration.
 - [Bun](<https://bun.com/>): JavaScript runtime, package manager, bundler, and test runner.
 - [TypeScript](<https://www.typescriptlang.org/>): JavaScript with syntax for types.
 - [Rust](<https://rust-lang.org/>): A programming language for reliable and efficient software.
@@ -848,12 +978,14 @@ A collection of inspiring interfaces, component libraries, AI tools, and resourc
 - [Figma](<https://figma.com/>): Collaborative interface design and prototyping platform.
 - [tldraw](<https://tldraw.com/>): Infinite whiteboard and canvas SDK.
 - [Aside browser](<https://aside.com/>): A browser with an AI assistant for working across websites.
+- [Clay](<https://www.clay.com/>): Data enrichment and workflow automation for go-to-market teams.
+- [Attio](<https://attio.com/>): A CRM for managing customer relationships and revenue workflows.
 - [Maze](<https://maze.co/>): User research and usability testing platform.
 - [PostHog](<https://posthog.com/>): Product analytics, session replay, and experimentation tools.
 - [Linear](<https://linear.app/>): Project management software setting speed standards.
 - [Codex](<https://openai.com/codex/>): OpenAI coding agent for building, debugging, and reviewing code.
 - [Ghostty](<https://ghostty.org/>): Fast GPU-accelerated terminal emulator for developers.
-- [GitLab](<https://about.gitlab.com/>): Git repositories, code review, and continuous integration.
+- [GitHub](<https://github.com/>): Git repositories, code review, and continuous integration.
 - [Bun](<https://bun.com/>): JavaScript runtime, package manager, bundler, and test runner.
 - [TypeScript](<https://www.typescriptlang.org/>): JavaScript with syntax for types.
 - [Rust](<https://rust-lang.org/>): A programming language for reliable and efficient software.
@@ -980,12 +1112,14 @@ A collection of inspiring interfaces, component libraries, AI tools, and resourc
 - [Figma](<https://figma.com/>): Collaborative interface design and prototyping platform.
 - [tldraw](<https://tldraw.com/>): Infinite whiteboard and canvas SDK.
 - [Aside browser](<https://aside.com/>): A browser with an AI assistant for working across websites.
+- [Clay](<https://www.clay.com/>): Data enrichment and workflow automation for go-to-market teams.
+- [Attio](<https://attio.com/>): A CRM for managing customer relationships and revenue workflows.
 - [Maze](<https://maze.co/>): User research and usability testing platform.
 - [PostHog](<https://posthog.com/>): Product analytics, session replay, and experimentation tools.
 - [Linear](<https://linear.app/>): Project management software setting speed standards.
 - [Codex](<https://openai.com/codex/>): OpenAI coding agent for building, debugging, and reviewing code.
 - [Ghostty](<https://ghostty.org/>): Fast GPU-accelerated terminal emulator for developers.
-- [GitLab](<https://about.gitlab.com/>): Git repositories, code review, and continuous integration.
+- [GitHub](<https://github.com/>): Git repositories, code review, and continuous integration.
 - [Bun](<https://bun.com/>): JavaScript runtime, package manager, bundler, and test runner.
 - [TypeScript](<https://www.typescriptlang.org/>): JavaScript with syntax for types.
 - [Rust](<https://rust-lang.org/>): A programming language for reliable and efficient software.
@@ -1815,7 +1949,7 @@ My collection is a curated directory for designers, product builders, and design
 
 ### Technology and architecture
 
-The collection lives inside the matthieu.pm Bun and Turborepo monorepo. The web application uses Next.js 16 App Router, React 19, TypeScript, CSS Modules, shared UI components, and Geist typography, and is hosted on Vercel. Resource records are maintained in local JSON catalogues and assembled by a typed catalogue module. Each record carries a name, description, destination, and optional icon and preview. Navigation and counts derive from this data. A persistent client-side shell manages browsing controls and dialogs across category routes; local preferences keep view and sound choices consistent.
+The collection lives inside the matthieu.pm Bun and Turborepo monorepo. The web application uses Next.js 16 App Router, React 19, TypeScript, CSS Modules, shared UI components, and Carbon Sans typography, and is hosted on Vercel. Resource records are maintained in local JSON catalogues and assembled by a typed catalogue module. Each record carries a name, description, destination, and optional icon and preview. Navigation and counts derive from this data. A persistent client-side shell manages browsing controls and dialogs across category routes; local preferences keep view and sound choices consistent.
 
 The same catalogue data feeds the public read-only MCP server. Its collection search supports keywords, categories, pagination, and original source links. Separate tools search and read published writing and skill guides. WebMCP exposes those read operations and bounded site navigation to compatible browsers. Markdown content negotiation and the LLM text exports provide additional text interfaces. These adapters reuse the site's data and published-content list rather than maintaining a separate catalogue. The collection does not need a user-account system or application database.
 

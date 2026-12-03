@@ -28,7 +28,7 @@ Teach guidance through concrete interface examples in `ux-writing-examples.tsx`:
 | --- | --- |
 | Canvas / primary / secondary | `#fcfcfc` / `#1f1f1f` / `#6b6b6b` |
 | Rule / surface | `#e3e3e0` / `#f6f6f4` |
-| Body | Geist Sans, 16px/1.5 |
+| Body | Carbon Sans, 16px/1.5 |
 | Title | `clamp(38px, 8vw, 58px)`, weight 500, line height 1.02 |
 | Lead | 21px/1.45, maximum width 590px |
 | Section heading | 23px/1.3, weight 500 |
