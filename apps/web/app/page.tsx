@@ -225,6 +225,23 @@ export default function Page() {
         </ul>
       </section>
 
+      <section className={styles.section} aria-labelledby="typeface-title">
+        <h2 id="typeface-title">Typeface</h2>
+        <div className={styles.rowList}>
+          <a
+            href="https://carbonhq.sh/font"
+            className={`${styles.detailRow} ${styles.skillLink}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div>
+              <h3>Carbon Sans</h3>
+              <p>A variable sans-serif I designed for Carbon. It sets this site.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
       <section className={styles.section} aria-labelledby="capabilities-title">
         <h2 id="capabilities-title">Skills for agents</h2>
         <div className={styles.rowList}>

@@ -16,7 +16,7 @@ Follow with the Before/After demonstration and the supporting decision material,
 
 ## Visual baseline
 
-- Canvas `#fcfcfc`, ink `#1f1f1f`, secondary prose `#6b6b6b`; Geist Sans at 16px/1.5.
+- Canvas `#fcfcfc`, ink `#1f1f1f`, secondary prose `#6b6b6b`; Carbon Sans at 16px/1.5.
 - Desktop page padding is 64px vertically and 24px horizontally; content is at most 644px wide.
 - The title is 36px/1.2 at weight 500; the lead is 24px/1.4 with a 570px maximum measure.
 - Neutral 36px circular header controls, inset installation surfaces, fine borders, and restrained shadows connect it to Great UI and the portfolio.

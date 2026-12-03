@@ -30,7 +30,7 @@ Values are scoped to `.page` in `inspirations.module.css`.
 | Surface / `--surface` | `#fff` | `#0d0d0d` |
 | Accent / `--accent` | `#477f91` | `#73bdd8` |
 
-The base type is Geist Sans at 13px/1.4, the wordmark is 18px, and the shared item radius is 10px. This is a dense directory; preserve compact scanning without shrinking descriptions further. Reuse selected-row and navigation surfaces. Keep a clear distinction between selection, hover, and keyboard focus.
+The base type is Carbon Sans at 13px/1.4, the wordmark is 18px, and the shared item radius is 10px. This is a dense directory; preserve compact scanning without shrinking descriptions further. Reuse selected-row and navigation surfaces. Keep a clear distinction between selection, hover, and keyboard focus.
 
 Existing uppercase kicker styling is a legacy discrepancy with the root sentence-case rule. Do not reproduce it in new content; resolve it when that component is in scope.
 
