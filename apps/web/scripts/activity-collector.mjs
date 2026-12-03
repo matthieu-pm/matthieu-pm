@@ -13,7 +13,7 @@ import {
   writeFile,
 } from "node:fs/promises"
 import { homedir } from "node:os"
-import { dirname, join, resolve } from "node:path"
+import { join, resolve } from "node:path"
 import process from "node:process"
 import { createInterface } from "node:readline"
 import { DatabaseSync } from "node:sqlite"
@@ -21,34 +21,40 @@ import { fileURLToPath } from "node:url"
 import { parseEnv, promisify } from "node:util"
 import ts from "typescript"
 import { activityDetailsSchema } from "../lib/activity-details.ts"
+import { getActivityStorage } from "../lib/activity-r2.ts"
 
 const run = promisify(execFile)
 
-export async function uploadEnvironment(envFile, env = process.env) {
-  let token = env.BLOB_READ_WRITE_TOKEN
-  if (!token) {
-    try {
-      token = parseEnv(await readFile(envFile, "utf8")).BLOB_READ_WRITE_TOKEN
-    } catch (error) {
-      if (error.code !== "ENOENT") throw error
-    }
+export async function uploadStorage(envFile, env = process.env) {
+  let settings = {}
+  try {
+    settings = parseEnv(await readFile(envFile, "utf8"))
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error
   }
-  if (!token)
+  const storage = getActivityStorage({ ...settings, ...env })
+  if (!storage)
     throw new Error(
-      "Activity uploads require BLOB_READ_WRITE_TOKEN in the environment or project .env.local"
+      `Activity uploads require ACTIVITY_R2_ENDPOINT, ACTIVITY_R2_BUCKET, ACTIVITY_R2_ACCESS_KEY_ID, and ACTIVITY_R2_SECRET_ACCESS_KEY in the environment or ${envFile}`
     )
-  // A process-level RW token prevents the CLI from selecting expired .env.local OIDC credentials.
-  return {
-    ...env,
-    BLOB_READ_WRITE_TOKEN: token,
-    VERCEL_OIDC_TOKEN: "",
-    BLOB_STORE_ID: "",
-  }
+  return storage
+}
+
+export async function publishActivitySnapshot(storage, body) {
+  const request = await storage.client.sign(storage.url, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body,
+  })
+  const response = await fetch(request, {
+    redirect: "error",
+    signal: AbortSignal.timeout(60000),
+  })
+  if (!response.ok)
+    throw new Error(`R2 activity upload failed with HTTP ${response.status}`)
 }
 
 const home = homedir()
-const webRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..")
-const projectRoot = resolve(webRoot, "../..")
 const stateRoot =
   process.env.ACTIVITY_STATE_DIR || join(home, ".local/share/matthieu-activity")
 const ignored = new Set([
@@ -541,41 +547,23 @@ async function main() {
       ai.push(result)
     }
     const snapshot = activityDetailsSchema.parse(aggregate(commits, ai))
-    const hash = createHash("sha256")
-      .update(JSON.stringify(snapshot.weeks))
-      .digest("hex")
+    const body = JSON.stringify(snapshot) + "\n"
     const outputPath = join(stateRoot, "activity-details.json")
-    await writeFile(outputPath, JSON.stringify(snapshot) + "\n", {
+    await writeFile(outputPath, body, {
       mode: 0o600,
     })
-    if (process.argv.includes("--publish") && hash !== cache.uploadedHash) {
-      await run(
-        process.env.ACTIVITY_VERCEL_BIN || join(home, ".bun/bin/vercel"),
-        [
-          "blob",
-          "put",
-          outputPath,
-          "--access",
-          "public",
-          "--pathname",
-          "activity/details.json",
-          "--force",
-          "--cache-control-max-age",
-          "60",
-          "--content-type",
-          "application/json",
-          "--scope",
-          "matthieu-pm",
-        ],
-        {
-          cwd: projectRoot,
-          env: await uploadEnvironment(join(projectRoot, ".env.local")),
-          timeout: 60000,
-          maxBuffer: 1024 * 1024,
-        }
-      )
-      cache.uploadedHash = hash
-      console.log("Published weekly activity totals.")
+    if (process.argv.includes("--publish")) {
+      const storage = await uploadStorage(join(stateRoot, "r2.env"))
+      const hash = createHash("sha256")
+        .update(storage.url.href)
+        .update("\n")
+        .update(JSON.stringify(snapshot.weeks))
+        .digest("hex")
+      if (hash !== cache.uploadedHash) {
+        await publishActivitySnapshot(storage, body)
+        cache.uploadedHash = hash
+        console.log("Published weekly activity totals to R2.")
+      }
     }
     await writeFile(
       join(stateRoot, "cache.next.json"),

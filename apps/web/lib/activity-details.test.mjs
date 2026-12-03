@@ -38,14 +38,30 @@ test("accepts aggregate totals and rejects extra fields and invalid counts", () 
     assert.equal(activityDetailsSchema.safeParse(invalid).success, false)
 })
 
-test("serves a validated week without caching and handles missing or malformed exports", async () => {
+test("serves a week from private R2 without caching and handles unavailable exports", async () => {
   const previousFetch = globalThis.fetch
-  const previousUrl = process.env.ACTIVITY_DETAILS_URL
-  process.env.ACTIVITY_DETAILS_URL =
-    "https://test.public.blob.vercel-storage.com/activity/details.json"
+  const settings = {
+    ACTIVITY_R2_ENDPOINT: "https://example.r2.cloudflarestorage.com",
+    ACTIVITY_R2_BUCKET: "portfolio",
+    ACTIVITY_R2_ACCESS_KEY_ID: "read-key",
+    ACTIVITY_R2_SECRET_ACCESS_KEY: "read-secret",
+  }
+  const previousSettings = Object.fromEntries(
+    Object.keys(settings).map((name) => [name, process.env[name]])
+  )
+  Object.assign(process.env, settings)
   try {
-    globalThis.fetch = async (_url, options) => {
+    globalThis.fetch = async (request, options) => {
+      assert.equal(request.method, "GET")
+      assert.equal(
+        request.url,
+        `${settings.ACTIVITY_R2_ENDPOINT}/portfolio/activity/details.json`
+      )
       assert.equal(options.cache, "no-store")
+      assert.match(
+        request.headers.get("Authorization"),
+        /Credential=read-key\/\d{8}\/auto\/s3\/aws4_request/
+      )
       return Response.json(snapshot)
     }
     const response = await GET(
@@ -89,7 +105,9 @@ test("serves a validated week without caching and handles missing or malformed e
     )
   } finally {
     globalThis.fetch = previousFetch
-    if (previousUrl === undefined) delete process.env.ACTIVITY_DETAILS_URL
-    else process.env.ACTIVITY_DETAILS_URL = previousUrl
+    for (const [name, value] of Object.entries(previousSettings)) {
+      if (value === undefined) delete process.env[name]
+      else process.env[name] = value
+    }
   }
 })
