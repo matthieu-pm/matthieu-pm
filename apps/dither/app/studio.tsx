@@ -1,7 +1,14 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useReducer, useRef, useState } from "react"
 import { presets, type DitherOptions } from "../lib/dither"
+import {
+  acceptedTypes,
+  canExport,
+  initialStudioState,
+  studioReducer,
+  validateUpload,
+} from "../lib/studio-state"
 
 const endpoint = "https://dither.matthieu.pm/mcp"
 const config = JSON.stringify(
@@ -78,8 +85,11 @@ export function Studio() {
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
   const [maxWidth, setMaxWidth] = useState(2048)
   const [compare, setCompare] = useState(false)
-  const [busy, setBusy] = useState(true)
-  const [error, setError] = useState("")
+  const [status, dispatch] = useReducer(
+    studioReducer<ImageData>,
+    undefined,
+    initialStudioState<ImageData>
+  )
   const [dragging, setDragging] = useState(false)
   const [copyState, setCopyState] = useState("")
   const [upload, setUpload] = useState<File | null>(null)
@@ -87,7 +97,6 @@ export function Studio() {
   const fileInput = useRef<HTMLInputElement>(null)
   const worker = useRef<Worker | null>(null)
   const source = useRef<ImageData | null>(null)
-  const rendered = useRef<ImageData | null>(null)
   const renderId = useRef(0)
   const loadingId = useRef(0)
   const compareRef = useRef(false)
@@ -119,8 +128,7 @@ export function Studio() {
     ) => {
       if (event.data.id !== renderId.current) return
       if (event.data.error) {
-        setError(event.data.error)
-        setBusy(false)
+        dispatch({ type: "failed", message: event.data.error })
         return
       }
       const image = new ImageData(
@@ -128,13 +136,14 @@ export function Studio() {
         event.data.width,
         event.data.height
       )
-      rendered.current = image
+      dispatch({ type: "rendered", output: image })
       if (!compareRef.current) paint(image)
-      setBusy(false)
     }
     renderer.onerror = () => {
-      setError("The renderer could not start. Reload the page to try again.")
-      setBusy(false)
+      dispatch({
+        type: "failed",
+        message: "The renderer could not start. Reload the page to try again.",
+      })
     }
     return () => {
       renderer.terminate()
@@ -147,8 +156,7 @@ export function Studio() {
     const id = ++loadingId.current
     // Invalidate any render from the previous source before decoding a new one.
     ++renderId.current
-    setBusy(true)
-    setError("")
+    dispatch({ type: "load" })
     const controller = new AbortController()
     async function load() {
       let bitmap: ImageBitmap | undefined
@@ -180,7 +188,7 @@ export function Studio() {
         const pixels = context.getImageData(0, 0, width, height)
         if (cancelled || id !== loadingId.current) return
         source.current = pixels
-        rendered.current = null
+        dispatch({ type: "sourceReady" })
         setDimensions({ width, height })
         setCompare(false)
         compareRef.current = false
@@ -198,12 +206,13 @@ export function Studio() {
         })
       } catch (e) {
         if (cancelled) return
-        setError(
-          e instanceof Error
-            ? e.message
-            : "Could not open this image. Try a PNG, JPEG, WebP or AVIF."
-        )
-        setBusy(false)
+        dispatch({
+          type: "failed",
+          message:
+            e instanceof Error
+              ? e.message
+              : "Could not open this image. Try a PNG, JPEG, WebP or AVIF.",
+        })
       } finally {
         bitmap?.close()
       }
@@ -220,7 +229,7 @@ export function Studio() {
     optionsRef.current = options
     if (!source.current) return
     const id = ++renderId.current
-    setBusy(true)
+    dispatch({ type: "render" })
     const timeout = setTimeout(
       () => worker.current?.postMessage({ type: "render", options, id }),
       40
@@ -230,18 +239,12 @@ export function Studio() {
 
   function openFile(file?: File) {
     if (!file) return
-    if (
-      !["image/png", "image/jpeg", "image/webp", "image/avif"].includes(
-        file.type
-      )
-    ) {
-      setError("Choose a PNG, JPEG, WebP or AVIF image.")
+    const problem = validateUpload(file)
+    if (problem) {
+      dispatch({ type: "uploadRejected", message: problem })
       return
     }
-    if (file.size > 20_000_000) {
-      setError("Choose an image smaller than 20 MB.")
-      return
-    }
+    dispatch({ type: "uploadAccepted" })
     setFilename(file.name)
     setUpload(file)
   }
@@ -250,20 +253,24 @@ export function Studio() {
     const next = !compare
     setCompare(next)
     compareRef.current = next
-    const image = next ? source.current : rendered.current
+    const image = next ? source.current : status.output
     if (image) paint(image)
   }
 
   function download() {
-    if (!rendered.current) return
+    const output = status.output
+    if (!output || !canExport(status)) return
     // Always export the dithered result, including while comparing the original.
     const buffer = document.createElement("canvas")
-    buffer.width = rendered.current.width
-    buffer.height = rendered.current.height
-    buffer.getContext("2d")!.putImageData(rendered.current, 0, 0)
+    buffer.width = output.width
+    buffer.height = output.height
+    buffer.getContext("2d")!.putImageData(output, 0, 0)
     buffer.toBlob((blob) => {
       if (!blob) {
-        setError("Could not export the image")
+        dispatch({
+          type: "exportFailed",
+          message: "Could not export the image",
+        })
         return
       }
       const link = document.createElement("a")
@@ -389,7 +396,7 @@ export function Studio() {
           </div>
           <button
             className="export-button"
-            disabled={busy || !dimensions.width || Boolean(error)}
+            disabled={!canExport(status)}
             onClick={download}
           >
             Export PNG <Arrow down />
@@ -437,7 +444,7 @@ export function Studio() {
             {dragging && (
               <div className="drop-overlay">Drop your image here</div>
             )}
-            {busy && (
+            {status.busy && (
               <span className="render-status" role="status">
                 Rendering<span className="loading-dots">…</span>
               </span>
@@ -460,7 +467,7 @@ export function Studio() {
               ref={fileInput}
               className="file-input"
               type="file"
-              accept="image/png,image/jpeg,image/webp,image/avif"
+              accept={acceptedTypes.join(",")}
               aria-label="Upload an image"
               onChange={(event) => {
                 openFile(event.target.files?.[0])
@@ -470,9 +477,20 @@ export function Studio() {
           </div>
         </div>
       </section>
-      {error && (
+      {status.renderError && (
         <div className="error" role="alert">
-          {error}
+          {status.renderError}
+        </div>
+      )}
+      {status.notice && (
+        <div className="error notice" role="alert">
+          <span>{status.notice}</span>
+          <button
+            aria-label="Dismiss message"
+            onClick={() => dispatch({ type: "dismissNotice" })}
+          >
+            ×
+          </button>
         </div>
       )}
       <div className="below-studio">
