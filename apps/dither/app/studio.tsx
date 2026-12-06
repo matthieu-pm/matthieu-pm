@@ -1,13 +1,13 @@
 "use client"
 
-import { useCallback, useEffect, useReducer, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { presets, type DitherOptions } from "../lib/dither"
 import {
   acceptedTypes,
-  canExport,
-  initialStudioState,
-  studioReducer,
-  validateUpload,
+  emptyStudioStatus,
+  exportableOutput,
+  StudioController,
+  type StudioStatus,
 } from "../lib/studio-state"
 
 const endpoint = "https://dither.matthieu.pm/mcp"
@@ -78,28 +78,58 @@ function Arrow({ down = false }: { down?: boolean }) {
   )
 }
 
+async function decode(input: File | null, maxWidth: number) {
+  const blob =
+    input ??
+    (await fetch("/earth.jpg").then((response) => {
+      if (!response.ok) throw new Error("Could not load the sample image")
+      return response.blob()
+    }))
+  if (!blob) throw new Error("The image file was empty")
+  const bitmap = await createImageBitmap(blob)
+  try {
+    if (bitmap.width * bitmap.height > 24_000_000)
+      throw new Error("Choose an image under 24 megapixels")
+    const scale = Math.min(1, maxWidth / Math.max(bitmap.width, bitmap.height))
+    const width = Math.max(1, Math.round(bitmap.width * scale))
+    const height = Math.max(1, Math.round(bitmap.height * scale))
+    const buffer = document.createElement("canvas")
+    buffer.width = width
+    buffer.height = height
+    const context = buffer.getContext("2d", { willReadFrequently: true })!
+    context.drawImage(bitmap, 0, 0, width, height)
+    return context.getImageData(0, 0, width, height)
+  } finally {
+    bitmap.close()
+  }
+}
+
+const defaultMaxWidth = 2048
+
 export function Studio() {
   const [options, setOptions] = useState<DitherOptions>({ ...presets.classic })
   const [preset, setPreset] = useState<string>("classic")
-  const [filename, setFilename] = useState("earth-image.jpg")
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
-  const [maxWidth, setMaxWidth] = useState(2048)
-  const [compare, setCompare] = useState(false)
-  const [status, dispatch] = useReducer(
-    studioReducer<ImageData>,
-    undefined,
-    initialStudioState<ImageData>
+  const [maxWidth, setMaxWidth] = useState(defaultMaxWidth)
+  const [compareGeneration, setCompareGeneration] = useState<number | null>(
+    null
+  )
+  const [status, setStatus] = useState<StudioStatus<File | null, ImageData>>(
+    () => ({ ...emptyStudioStatus(), loading: true })
   )
   const [dragging, setDragging] = useState(false)
   const [copyState, setCopyState] = useState("")
-  const [upload, setUpload] = useState<File | null>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const fileInput = useRef<HTMLInputElement>(null)
-  const worker = useRef<Worker | null>(null)
-  const source = useRef<ImageData | null>(null)
-  const renderId = useRef(0)
-  const loadingId = useRef(0)
-  const compareRef = useRef(false)
+  const studio = useRef<StudioController<
+    File | null,
+    ImageData,
+    DitherOptions
+  > | null>(null)
+  const optionsRef = useRef(options)
+  const { source, output } = status
+  const filename = source?.filename ?? "earth-image.jpg"
+  const compare = source !== null && compareGeneration === source.generation
+  const exportable = exportableOutput(status)
 
   const paint = useCallback((image: ImageData) => {
     const element = canvas.current
@@ -116,161 +146,86 @@ export function Studio() {
       new URL("./dither.worker.ts", import.meta.url),
       { type: "module" }
     )
-    worker.current = renderer
+    const controller = new StudioController<
+      File | null,
+      ImageData,
+      DitherOptions
+    >(
+      {
+        decode,
+        postSource: (image) =>
+          renderer.postMessage({
+            type: "source",
+            pixels: image.data,
+            width: image.width,
+            height: image.height,
+          }),
+        postRender: (options, id) =>
+          renderer.postMessage({ type: "render", options, id }),
+        onChange: setStatus,
+      },
+      optionsRef.current,
+      defaultMaxWidth
+    )
     renderer.onmessage = (
       event: MessageEvent<{
-        pixels: Uint8ClampedArray<ArrayBuffer>
+        pixels?: Uint8ClampedArray<ArrayBuffer>
         width: number
         height: number
         id: number
         error?: string
       }>
     ) => {
-      if (event.data.id !== renderId.current) return
-      if (event.data.error) {
-        dispatch({ type: "failed", message: event.data.error })
-        return
-      }
-      const image = new ImageData(
-        event.data.pixels,
-        event.data.width,
-        event.data.height
-      )
-      dispatch({ type: "rendered", output: image })
-      if (!compareRef.current) paint(image)
-    }
-    renderer.onerror = () => {
-      dispatch({
-        type: "failed",
-        message: "The renderer could not start. Reload the page to try again.",
+      const { pixels, width, height, id, error } = event.data
+      controller.handleResult({
+        id,
+        error,
+        image: pixels && new ImageData(pixels, width, height),
       })
     }
+    renderer.onerror = () => {
+      controller.fail(
+        "The renderer could not start. Reload the page to try again."
+      )
+    }
+    studio.current = controller
+    void controller.load(null, "earth-image.jpg")
     return () => {
+      controller.dispose()
       renderer.terminate()
-      worker.current = null
+      studio.current = null
     }
-  }, [paint])
+  }, [])
 
-  useEffect(() => {
-    let cancelled = false
-    const id = ++loadingId.current
-    // Invalidate any render from the previous source before decoding a new one.
-    ++renderId.current
-    dispatch({ type: "load" })
-    const controller = new AbortController()
-    async function load() {
-      let bitmap: ImageBitmap | undefined
-      try {
-        const blob =
-          upload ??
-          (await fetch("/earth.jpg", { signal: controller.signal }).then(
-            (response) => {
-              if (!response.ok)
-                throw new Error("Could not load the sample image")
-              return response.blob()
-            }
-          ))
-        if (!blob) throw new Error("The image file was empty")
-        bitmap = await createImageBitmap(blob)
-        if (bitmap.width * bitmap.height > 24_000_000)
-          throw new Error("Choose an image under 24 megapixels")
-        const scale = Math.min(
-          1,
-          maxWidth / Math.max(bitmap.width, bitmap.height)
-        )
-        const width = Math.max(1, Math.round(bitmap.width * scale))
-        const height = Math.max(1, Math.round(bitmap.height * scale))
-        const buffer = document.createElement("canvas")
-        buffer.width = width
-        buffer.height = height
-        const context = buffer.getContext("2d", { willReadFrequently: true })!
-        context.drawImage(bitmap, 0, 0, width, height)
-        const pixels = context.getImageData(0, 0, width, height)
-        if (cancelled || id !== loadingId.current) return
-        source.current = pixels
-        dispatch({ type: "sourceReady" })
-        setDimensions({ width, height })
-        setCompare(false)
-        compareRef.current = false
-        worker.current?.postMessage({
-          type: "source",
-          pixels: pixels.data,
-          width,
-          height,
-        })
-        const next = ++renderId.current
-        worker.current?.postMessage({
-          type: "render",
-          options: optionsRef.current,
-          id: next,
-        })
-      } catch (e) {
-        if (cancelled) return
-        dispatch({
-          type: "failed",
-          message:
-            e instanceof Error
-              ? e.message
-              : "Could not open this image. Try a PNG, JPEG, WebP or AVIF.",
-        })
-      } finally {
-        bitmap?.close()
-      }
-    }
-    void load()
-    return () => {
-      cancelled = true
-      controller.abort()
-    }
-  }, [upload, maxWidth])
-
-  const optionsRef = useRef(options)
   useEffect(() => {
     optionsRef.current = options
-    if (!source.current) return
-    const id = ++renderId.current
-    dispatch({ type: "render" })
-    const timeout = setTimeout(
-      () => worker.current?.postMessage({ type: "render", options, id }),
-      40
-    )
-    return () => clearTimeout(timeout)
+    studio.current?.setOptions(options)
   }, [options])
 
+  useEffect(() => {
+    const image = compare ? source?.image : output?.image
+    if (image) paint(image)
+  }, [compare, source, output, paint])
+
   function openFile(file?: File) {
-    if (!file) return
-    const problem = validateUpload(file)
-    if (problem) {
-      dispatch({ type: "uploadRejected", message: problem })
-      return
-    }
-    dispatch({ type: "uploadAccepted" })
-    setFilename(file.name)
-    setUpload(file)
+    if (file) studio.current?.upload(file)
   }
 
   function toggleCompare() {
-    const next = !compare
-    setCompare(next)
-    compareRef.current = next
-    const image = next ? source.current : status.output
-    if (image) paint(image)
+    setCompareGeneration(compare || !source ? null : source.generation)
   }
 
   function download() {
-    const output = status.output
-    if (!output || !canExport(status)) return
+    if (!exportable) return
+    const { image, filename } = exportable
     // Always export the dithered result, including while comparing the original.
     const buffer = document.createElement("canvas")
-    buffer.width = output.width
-    buffer.height = output.height
-    buffer.getContext("2d")!.putImageData(output, 0, 0)
+    buffer.width = image.width
+    buffer.height = image.height
+    buffer.getContext("2d")!.putImageData(image, 0, 0)
     buffer.toBlob((blob) => {
       if (!blob) {
-        dispatch({
-          type: "exportFailed",
-          message: "Could not export the image",
-        })
+        studio.current?.notify("Could not export the image")
         return
       }
       const link = document.createElement("a")
@@ -387,7 +342,11 @@ export function Studio() {
             <select
               id="output-size"
               value={maxWidth}
-              onChange={(e) => setMaxWidth(Number(e.target.value))}
+              onChange={(e) => {
+                const value = Number(e.target.value)
+                setMaxWidth(value)
+                studio.current?.setMaxWidth(value)
+              }}
             >
               <option value={1024}>Up to 1024 px</option>
               <option value={2048}>Up to 2048 px</option>
@@ -396,7 +355,7 @@ export function Studio() {
           </div>
           <button
             className="export-button"
-            disabled={!canExport(status)}
+            disabled={!exportable}
             onClick={download}
           >
             Export PNG <Arrow down />
@@ -416,7 +375,7 @@ export function Studio() {
             <button
               className="compare-button"
               aria-pressed={compare}
-              disabled={!dimensions.width}
+              disabled={!source}
               onClick={toggleCompare}
             >
               {compare ? "Show dithered" : "Compare original"}
@@ -444,7 +403,7 @@ export function Studio() {
             {dragging && (
               <div className="drop-overlay">Drop your image here</div>
             )}
-            {status.busy && (
+            {(status.loading || status.rendering) && (
               <span className="render-status" role="status">
                 Rendering<span className="loading-dots">…</span>
               </span>
@@ -452,8 +411,8 @@ export function Studio() {
           </div>
           <div className="preview-footer">
             <span>
-              {dimensions.width
-                ? `${dimensions.width} × ${dimensions.height}`
+              {source
+                ? `${source.image.width} × ${source.image.height}`
                 : "LOADING"}
               <span className="footer-separator">/</span>BAYER 8 × 8
             </span>
@@ -487,7 +446,7 @@ export function Studio() {
           <span>{status.notice}</span>
           <button
             aria-label="Dismiss message"
-            onClick={() => dispatch({ type: "dismissNotice" })}
+            onClick={() => studio.current?.dismissNotice()}
           >
             ×
           </button>
