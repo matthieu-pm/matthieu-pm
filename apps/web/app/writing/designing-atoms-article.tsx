@@ -9,6 +9,12 @@ import {
   AtomShapeGallery,
   ReviewQuestion,
 } from "./atoms-demos"
+import {
+  AtomApprovalDemo,
+  AtomHandoffDemo,
+  AtomNotebookDemo,
+  AtomTeamRoster,
+} from "./atoms-team-demos"
 
 function AtomFigure({ children }: { children: ReactNode }) {
   return <figure className={visuals.figure}>{children}</figure>
@@ -168,16 +174,52 @@ export function DesigningAtomsArticle() {
       <section className={styles.prose} aria-labelledby="standing-brief">
         <h2 id="standing-brief">Where the brief lives</h2>
         <p>
-          Each Atom has a local folder. Its name, role, and standing rules live
-          in an <code>AGENTS.md</code> file, and it can save individual facts in
-          its memory folder. You can inspect and edit those notes from the
-          Atom’s Library.
+          Each Atom has a local folder. At its root, an <code>AGENTS.md</code>{" "}
+          file holds the Atom’s name, a one-line role, and its standing rules. A
+          new Atom starts with a name and nothing else, so its first job is to
+          learn its role. It asks what you want it to take care of and writes
+          the answer down.
         </p>
         <p>
+          The rules come from the way you already talk. When you say “always…”
+          or “never…”, you’re usually describing every future request, not just
+          the current one. The Atom adds that instruction to{" "}
+          <code>AGENTS.md</code> as a standing rule and tells you it did. You
+          can read and edit the file from the Atom’s Library.
+        </p>
+        <AtomFigure>
+          <AtomNotebookDemo scene="rules" />
+        </AtomFigure>
+        <p>
           A rule like “Reproduce every finding you report” applies to the next
-          review too. A note about a flaky checkout test is there when that test
-          comes up again. Both can carry forward when you reset the conversation
-          or switch the underlying agent.
+          review too. It carries forward when you reset the conversation or
+          switch the agent the Atom runs on.
+        </p>
+      </section>
+
+      <section className={styles.prose} aria-labelledby="memory">
+        <h2 id="memory">What an Atom remembers</h2>
+        <p>
+          Rules describe how an Atom works. Memory holds what it has learned
+          about your project. Each fact is its own file in the{" "}
+          <code>memory/</code> folder, named with the date it was saved: a flaky
+          checkout test, the staging address, a release freeze.
+        </p>
+        <p>
+          Most facts don’t matter to most requests, so the Atom doesn’t load
+          them all. It reads a fact when it applies. When a detail changes, it
+          updates the existing file instead of saving a second one that might
+          disagree with it. When a fact turns out to be wrong, it deletes it.
+        </p>
+        <AtomFigure>
+          <AtomNotebookDemo scene="memory" />
+        </AtomFigure>
+        <p>
+          This matters more because an Atom’s conversation doesn’t end. There’s
+          no new chat for the next review. When the conversation gets long, the
+          older turns are compacted into a summary and the chat keeps going. A
+          summary can drop details. The rules and memory files don’t, so the
+          Atom stays itself from one month to the next.
         </p>
       </section>
 
@@ -198,6 +240,43 @@ export function DesigningAtomsArticle() {
         </p>
       </section>
 
+      <section className={styles.prose} aria-labelledby="team">
+        <h2 id="team">A team behind one chat</h2>
+        <p>
+          Once you have a few Atoms, they start to work like a team. Mine has a
+          general assistant, Helpie, that takes requests and routes them.
+          Buildie implements code through Carbon sessions. Reviewie reviews pull
+          requests and sends fixes to Buildie. Designie, Filmie, Researchie,
+          Buggie, and Gardenie each have their own work.
+        </p>
+        <AtomFigure>
+          <AtomTeamRoster />
+        </AtomFigure>
+        <p>
+          Here is how a feature request moves through it. I ask Helpie for a
+          feature. It asks a few questions, then hands the request to Buildie.
+          Buildie starts a task session in its own worktree, and the task opens
+          a pull request. Reviewie reviews it and sends fixes to Buildie.
+          Buildie applies them, verifies again, and the pull request merges. I
+          only talked to Helpie.
+        </p>
+        <AtomFigure>
+          <AtomHandoffDemo />
+        </AtomFigure>
+        <p>
+          One rule keeps this from turning into a loop. An Atom can hand a
+          request on at most once, and never back to the Atom that sent it.
+          Every request has one owner, and two Atoms can’t pass the same work
+          back and forth.
+        </p>
+        <p>
+          The chats stay readable too. An Atom’s chat shows messages only. Tool
+          calls stay in the task, and the messages Atoms send each other stay
+          out of the chat. Helpie’s conversation reads like a conversation with
+          one assistant, even though three Atoms did the work.
+        </p>
+      </section>
+
       <section className={styles.prose} aria-labelledby="review-decisions">
         <h2 id="review-decisions">Bring the decision back to the chat</h2>
         <p>
@@ -213,6 +292,15 @@ export function DesigningAtomsArticle() {
               <ReviewQuestion />
             </div>
           </div>
+        </AtomFigure>
+        <p>
+          Approvals show up in the Atom that started the task. In the team
+          example, Buildie’s task wants to add a package. The request appears
+          inline in Buildie’s chat, and Buildie shows as blocked in the roster.
+          Allow or deny it there, and the task carries on.
+        </p>
+        <AtomFigure>
+          <AtomApprovalDemo />
         </AtomFigure>
       </section>
 
