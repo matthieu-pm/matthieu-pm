@@ -533,6 +533,11 @@
   line-height: 24px;
 }
 
+.detailRow .compactWritingDetail {
+  font-size: 14px;
+  line-height: 20px;
+}
+
 .footer {
   position: relative;
   display: flex;

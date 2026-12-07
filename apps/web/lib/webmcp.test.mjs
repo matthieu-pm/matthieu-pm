@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 
 import { POST } from "../app/api/mcp/route"
+import { publishedContent } from "./site-content"
 import { registerWebMcpTools } from "./webmcp"
 
 function setup({ legacy = false, unsupported = false, fetcher } = {}) {
@@ -65,10 +66,11 @@ test("discovers the real MCP schemas and executes validated search calls", async
   expect(result.structuredContent.results[0].name).toBe("Mobbin")
   const invalid = await search.execute({ limit: 999 })
   expect(invalid.isError).toBe(true)
-  expect(
-    (await fixture.tools.get("search_content").execute({})).structuredContent
-      .total
-  ).toBe(4)
+  const pages = await fixture.tools.get("search_content").execute({})
+  expect(pages.structuredContent.total).toBe(publishedContent.length)
+  expect(pages.structuredContent.results.map(({ id }) => id)).toContain(
+    "designing-atoms"
+  )
   fixture.controller.abort()
   expect(fixture.tools.size).toBe(0)
 })

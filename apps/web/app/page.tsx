@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { projects, technologies } from "@/lib/portfolio-projects"
+import { articles as writing } from "@/lib/site-content"
 import { ActivityBarSkeleton } from "./activity-bar"
 import { CodingActivity } from "./coding-activity"
 import { EmailCopy } from "./email-copy"
@@ -20,6 +21,12 @@ const capabilities = [
 ]
 
 const articles = [
+  {
+    title: writing["designing-atoms"].title,
+    detail: writing["designing-atoms"].description,
+    href: "/writing/designing-atoms",
+    compactDetail: true,
+  },
   {
     title: "Write the interface",
     detail:
@@ -276,7 +283,13 @@ export default function Page() {
               >
                 <div>
                   <h3>{article.title}</h3>
-                  <p>{article.detail}</p>
+                  <p
+                    className={
+                      article.compactDetail ? styles.compactWritingDetail : undefined
+                    }
+                  >
+                    {article.detail}
+                  </p>
                 </div>
               </Link>
             ))}

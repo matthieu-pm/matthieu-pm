@@ -6,6 +6,7 @@ import { articles } from "@/lib/site-content"
 import { siteConfig } from "../../site-config"
 import { SectionNavigator } from "../../section-navigator"
 import { ArticleControls } from "../article-controls"
+import { DesigningAtomsArticle } from "../designing-atoms-article"
 import {
   AccessibilityPass,
   AuditTheFlow,
@@ -667,6 +668,7 @@ export default async function WritingPage({
       <SectionNavigator key={slug} />
       <div className={styles.column}>
         <ArticleHeader slug={slug} />
+        {slug === "designing-atoms" && <DesigningAtomsArticle />}
         {slug === "ux-writing" && <UxWritingArticle />}
         {slug === "ai-design-engineer" && <AiDesignEngineerArticle />}
         {slug === "ai-product-manager" && <AiProductManagerArticle />}

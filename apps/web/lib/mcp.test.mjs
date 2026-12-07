@@ -5,6 +5,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
 import { GET, OPTIONS, POST } from "../app/api/mcp/route"
 import { contentIndex, readPublishedContent } from "./mcp-content"
 import { createMcpServer } from "./mcp-server"
+import { publishedContent } from "./site-content"
 async function withClient(read, run) {
   const server = createMcpServer(read),
     client = new Client({ name: "test-client", version: "1.0.0" }),
@@ -198,7 +199,7 @@ test("supports repeated stateless HTTP requests using the official client", asyn
       client.callTool({ name: "search_content", arguments: {} }),
     ])
     expect(collection.isError).not.toBe(!0)
-    expect(pages.structuredContent.total).toBe(4)
+    expect(pages.structuredContent.total).toBe(publishedContent.length)
   } finally {
     await client.close()
   }
