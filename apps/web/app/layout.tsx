@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata } from "next"
-import { Geist } from "next/font/google"
+import localFont from "next/font/local"
 
 import { publishedContent } from "@/lib/site-content"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -18,9 +18,11 @@ const agentPaths = [
   ...publishedContent.map((item) => item.path),
 ]
 
-const geist = Geist({
-  subsets: ["latin"],
+const carbonSans = localFont({
+  src: "./fonts/CarbonSansVariable.woff2",
   variable: "--font-sans",
+  weight: "100 900",
+  fallback: ["system-ui", "sans-serif"],
 })
 
 export const metadata: Metadata = {
@@ -122,7 +124,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={geist.variable} suppressHydrationWarning>
+    <html lang="en" className={carbonSans.variable} suppressHydrationWarning>
       <body>
         <script
           type="application/ld+json"

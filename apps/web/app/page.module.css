@@ -5,10 +5,11 @@
   --faint: var(--site-line);
   --soft: var(--site-soft);
   --section-gap: 32px;
-  --font-weight-body: 300;
-  --font-weight-medium: 350;
-  --font-weight-bold: 400;
+  --sky-height: 170px;
+  --sky-end: calc(var(--sky-height) + 64px);
 
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
   background: var(--paper);
   color: var(--ink);
@@ -16,12 +17,33 @@
   font-size: 15px;
   font-weight: var(--font-weight-body);
   line-height: 1.5;
-  padding: 48px 24px 96px;
+  padding: calc(var(--sky-end) + 16px) 24px 96px;
 }
 
-.page > * {
+.page > :not(.heroSky) {
   width: min(100%, 644px);
   margin-inline: auto;
+}
+
+.heroSky {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--sky-height) - 88px),
+    rgb(0 0 0 / 66%) calc(var(--sky-height) - 32px),
+    rgb(0 0 0 / 18%) calc(var(--sky-height) + 16px),
+    rgb(0 0 0 / 5%) calc(var(--sky-height) + 40px),
+    transparent var(--sky-end)
+  );
+}
+
+@media (min-width: 768px) {
+  .page {
+    --sky-height: 270px;
+  }
 }
 
 .identity {
@@ -578,7 +600,7 @@
   .page {
     --section-gap: 32px;
 
-    padding: 24px 24px 48px;
+    padding-bottom: 48px;
   }
 
   .projectRow {
@@ -675,7 +697,7 @@
   }
 }
 
-:global(.dark) .projectMarkImage:not([src*="researchie"]) {
+:global(.dark) .projectMarkImage:not([src*="researchie"], [src$="/carbon.svg"]) {
   filter: invert(1);
 }
 
