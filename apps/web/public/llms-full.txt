@@ -1512,15 +1512,117 @@ If a task needs you, the Atom can show as blocked even while another task is sti
 
 ## Where the brief lives
 
-Each Atom has a local folder. Its name, role, and standing rules live in an `AGENTS.md` file, and it can save individual facts in its memory folder. You can inspect and edit those notes from the Atom’s Library.
+Each Atom has a local folder. At its root, an `AGENTS.md` file holds the Atom’s name, a one-line role, and its standing rules. A new Atom starts with a name and nothing else, so its first job is to learn its role. It asks what you want it to take care of and writes the answer down.
 
-A rule like “Reproduce every finding you report” applies to the next review too. A note about a flaky checkout test is there when that test comes up again. Both can carry forward when you reset the conversation or switch the underlying agent.
+The rules come from the way you already talk. When you say “always…” or “never…”, you’re usually describing every future request, not just the current one. The Atom adds that instruction to `AGENTS.md` as a standing rule and tells you it did. You can read and edit the file from the Atom’s Library.
+
+**Reviewie** Claude Code
+
+1.   Reviewie:  Hi, I’m Reviewie. I don’t have a role yet. What should I take care of?
+
+### Reviewie’s folder
+
+-    AGENTS.md  New
+-    memory/
+    -   Empty
+
+ AGENTS.md
+
+\# Reviewie
+Role: not set yet
+\## Standing rules
+None yet.
+
+ 1 of 4  A new Atom starts with a name. Its first job is to learn its role.
+
+ Back  Next
+
+A rule like “Reproduce every finding you report” applies to the next review too. It carries forward when you reset the conversation or switch the agent the Atom runs on.
+
+## What an Atom remembers
+
+Rules describe how an Atom works. Memory holds what it has learned about your project. Each fact is its own file in the `memory/` folder, named with the date it was saved: a flaky checkout test, the staging address, a release freeze.
+
+Most facts don’t matter to most requests, so the Atom doesn’t load them all. It reads a fact when it applies. When a detail changes, it updates the existing file instead of saving a second one that might disagree with it. When a fact turns out to be wrong, it deletes it.
+
+**Reviewie** Claude Code
+
+1.   You:  Heads up: the checkout end-to-end test is flaky. One retry usually passes.
+2.   Reviewie:  Noted. I saved that to memory.
+
+### Reviewie’s folder
+
+-    AGENTS.md
+-    memory/
+    -    2026-10-02-release-freeze.md
+    -    2026-11-03-staging-url.md
+    -    2026-11-18-checkout-test-flaky.md  New
+
+ memory/2026-11-18-checkout-test-flaky.md
+
+The checkout end-to-end test is flaky.
+One retry usually passes.
+
+ 1 of 4  A new fact gets its own dated file in memory/.
+
+ Back  Next
+
+This matters more because an Atom’s conversation doesn’t end. There’s no new chat for the next review. When the conversation gets long, the older turns are compacted into a summary and the chat keeps going. A summary can drop details. The rules and memory files don’t, so the Atom stays itself from one month to the next.
 
 ## Where the review happens
 
 Say you send a pull request to that reviewer. It can start a task in its own Git worktree, a separate checkout where the review can run without touching your working files. The task has its own transcript, files, and diff. Its result comes back to the Atom’s conversation.
 
 Keeping the task separate gave us a way to make the Atom’s conversation quieter. We took the tool calls and forwarded prompts out of the transcript so the updates and results are easier to find. Open the task from the conversation when you want to inspect how the review was done.
+
+## A team behind one chat
+
+Once you have a few Atoms, they start to work like a team. Mine has a general assistant, Helpie, that takes requests and routes them. Buildie implements code through Carbon sessions. Reviewie reviews pull requests and sends fixes to Buildie. Designie, Filmie, Researchie, Buggie, and Gardenie each have their own work.
+
+-   **Helpie** Takes requests and routes them
+
+-   **Buildie** Implements code in Carbon sessions
+
+-   **Reviewie** Reviews pull requests
+
+-   **Designie** Explores interface designs
+
+-   **Filmie** Makes product videos
+
+-   **Researchie** Looks things up
+
+-   **Buggie** Reproduces bug reports
+
+-   **Gardenie** Keeps the repository tidy
+
+
+Here is how a feature request moves through it. I ask Helpie for a feature. It asks a few questions, then hands the request to Buildie. Buildie starts a task session in its own worktree, and the task opens a pull request. Reviewie reviews it and sends fixes to Buildie. Buildie applies them, verifies again, and the pull request merges. I only talked to Helpie.
+
+1.  **You** Asked
+2.  **Helpie** Thinking
+3.  **Buildie** Idle
+4.  **PR #128** Not open
+5.  **Reviewie** Idle
+
+Handoffs used: **0 of 1**
+
+### What you see
+
+**Helpie**
+
+1.   You:  Can customers export their invoices as CSV?
+
+### Behind the chat
+
+1.  Nothing has been handed on yet.
+
+ 1 of 7  You ask Helpie for a feature.
+
+ Back  Next
+
+One rule keeps this from turning into a loop. An Atom can hand a request on at most once, and never back to the Atom that sent it. Every request has one owner, and two Atoms can’t pass the same work back and forth.
+
+The chats stay readable too. An Atom’s chat shows messages only. Tool calls stay in the task, and the messages Atoms send each other stay out of the chat. Helpie’s conversation reads like a conversation with one assistant, even though three Atoms did the work.
 
 ## Bring the decision back to the chat
 
@@ -1531,6 +1633,29 @@ From **Review PR #42**
 Which behavior should the reviewer verify for expired checkout links? Open a fresh checkoutOpen a fresh checkout  Show an expiry noticeShow an expiry notice
 
  Send answer
+
+Approvals show up in the Atom that started the task. In the team example, Buildie’s task wants to add a package. The request appears inline in Buildie’s chat, and Buildie shows as blocked in the roster. Allow or deny it there, and the task carries on.
+
+-   **Helpie** Waiting on Buildie
+
+-   **Buildie** Blocked: needs approval
+
+-   **Reviewie** Idle
+
+
+**Buildie**
+
+1.   Buildie:  Helpie handed me the CSV export. I’ve started a task for it.
+2.  From **Export paid invoices as CSV**
+
+    Install a new dependency?
+
+    `bun add csv-stringify`
+
+     Deny  Allow
+
+
+ Buildie’s task is waiting for your answer.
 
 ## The review after that
 
