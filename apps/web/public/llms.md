@@ -38,6 +38,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 ## Writing
 
+- [Designing Atoms in Carbon](https://matthieu.pm/writing/designing-atoms): A case study in building persistent assistants for recurring work.
 - [Write the interface](https://matthieu.pm/writing/ux-writing): Guide to useful interface labels, buttons, and messages, with ten short exercises.
 - [From Prompt to Product](https://matthieu.pm/writing/ai-design-engineer): Introduction to prompting, building, and refining interfaces with AI.
 - [The AI-Augmented Product Manager](https://matthieu.pm/writing/ai-product-manager): Guide to using AI for product discovery, decisions, and delivery.

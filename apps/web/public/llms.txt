@@ -1,6 +1,6 @@
 # Matthieu Duchatellier — Full website content
 
-> Complete text of the 15 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
+> Complete text of the 16 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
 
 External project websites are linked rather than mirrored. The project descriptions explain their technology, architecture, features, and product decisions from the local project sources. Interactive examples are represented by their initial text and accompanying explanations.
 
@@ -25,6 +25,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 - [Utilities — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/utilities)
 - [Design Engineers — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/designers)
 - [Great UI](https://matthieu.pm/skills/great-ui)
+- [Designing Atoms in Carbon](https://matthieu.pm/writing/designing-atoms)
 - [Write the interface](https://matthieu.pm/writing/ux-writing)
 - [From Prompt to Product](https://matthieu.pm/writing/ai-design-engineer)
 - [The AI-Augmented Product Manager](https://matthieu.pm/writing/ai-product-manager)
@@ -71,6 +72,12 @@ Build and polish interfaces where every detail compounds.
 https://matthieu.pm/skills/great-ui
 
 ## Writing
+
+### Designing Atoms in Carbon
+
+How Atoms were designed and created in Carbon, a case study
+
+https://matthieu.pm/writing/designing-atoms
 
 ### Write the interface
 
@@ -1418,6 +1425,150 @@ https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
 `npx skills add matthieu-pm/great-ui`
 
 [Matthieu Duchatellier](<https://matthieu.pm/>) Better UI × Emil Design Engineering
+
+---
+
+# Designing Atoms in Carbon
+
+Source: https://matthieu.pm/writing/designing-atoms
+
+# Designing Atoms in Carbon
+
+How Atoms were designed and created in Carbon, a case study
+
+ By Matthieu Duchatellier
+
+## The second review
+
+The first time you ask a coding agent to review a pull request, you tell it where to look, how to check its findings, and which decisions to leave with you. The second time, the pull request has changed. Most of the brief still applies. In a fresh chat, you have to put it together again.
+
+That second review is the kind of work we built Atoms for. An Atom is a named assistant in Carbon that keeps its role, standing instructions, and memory between requests. A task has a finish line. An Atom gives you a place to return the next time similar work comes up.
+
+Grok Bot’s design write-up helped frame the question. A roster gives people somewhere to return when they want the same assistant again. In Carbon, that idea had to fit a workflow where people still need to inspect diffs, review evidence, and approve decisions. [Designing Grok Bot for a world of persistent agents](<https://grok.com/news/designing-grok-bot>)
+
+## A roster that starts empty
+
+The first version created a general assistant called Atlas when you opened Atoms. It also offered templates for reviewers, triage, and briefings. You could start with a role already written for you. The tradeoff was that the roster started filling up before you had given anyone a job.
+
+**Chat history**
+
+-   Review the checkout changes
+-   Check the latest revision
+-   Sort the new issues
+-   Summarize yesterday’s work
+
+**Atom roster**
+
+-   **Reviewie** Pull request reviews
+
+-   **Triage** Incoming issues
+
+-   **Briefing** Project updates
+
+
+Now you choose when to create an Atom. Give it a name, pick a shape and color, and select the agent it runs on. The first conversation is where you give it a job. You might ask a reviewer to check the latest revision, reproduce each finding it reports, and leave the merge decision with you. The Atom can write that brief into its own instructions and update it as you refine how you work together.
+
+**New Atom**
+
+Reviewie
+
+Shape
+
+Color
+
+ Agent  **Claude Code**
+
+## A shape you can find again
+
+Carbon’s own molecule became the starting point for the roster. Each Atom is built from spheres and bonds drawn as halftone dots. The same treatment makes a pair, a ring, and a branching shape feel like they belong together. Their silhouettes give you something to recognize in the sidebar even when two Atoms use the same color.
+
+-    carbon
+-    pair
+-    elbow
+-    tripod
+-    tee
+-    compass
+-    spindle
+-    octa
+-    zigzag
+-    delta
+-    halo
+-    twin
+
+Shape and color can be chosen independently. The same choice follows the Atom from the small roster row to the larger avatar in its details panel.
+
+## When to look up
+
+The roster has to make working, waiting, and blocked feel different. An Atom waiting for a delegated task can carry on when the result comes in. An Atom waiting for permission needs you. We gave Atoms halftone avatars whose shapes and colors identify them and whose motion reflects their state. The status has a text label, and the avatar respects reduced-motion settings.
+
+If a task needs you, the Atom can show as blocked even while another task is still running. When the review finishes, an unread mark is enough. You can pick up the findings when you come back.
+
+-    Idle
+-    Working
+-    Waiting
+-    Blocked
+-    Thinking
+-    Done
+
+## Where the brief lives
+
+Each Atom has a local folder. Its name, role, and standing rules live in an `AGENTS.md` file, and it can save individual facts in its memory folder. You can inspect and edit those notes from the Atom’s Library.
+
+A rule like “Reproduce every finding you report” applies to the next review too. A note about a flaky checkout test is there when that test comes up again. Both can carry forward when you reset the conversation or switch the underlying agent.
+
+## Where the review happens
+
+Say you send a pull request to that reviewer. It can start a task in its own Git worktree, a separate checkout where the review can run without touching your working files. The task has its own transcript, files, and diff. Its result comes back to the Atom’s conversation.
+
+Keeping the task separate gave us a way to make the Atom’s conversation quieter. We took the tool calls and forwarded prompts out of the transcript so the updates and results are easier to find. Open the task from the conversation when you want to inspect how the review was done.
+
+## Bring the decision back to the chat
+
+A task can hit a product question halfway through a review. For example, should an expired checkout link start a fresh checkout or show a notice? The question appears in the Atom’s chat with the name of the task that asked it. You can answer there or open the task for more context. Permission requests follow the same path.
+
+From **Review PR #42**
+
+Which behavior should the reviewer verify for expired checkout links? Open a fresh checkoutOpen a fresh checkout  Show an expiry noticeShow an expiry notice
+
+ Send answer
+
+## The review after that
+
+A routine can bring the reviewer back on a schedule. It can also run a check and prompt the Atom when the output changes. In the review example, the check could return the pull request’s latest commit. When someone pushes a new revision, the same reviewer can pick it up with the instructions you already gave it.
+
+**Check for new revisions**
+
+ Run now
+
+**Schedule**
+
+-   Daily at 8:00 AM
+-   Weekdays at 9:00 AM
+-   Every 30 minutes
+
+**Next run**9:30 AM
+
+**When a check changes**
+
+-   Pull request revision
+-   Build status
+-   Open issues
+
+**PR #42**
+
+`b4d12f7``·······`
+
+ Waiting for next check
+
+**Reviewie**
+
+**Check for new revisions** Every 30 min · when the check changes  Last: No change
+
+**Waiting for a new revision**
+
+By the third revision, you can get back to the work with “Take another look.” The reviewer already has the brief.
+
+[Matthieu Duchatellier](<https://matthieu.pm/>) Writing about product, design, and AI.
 
 ---
 
