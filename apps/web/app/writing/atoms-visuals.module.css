@@ -1,13 +1,13 @@
 .figure {
-  --frame: light-dark(#eeeeeb, #222220);
-  --card: light-dark(#fdfdfa, #20201e);
-  --board: light-dark(#f4f3ef, #191917);
-  --edge: light-dark(#ddddd7, #33332f);
+  --frame: light-dark(#eeeeeb, #1f1f1f);
+  --card: light-dark(#fdfdfa, #131313);
+  --board: light-dark(#f4f3ef, #060606);
+  --edge: light-dark(#ddddd7, #262626);
   --text: var(--site-ink);
   --secondary: var(--site-muted);
   --accent: light-dark(#245cdb, #8caaff);
   --action: light-dark(#245cdb, #304e9a);
-  --selected: light-dark(#e8edfb, #283346);
+  --selected: light-dark(#e8edfb, #222a3a);
 
   width: min(816px, calc(100vw - 48px));
   margin: 48px 0;
