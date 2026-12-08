@@ -1,0 +1,1 @@
+function e(){let e=new Set;return{subscribe(t){return e.add(t),()=>void e.delete(t)},emit(t){for(let n of e)n(t)}}}export{e as t};

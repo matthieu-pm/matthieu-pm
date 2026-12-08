@@ -3,7 +3,13 @@ import { nextJsConfig } from "@workspace/eslint-config/next-js"
 /** @type {import("eslint").Linter.Config} */
 export default [
   ...nextJsConfig,
-  { ignores: ["lib/vendor/ascii-sky/**", "public/writing/atoms-workspace/**"] },
+  {
+    ignores: [
+      "lib/vendor/ascii-sky/**",
+      "public/writing/atoms-workspace/**",
+      "public/writing/design-workspace/**",
+    ],
+  },
   {
     rules: {
       // Experimental WebMCP form attributes are not in eslint-plugin-react yet.

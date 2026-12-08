@@ -1,6 +1,6 @@
 # Matthieu Duchatellier — Full website content
 
-> Complete text of the 16 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
+> Complete text of the 17 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
 
 External project websites are linked rather than mirrored. The project descriptions explain their technology, architecture, features, and product decisions from the local project sources. Interactive examples are represented by their initial text and accompanying explanations.
 
@@ -25,6 +25,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 - [Utilities — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/utilities)
 - [Design Engineers — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/designers)
 - [Great UI](https://matthieu.pm/skills/great-ui)
+- [Designing a canvas for agents](https://matthieu.pm/writing/designing-design-workspace)
 - [Designing Atoms in Carbon](https://matthieu.pm/writing/designing-atoms)
 - [Write the interface](https://matthieu.pm/writing/ux-writing)
 - [From Prompt to Product](https://matthieu.pm/writing/ai-design-engineer)
@@ -72,6 +73,12 @@ Build and polish interfaces where every detail compounds.
 https://matthieu.pm/skills/great-ui
 
 ## Writing
+
+### Designing a canvas for agents
+
+How the Design workspace was designed and created in Carbon, a case study
+
+https://matthieu.pm/writing/designing-design-workspace
 
 ### Designing Atoms in Carbon
 
@@ -1425,6 +1432,232 @@ https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
 `npx skills add matthieu-pm/great-ui`
 
 [Matthieu Duchatellier](<https://matthieu.pm/>) Better UI × Emil Design Engineering
+
+---
+
+# Designing a canvas for agents
+
+Source: https://matthieu.pm/writing/designing-design-workspace
+
+# Designing a canvas for agents
+
+How the Design workspace was designed and created in Carbon, a case study
+
+ By Matthieu Duchatellier
+
+## One screen, two tools
+
+A designer draws a screen in a design tool. A coding agent builds it in the repository. Between the two there is usually a screenshot, and the agent has to guess the spacing, the colors and the type from it. When the agent changes the screen, the designer sees it only once it’s code.
+
+The guide Carbon gives agents for design work ends with one rule: never estimate values from a screenshot. The Design workspace is built so that an agent never has to. The design is a file in the project, next to the code. Agents read it and edit it through the same `carbon` command they use for everything else, and you watch the edits land on the canvas you have open.
+
+Below is Carbon’s real canvas editor, running on a made-up project with no agent behind it. Whatever you send in Canvas chat, a scripted reply plays the same build: it drafts the card Maya’s comment asks for, then saves it. You can edit the canvas, but the rail, the model picker and the rest of the app do nothing here, and everything resets when you reload the page.
+
+## A canvas beside the chat
+
+The Design workspace shipped in Carbon 0.31.1 on 20 November 2026, with frames, rectangles, text, a layer inspector and theme tokens. It has its own place on the rail, between Automations and Issues, and opens with ⌘⇧B. A canvas belongs to a project. Its pages and layers sit in a sidebar on the left and the inspector on the right, the way they do in the design tools people already know.
+
+The conversation is what’s new. The composer floats over the canvas as a card, the same one task tabs use, with the canvas conversation picker in its header. Click the header to unfold the transcript. Drag the top or left edge to resize it, or minimise it to a chat button in the corner. The inspector can stay open next to it, so you don’t have to choose between talking and editing.
+
+While a canvas is open, the session’s regular composer stands down. It stays mounted but hidden. Without that, dropping a file onto the window would attach it to a composer nobody can see. A canvas you create from a conversation opens in that conversation’s Design tab, next to the chat, and the tab lights up while an agent is working in it.
+
+## Watching an agent draw
+
+When an agent edits a frame for you, it builds it in view first, on the open board, with `preview` commands. Each one adds a group of layers to a draft that sits beside the saved file. The board shows the agent’s name, cursor and selection. New layers shimmer until the cursor reaches them, and a new frame fills in once its last new child arrives.
+
+The agent finishes with `preview save`, which commits the whole draft at once, or `preview cancel`, which discards it. If you stop the turn, the draft goes too: a stopped or finished turn can’t save a preview it left open.
+
+Good morning, Sam
+
+Two plants need water today.
+
+**Monstera** Living room
+
+Fern · every 4 days
+
+Pothos · every 7 days
+
+The canvas is open for editing.
+
+### Agent’s commands
+
+1.  `carbon canvas --canvas "Juniper app" read`
+
+ 1 of 7  You ask for a watering reminder. The agent reads the canvas and its tokens first.
+
+ Back  Next
+
+You can pan, zoom and select while the agent works, but you can’t edit. The server refuses a draft when the file underneath it has changed, so one edit of yours would end the agent’s work. The inspector says so in plain words: the agent is editing, and the canvas unlocks when its edits are saved or dropped. Since 0.31.14, an agent’s save also never overwrites an edit you haven’t saved yet.
+
+The guide asks agents to work one visual group at a time, the header before the next section, and to screenshot each section and check spacing, type, contrast, alignment and clipping before moving on. The preview is what makes that pace pleasant to watch.
+
+## Layers that read as code
+
+Agents already write good HTML and JSX, so the canvas speaks both. `carbon canvas layer html` turns markup into editable layers. A div becomes a frame, with flex or grid layout. Text in a span or a paragraph becomes a text layer, and styled inner spans become styled runs. Inline SVG becomes vectors you can edit point by point. A background becomes fills, a box shadow or border becomes an effect, and `var(--leaf)` binds a property to the canvas token named leaf.
+
+Markup the canvas can’t represent fails the whole group instead of being approximated. A layer that looks right but quietly lost a declaration would be worse than an error the agent can fix.
+
+It works in the other direction too. `export-jsx` writes a layer as JSX, with each element carrying its layer’s ID. An agent can edit that JSX and write it back with `--replace`. Elements that keep their IDs keep their layers, their sizing and their effects, so the agent changes one card without touching the rest of the page. Try the inspector below and watch the export follow.
+
+### Layers
+
+-    Reminder
+-    Drop
+-    Reminder title
+-    Reminder detail
+-    Done
+
+ Water the fern  Tomorrow, 8:00 · 250 ml  Done
+
+### Reminder
+
+342
+
+96
+
+card token081224
+
+ mistpaper
+
+`carbon canvas export-jsx q7m2x1`
+
+ IDs  Tailwind
+
+export default function CanvasDesign() {
+  return (    <div id={"q7m2x1"} data-name={"Reminder"} style={{"position":"relative","width":"342px","height":"96px","borderRadius":"var(--card)","background":"var(--mist)"}}>      <svg id={"b4k8w0"} data-name={"Drop"} style={{"position":"absolute","left":"22px","top":"32px","width":"24px","height":"33px"}} viewBox={"0 0 24 33"}><path d={"M12 0C12 0 0 14 0 21a12 12 0 0 0 24 0C24 14 12 0 12 0Z"} fill={"var(--leaf)"}></path></svg>      <span id={"t1n5r3"} data-name={"Reminder title"} style={{"position":"absolute","left":"62px","top":"26px","width":"max-content","color":"var(--ink)","fontSize":"16px","fontWeight":"600"}}>{"Water the fern"}</span>      <span id={"d9c2h6"} data-name={"Reminder detail"} style={{"position":"absolute","left":"62px","top":"50px","width":"max-content","color":"var(--muted)","fontSize":"14px"}}>{"Tomorrow, 8:00 · 250 ml"}</span>      <div id={"f3p7s4"} data-name={"Done"} style={{"position":"absolute","left":"244px","top":"30px","width":"fit-content","height":"fit-content","display":"flex","alignItems":"center","padding":"8px 16px","borderRadius":"999px","background":"var(--leaf)"}}>        <span id={"l6v1z8"} data-name={"Done label"} style={{"width":"max-content","color":"#ffffff","fontSize":"14px","fontWeight":"600"}}>{"Done"}</span>      </div>    </div>  );
+}
+
+The round trip is tested the strict way. A check exports every top-level layer of a canvas, writes each one back over itself, and expects no difference. A canvas can also hold a React layer. Its TSX source and CSS live in files beside the canvas. In the current editor, the board shows a placeholder for it, and the server still renders it when it captures the canvas.
+
+## Exact values, named once
+
+When an agent builds code from a canvas, it reads the saved document: text, font properties, token links, paints, padding, gaps, alignment and sizing modes, straight from the layers. Auto layout and hug sizing carry over as layout, not as fixed numbers. When it needs a resolved size, it measures it. Screenshots are for checking the result, never for reading values.
+
+Tokens are how a value keeps its meaning on the way. The Theme tab holds the canvas tokens: colors, opacity, radius, spacing, type and breakpoints. It can import them from a project’s `DESIGN.md`, either from its front matter or from CSS custom properties. A layer bound to a token stores the reference, not the color. The export keeps it as a CSS variable, and two tokens with the same name get distinct aliases so they can’t collide.
+
+leaf
+
+ #2f7d4fGreen  #2f62c4Blue  #b0532cClay
+
+ card
+
+18px 18
+
+DESIGN.md
+
+\---
+colors:
+  leaf: "#2f7d4f"
+  mist: "#e3eee5"
+  ink: "#1d2a22"
+rounded:
+  card: 18px
+---
+
+Theme
+
+-   **leaf** #2f7d4f
+-   **mist** #e3eee5
+-   **ink** #1d2a22
+-   **card** 18px
+
+Canvas
+
+ Water the fern  Tomorrow, 8:00 · 250 ml  Done
+
+export-jsx
+
+:root {
+  --leaf: #2f7d4f;
+  --mist: #e3eee5;
+  --card: 18px;
+}
+
+<div data-name="Reminder" style={{
+  borderRadius: "var(--card)",
+  background: "var(--mist)" }}>
+
+The values change. The layers and the code keep pointing at `leaf` and `card`.
+
+The guide asks agents to read the tokens before choosing any value, to reuse a token wherever its role matches, and to create missing ones before starting a preview. Then the agent that implements the screen translates those values into the project’s own components and conventions. Nobody has to measure a screenshot.
+
+## Bringing Figma frames in
+
+Most teams already have their designs in Figma, so in 0.31.8 a frame became something you can bring over. Copy the frame’s link and an agent runs `carbon canvas import-figma` with it. The first time, `connect-figma` opens Carbon’s secret card, where you paste a Figma personal access token. The server keeps it for later imports, so the token never passes through the conversation.
+
+Frame layout, text, paths, solid, gradient and image fills, strokes, shadows and blur map to canvas properties. Bound variables become canvas tokens when your access token is allowed to read them. Components and instances become ordinary layers, and prototype interactions are left out. It’s an import, not a live sync: once the frame is on the canvas, it’s plain layers that you and any agent can edit like the rest.
+
+### Juniper · Figma
+
+1.   FRAME **Reminder** Auto layout → · gap 16 · fill color/mist
+2.   VECTOR **Drop** Path · fill color/leaf
+3.   FRAME **Copy** Auto layout ↓ · W fill · H hug
+4.   TEXT **Title** Water the fern
+5.   TEXT **Detail** Tomorrow, 8:00 · 250 ml · mixed styles
+6.   INSTANCE **Button / Primary** Component instance · On tap → Plant
+
+### Canvas layers
+
+Nothing imported yet.
+
+ 1 of 4  A frame in Figma, selected. Copy its link.
+
+ Back  Next
+
+What doesn’t carry over is reported, not hidden. Hug sizing stays editable, but fill-container sizing uses the measured dimensions, and the import says so. Each warning is a short sentence the agent can read back to you.
+
+## Comments as a to-do list
+
+Feedback on a canvas comes in two forms. Ask is for the conversation you’re having now. Press C, then pick a layer, drag over a region or capture the visible page, and add a note. Send adds the notes and their crops to the canvas chat. Ask took over from the canvas’s first comment tool about a week after launch, reusing the Ask that Carbon’s browser had just gained.
+
+Comments are for feedback that should outlast the conversation. A pin sits on the page and follows it as you pan and zoom. Its thread takes replies, and you can resolve and reopen it. Threads live in the canvas document, so undo covers them too.
+
+Good morning, Sam
+
+Two plants need water today.
+
+**Monstera** Living room
+
+Fern · every 4 days
+
+Pothos · every 7 days
+
+**next-watering** Open
+
+1.  **Maya**
+
+    Could Today show the next watering here?
+
+
+### Commands
+
+1.  None yet.
+
+ 1 of 5  Maya leaves a comment pinned to the Today screen.
+
+ Back  Next
+
+Agents work through comments the way a person works through a review. They list the open threads, read one, fix it, reply with what changed and resolve it. A reply from an agent carries its session ID, so you can open the work behind it. Sending a pin to the chat takes the whole thread with a snapshot of the page, which gives the agent the same view you had when you wrote it.
+
+## Decks and images in Spaces
+
+Carbon 0.31.1, the release that introduced the Design workspace, also gave Spaces, Carbon’s document workspace, two neighbors for the canvas: slide decks and images. A deck is stored as OpenPresentation JSON in the same revisioned store as Pages. Agents write it with `carbon pages create-deck`, and people edit it in a slide editor, present it or export it to PowerPoint. Both save to the same deck.
+
+The research note behind it weighed Marp, which turns Markdown into slides. Marp is simpler if writing Markdown is the whole job, but moving a title on the slide itself would have meant building direct editing ourselves. OpenPresentation already has an editor that reads and writes the format agents produce.
+
+Images in Spaces collects generated images and Page attachments, and opens the Page or session an image came from. On a canvas, an installed agent can generate an image when you ask. Carbon tells you first that this starts a normal task with that agent’s usual tools, and the agent hands the finished PNG back to Carbon, which saves it into the project and places it on the canvas.
+
+## Rebuilding the editor
+
+A canvas is a JSON file under `canvases/` in the project, with its pages, layers and tokens. Every read returns a revision, and an edit that depends on a read passes it back. One session object owns the document and its history. The editor asks it for changes and for undo and keeps no history of its own. An agent’s edit and another window’s edit both arrive through that session, and a second history would drift from it.
+
+A few days after launch, the board gained a graphics-backed renderer to speed up large pages. Then, at the start of December, we moved the editor onto Vercel’s UI SDK, in eleven steps on one branch. Each step started from a working demo rather than porting the old editor file by file, and each one added to an interaction check that every later step, and every SDK update, has to pass. The new editor replaced the old one at the first step. Until enough features came back, the branch stayed off main, and I decided when it was ready. It merged on 2 December and shipped in 0.31.14 the same day.
+
+The big trade-off was the renderer. Paper, another design tool, draws its canvas as real HTML and CSS, as Carbon does. Figma uses a GPU renderer. We kept the board as HTML and made it cheap instead: draw only the layers in view, share one resize observer, keep layers on their own compositing layer. The migration plan records these numbers from a test page on a production build. With 100,000 vectors, the page opened in 1.3 seconds at 100%, and panning held 17 ms a frame. With 10,000 layers, a later fix cut the script time of each zoom event from 136–407 ms to 0.5–1.4 ms. The graphics renderer was deleted in the last step.
+
+Keeping the board as HTML is what lets the rest of this article work. The canvas is drawn with the same CSS an agent writes, exports and reads back, so what the agent writes is what you see on the board.
+
+[Matthieu Duchatellier](<https://matthieu.pm/>) Writing about product, design, and AI.
 
 ---
 
