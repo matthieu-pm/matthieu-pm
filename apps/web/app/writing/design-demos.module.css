@@ -916,3 +916,10 @@
     animation: none !important;
   }
 }
+
+/* On a phone the canvas, its toolbar and the chat card share one column, so the embed gets more height. */
+@media (max-width: 720px) {
+  iframe.workspaceFrame {
+    height: min(640px, 78svh);
+  }
+}

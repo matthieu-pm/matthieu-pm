@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { createRoot } from "react-dom/client"
 
 import Chat from "@/components/Chat"
@@ -405,6 +405,21 @@ function Workspace() {
   const [log, setLog] = useState([])
   const sidebarOpen = sidebar ?? width !== "narrow"
   const inspectorOpen = inspector ?? width === "wide"
+  // A phone-width embed fitted to both screens shows them too small to read, so it frames Today alone.
+  const frame = () => {
+    if (width !== "narrow") return api.current?.fit()
+    api.current?.viewport.fit({ left: 0, top: 0, right: 390, bottom: 720 }, { padding: 24, maxZoom: 1 })
+  }
+
+  useEffect(() => {
+    if (width !== "narrow") return
+    let tries = 0
+    const wait = setInterval(() => {
+      if (api.current?.viewport || ++tries > 40) clearInterval(wait)
+      if (api.current?.viewport) frame()
+    }, 100)
+    return () => clearInterval(wait)
+  }, [width])
 
   const build = async (text) => {
     const run = ++turn.current
@@ -426,7 +441,11 @@ function Workspace() {
         elements: [...doc.elements, ...structuredClone(group)],
       }))
       // Fit once the first drafted layer is on the page, as Carbon's own canvas demo does.
-      if (index === 0) requestAnimationFrame(() => api.current?.fit())
+      // On a phone the open transcript would cover the card, so it folds back to the composer.
+      if (index === 0) {
+        if (width === "narrow") dock.setOpen(false)
+        requestAnimationFrame(frame)
+      }
     }
     await sleep(900)
     if (!live()) return

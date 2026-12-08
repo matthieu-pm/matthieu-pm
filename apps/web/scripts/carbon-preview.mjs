@@ -13,6 +13,69 @@ import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
+const licenseFile = /^(licen[cs]e|copying|notice)([-_.][\w.-]*)?$/i
+
+/**
+ * Collects the npm packages whose code ends up in the emitted chunks, so
+ * their licence and copyright notices can ship beside the bundle.
+ */
+function bundledPackages(found) {
+  return {
+    name: "carbon-preview-bundled-packages",
+    generateBundle(_, bundle) {
+      for (const file of Object.values(bundle)) {
+        for (const id of file.moduleIds ?? Object.keys(file.modules ?? {})) {
+          const path = id.replace(/^\0/, "").split("?")[0]
+          const at = path.lastIndexOf("/node_modules/")
+          if (at < 0) continue
+          const rest = path.slice(at + "/node_modules/".length).split("/")
+          const name = rest[0].startsWith("@") ? `${rest[0]}/${rest[1]}` : rest[0]
+          found.set(name, path.slice(0, at) + "/node_modules/" + name)
+        }
+      }
+    },
+  }
+}
+
+const author = ({ author }) =>
+  (typeof author === "string" ? author : author?.name)?.replace(/\s*[<(].*$/, "")
+const source = ({ repository }) =>
+  (typeof repository === "string" ? repository : repository?.url)?.replace(/^git\+/, "")
+
+/** Writes one notice section per bundled package, with its licence text in full. */
+function writeNotices(found, file) {
+  const sections = [...found.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([name, root]) => {
+      const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
+      const texts = readdirSync(root)
+        .filter((entry) => licenseFile.test(entry))
+        .sort()
+        .map((entry) => readFileSync(join(root, entry), "utf8").trim())
+      const license =
+        manifest.license ?? manifest.licenses?.map((l) => l.type).join(", ") ?? "unknown"
+      const body = texts.length
+        ? texts.map((text) => "```\n" + text + "\n```").join("\n\n")
+        : [
+            `The package declares the ${license} licence and ships no licence file.`,
+            author(manifest) && `Copyright holder: ${author(manifest)}.`,
+            source(manifest) && `Source: <${source(manifest)}>.`,
+          ]
+            .filter(Boolean)
+            .join(" ")
+      return `## ${name} ${manifest.version}\n\nLicence: ${license}\n\n${body}`
+    })
+  writeFileSync(
+    file,
+    "# Bundled package notices\n\n" +
+      "The npm packages compiled into this preview, with the licence and copyright " +
+      "notices each one ships. Carbon's own licence is in `LICENSE`, and the other " +
+      "work Carbon ships is in `THIRD-PARTY-LICENSES.md`.\n\n" +
+      sections.join("\n\n---\n\n") +
+      "\n"
+  )
+}
+
 /**
  * Builds an article's live Carbon preview from a pinned revision of the Carbon
  * repository: the desktop sources are archived at `revision`, the entry folder
@@ -64,9 +127,16 @@ export async function buildCarbonPreview({ carbonPath, revision, entry, output }
         load("@tailwindcss/vite"),
       ])
 
+    const packages = new Map()
+    // Tailwind inlines App.css's own @imports, so those packages never show up as modules.
+    for (const [, name] of readFileSync(css, "utf8").matchAll(
+      /^@import "((?:@[^/"]+\/)?[^./@"][^/"]*)/gm
+    )) {
+      packages.set(name, join(root, "node_modules", name))
+    }
     await build({
       root,
-      plugins: [react(), tailwind()],
+      plugins: [react(), tailwind(), bundledPackages(packages)],
       configFile: false,
       publicDir: false,
       base: "./",
@@ -87,7 +157,7 @@ export async function buildCarbonPreview({ carbonPath, revision, entry, output }
         emptyOutDir: true,
         assetsInlineLimit: 0,
       },
-      worker: { format: "es" },
+      worker: { format: "es", plugins: () => [bundledPackages(packages)] },
     })
     const dist = join(temporary, "dist")
     const media = readdirSync(dist, { recursive: true }).filter((file) =>
@@ -98,6 +168,9 @@ export async function buildCarbonPreview({ carbonPath, revision, entry, output }
     for (const license of ["LICENSE", "THIRD-PARTY-LICENSES.md"]) {
       cpSync(join(temporary, license), join(dist, license))
     }
+    if (!packages.has("react-dom"))
+      throw new Error("No bundled packages were found; the notices would be incomplete.")
+    writeNotices(packages, join(dist, "THIRD-PARTY-NOTICES.md"))
     rmSync(output, { recursive: true, force: true })
     cpSync(dist, output, { recursive: true })
   } finally {

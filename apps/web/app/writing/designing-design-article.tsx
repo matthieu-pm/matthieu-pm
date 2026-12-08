@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import styles from "./article.module.css"
 import visuals from "./atoms-visuals.module.css"
+import demos from "./design-demos.module.css"
 import {
   AgentPreviewDemo,
   CommentThreadDemo,
@@ -34,13 +35,16 @@ export function DesigningDesignArticle() {
           watch the edits land on the canvas you have open.
         </p>
         <p>
-          This is Carbon’s own canvas editor running with a made-up project.
-          Send any message in Canvas chat and an agent will add the card that
-          Maya’s comment asks for.
+          Below is Carbon’s real canvas editor, running on a made-up project
+          with no agent behind it. Whatever you send in Canvas chat, a scripted
+          reply plays the same build: it drafts the card Maya’s comment asks
+          for, then saves it. You can edit the canvas, but the rail, the model
+          picker and the rest of the app do nothing here, and everything resets
+          when you reload the page.
         </p>
         <DesignFigure>
           <iframe
-            className={visuals.workspaceFrame}
+            className={`${visuals.workspaceFrame} ${demos.workspaceFrame}`}
             src="/writing/design-workspace/index.html"
             title="Carbon Design workspace"
           />
@@ -141,8 +145,10 @@ export function DesigningDesignArticle() {
         <p>
           The round trip is tested the strict way. A check exports every
           top-level layer of a canvas, writes each one back over itself, and
-          expects no difference. A canvas can also hold a live React layer, a
-          TSX component that runs on the board.
+          expects no difference. A canvas can also hold a React layer. Its TSX
+          source and CSS live in files beside the canvas. In the current editor,
+          the board shows a placeholder for it, and the server still renders it
+          when it captures the canvas.
         </p>
       </section>
 
@@ -239,8 +245,9 @@ export function DesigningDesignArticle() {
       <section className={styles.prose} aria-labelledby="spaces">
         <h2 id="spaces">Decks and images in Spaces</h2>
         <p>
-          The same release gave Spaces, Carbon’s document workspace, two
-          neighbors for the canvas: slide decks and images. A deck is stored as
+          Carbon 0.31.1, the release that introduced the Design workspace, also
+          gave Spaces, Carbon’s document workspace, two neighbors for the
+          canvas: slide decks and images. A deck is stored as
           OpenPresentation JSON in the same revisioned store as Pages. Agents
           write it with <code>carbon pages create-deck</code>, and people edit
           it in a slide editor, present it or export it to PowerPoint. Both save
@@ -290,11 +297,12 @@ export function DesigningDesignArticle() {
           its canvas as real HTML and CSS, as Carbon does. Figma uses a GPU
           renderer. We kept the board as HTML and made it cheap instead: draw
           only the layers in view, share one resize observer, keep layers on
-          their own compositing layer. On a production build, a page of 100,000
-          vectors opens in 1.3 seconds at 100%, and panning holds 17 ms a frame.
-          On a page of 10,000 layers, a later fix cut the script time of each
-          zoom event from 136–407 ms to 0.5–1.4 ms. The graphics renderer was
-          deleted in the last step.
+          their own compositing layer. The migration plan records these numbers from a test
+          page on a production build. With 100,000 vectors, the page opened in
+          1.3 seconds at 100%, and panning held 17 ms a frame. With 10,000
+          layers, a later fix cut the script time of each zoom event from
+          136–407 ms to 0.5–1.4 ms. The graphics renderer was deleted in the
+          last step.
         </p>
         <p>
           Keeping the board as HTML is what lets the rest of this article work.

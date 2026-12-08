@@ -25,7 +25,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 - [Utilities — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/utilities)
 - [Design Engineers — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/designers)
 - [Great UI](https://matthieu.pm/skills/great-ui)
-- [Designing the Design workspace in Carbon](https://matthieu.pm/writing/designing-design-workspace)
+- [Designing a canvas for agents](https://matthieu.pm/writing/designing-design-workspace)
 - [Designing Atoms in Carbon](https://matthieu.pm/writing/designing-atoms)
 - [Write the interface](https://matthieu.pm/writing/ux-writing)
 - [From Prompt to Product](https://matthieu.pm/writing/ai-design-engineer)
@@ -74,9 +74,9 @@ https://matthieu.pm/skills/great-ui
 
 ## Writing
 
-### Designing the Design workspace in Carbon
+### Designing a canvas for agents
 
-How Carbon’s Design workspace was designed and built, a case study
+How the Design workspace was designed and created in Carbon, a case study
 
 https://matthieu.pm/writing/designing-design-workspace
 
@@ -1435,13 +1435,13 @@ https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
 
 ---
 
-# Designing the Design workspace in Carbon
+# Designing a canvas for agents
 
 Source: https://matthieu.pm/writing/designing-design-workspace
 
-# Designing the Design workspace in Carbon
+# Designing a canvas for agents
 
-How Carbon’s Design workspace was designed and built, a case study
+How the Design workspace was designed and created in Carbon, a case study
 
  By Matthieu Duchatellier
 
@@ -1451,7 +1451,7 @@ A designer draws a screen in a design tool. A coding agent builds it in the repo
 
 The guide Carbon gives agents for design work ends with one rule: never estimate values from a screenshot. The Design workspace is built so that an agent never has to. The design is a file in the project, next to the code. Agents read it and edit it through the same `carbon` command they use for everything else, and you watch the edits land on the canvas you have open.
 
-This is Carbon’s own canvas editor running with a made-up project. Send any message in Canvas chat and an agent will add the card that Maya’s comment asks for.
+Below is Carbon’s real canvas editor, running on a made-up project with no agent behind it. Whatever you send in Canvas chat, a scripted reply plays the same build: it drafts the card Maya’s comment asks for, then saves it. You can edit the canvas, but the rail, the model picker and the rest of the app do nothing here, and everything resets when you reload the page.
 
 ## A canvas beside the chat
 
@@ -1527,7 +1527,7 @@ export default function CanvasDesign() {
   return (    <div id={"q7m2x1"} data-name={"Reminder"} style={{"position":"relative","width":"342px","height":"96px","borderRadius":"var(--card)","background":"var(--mist)"}}>      <svg id={"b4k8w0"} data-name={"Drop"} style={{"position":"absolute","left":"22px","top":"32px","width":"24px","height":"33px"}} viewBox={"0 0 24 33"}><path d={"M12 0C12 0 0 14 0 21a12 12 0 0 0 24 0C24 14 12 0 12 0Z"} fill={"var(--leaf)"}></path></svg>      <span id={"t1n5r3"} data-name={"Reminder title"} style={{"position":"absolute","left":"62px","top":"26px","width":"max-content","color":"var(--ink)","fontSize":"16px","fontWeight":"600"}}>{"Water the fern"}</span>      <span id={"d9c2h6"} data-name={"Reminder detail"} style={{"position":"absolute","left":"62px","top":"50px","width":"max-content","color":"var(--muted)","fontSize":"14px"}}>{"Tomorrow, 8:00 · 250 ml"}</span>      <div id={"f3p7s4"} data-name={"Done"} style={{"position":"absolute","left":"244px","top":"30px","width":"fit-content","height":"fit-content","display":"flex","alignItems":"center","padding":"8px 16px","borderRadius":"999px","background":"var(--leaf)"}}>        <span id={"l6v1z8"} data-name={"Done label"} style={{"width":"max-content","color":"#ffffff","fontSize":"14px","fontWeight":"600"}}>{"Done"}</span>      </div>    </div>  );
 }
 
-The round trip is tested the strict way. A check exports every top-level layer of a canvas, writes each one back over itself, and expects no difference. A canvas can also hold a live React layer, a TSX component that runs on the board.
+The round trip is tested the strict way. A check exports every top-level layer of a canvas, writes each one back over itself, and expects no difference. A canvas can also hold a React layer. Its TSX source and CSS live in files beside the canvas. In the current editor, the board shows a placeholder for it, and the server still renders it when it captures the canvas.
 
 ## Exact values, named once
 
@@ -1641,7 +1641,7 @@ Agents work through comments the way a person works through a review. They list 
 
 ## Decks and images in Spaces
 
-The same release gave Spaces, Carbon’s document workspace, two neighbors for the canvas: slide decks and images. A deck is stored as OpenPresentation JSON in the same revisioned store as Pages. Agents write it with `carbon pages create-deck`, and people edit it in a slide editor, present it or export it to PowerPoint. Both save to the same deck.
+Carbon 0.31.1, the release that introduced the Design workspace, also gave Spaces, Carbon’s document workspace, two neighbors for the canvas: slide decks and images. A deck is stored as OpenPresentation JSON in the same revisioned store as Pages. Agents write it with `carbon pages create-deck`, and people edit it in a slide editor, present it or export it to PowerPoint. Both save to the same deck.
 
 The research note behind it weighed Marp, which turns Markdown into slides. Marp is simpler if writing Markdown is the whole job, but moving a title on the slide itself would have meant building direct editing ourselves. OpenPresentation already has an editor that reads and writes the format agents produce.
 
@@ -1653,7 +1653,7 @@ A canvas is a JSON file under `canvases/` in the project, with its pages, layers
 
 A few days after launch, the board gained a graphics-backed renderer to speed up large pages. Then, at the start of December, we moved the editor onto Vercel’s UI SDK, in eleven steps on one branch. Each step started from a working demo rather than porting the old editor file by file, and each one added to an interaction check that every later step, and every SDK update, has to pass. The new editor replaced the old one at the first step. Until enough features came back, the branch stayed off main, and I decided when it was ready. It merged on 2 December and shipped in 0.31.14 the same day.
 
-The big trade-off was the renderer. Paper, another design tool, draws its canvas as real HTML and CSS, as Carbon does. Figma uses a GPU renderer. We kept the board as HTML and made it cheap instead: draw only the layers in view, share one resize observer, keep layers on their own compositing layer. On a production build, a page of 100,000 vectors opens in 1.3 seconds at 100%, and panning holds 17 ms a frame. On a page of 10,000 layers, a later fix cut the script time of each zoom event from 136–407 ms to 0.5–1.4 ms. The graphics renderer was deleted in the last step.
+The big trade-off was the renderer. Paper, another design tool, draws its canvas as real HTML and CSS, as Carbon does. Figma uses a GPU renderer. We kept the board as HTML and made it cheap instead: draw only the layers in view, share one resize observer, keep layers on their own compositing layer. The migration plan records these numbers from a test page on a production build. With 100,000 vectors, the page opened in 1.3 seconds at 100%, and panning held 17 ms a frame. With 10,000 layers, a later fix cut the script time of each zoom event from 136–407 ms to 0.5–1.4 ms. The graphics renderer was deleted in the last step.
 
 Keeping the board as HTML is what lets the rest of this article work. The canvas is drawn with the same CSS an agent writes, exports and reads back, so what the agent writes is what you see on the board.
 
