@@ -37,10 +37,30 @@ function bundledPackages(found) {
   }
 }
 
-const author = ({ author }) =>
-  (typeof author === "string" ? author : author?.name)?.replace(/\s*[<(].*$/, "")
-const source = ({ repository }) =>
-  (typeof repository === "string" ? repository : repository?.url)?.replace(/^git\+/, "")
+/**
+ * Upstream notices for bundled packages whose npm tarball ships no licence
+ * file, copied verbatim from the repository at a reviewed commit.
+ */
+const upstreamNotices = {
+  "react-remove-scroll-bar": {
+    file: "react-remove-scroll-bar.LICENSE",
+    source:
+      "https://github.com/theKashey/react-remove-scroll-bar/blob/8ca9ba5ea52de03308fe8ced94f7b159a44d28ff/LICENSE",
+  },
+}
+
+function upstreamNotice(name) {
+  const notice = upstreamNotices[name]
+  if (!notice)
+    throw new Error(
+      `${name} ships no licence file. Add its upstream notice to scripts/preview-notices.`
+    )
+  const text = readFileSync(
+    fileURLToPath(new URL(`./preview-notices/${notice.file}`, import.meta.url)),
+    "utf8"
+  ).trim()
+  return `The npm package ships no licence file. This is the upstream notice from <${notice.source}>.\n\n\`\`\`\n${text}\n\`\`\``
+}
 
 /** Writes one notice section per bundled package, with its licence text in full. */
 function writeNotices(found, file) {
@@ -56,13 +76,7 @@ function writeNotices(found, file) {
         manifest.license ?? manifest.licenses?.map((l) => l.type).join(", ") ?? "unknown"
       const body = texts.length
         ? texts.map((text) => "```\n" + text + "\n```").join("\n\n")
-        : [
-            `The package declares the ${license} licence and ships no licence file.`,
-            author(manifest) && `Copyright holder: ${author(manifest)}.`,
-            source(manifest) && `Source: <${source(manifest)}>.`,
-          ]
-            .filter(Boolean)
-            .join(" ")
+        : upstreamNotice(name)
       return `## ${name} ${manifest.version}\n\nLicence: ${license}\n\n${body}`
     })
   writeFileSync(
