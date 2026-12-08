@@ -1,0 +1,1 @@
+export{ft as Mermaid}from"./index-B1TfYMfu.js";

@@ -182,7 +182,7 @@ function Chat({
   )
 }
 
-function StepControls({
+export function StepControls({
   step,
   count,
   onStep,

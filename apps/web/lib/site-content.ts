@@ -1,5 +1,10 @@
 // Only published pages belong here. Draft and archived skills stay private.
 export const articles = {
+  "designing-design-workspace": {
+    title: "Designing the Design workspace in Carbon",
+    description:
+      "How Carbon’s Design workspace was designed and built, a case study",
+  },
   "designing-atoms": {
     title: "Designing Atoms in Carbon",
     description:

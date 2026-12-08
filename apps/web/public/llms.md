@@ -38,6 +38,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 ## Writing
 
+- [Designing the Design workspace in Carbon](https://matthieu.pm/writing/designing-design-workspace): A case study in designing and building a canvas that people and coding agents edit together.
 - [Designing Atoms in Carbon](https://matthieu.pm/writing/designing-atoms): A case study in building persistent assistants for recurring work.
 - [Write the interface](https://matthieu.pm/writing/ux-writing): Guide to useful interface labels, buttons, and messages, with ten short exercises.
 - [From Prompt to Product](https://matthieu.pm/writing/ai-design-engineer): Introduction to prompting, building, and refining interfaces with AI.
