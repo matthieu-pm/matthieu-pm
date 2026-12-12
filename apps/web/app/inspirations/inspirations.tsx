@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { useThemeChange, useThemePreference } from "@/components/theme-provider"
+import { VideoSources } from "@/components/video-sources"
 import Link from "next/link"
 import { createPortal } from "react-dom"
 import { useSelectedLayoutSegment } from "next/navigation"
@@ -273,12 +274,8 @@ function ResourceVideo({
     const syncPlayback = () => {
       if (motion.matches) {
         video.pause()
-        if (video.hasAttribute("src")) {
-          video.removeAttribute("src")
-          video.load()
-        }
+        if (video.currentSrc) video.load()
       } else if (visible && !document.hidden) {
-        if (!video.hasAttribute("src")) video.src = resource.previewVideo
         void video.play().catch(() => {})
       } else {
         video.pause()
@@ -312,8 +309,9 @@ function ResourceVideo({
       playsInline
       preload="none"
       disablePictureInPicture
-      onError={onError}
-    />
+    >
+      <VideoSources src={resource.previewVideo} onError={onError} />
+    </video>
   )
 }
 

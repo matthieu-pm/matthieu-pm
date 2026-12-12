@@ -225,7 +225,6 @@ export default function Page() {
                   <ProjectVideoLink
                     {...linkProps}
                     videoSrc={project.video}
-                    webmFallback={project.webmFallback}
                     projectName={project.name}
                   >
                     {content}

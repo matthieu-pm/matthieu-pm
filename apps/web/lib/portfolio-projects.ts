@@ -18,7 +18,6 @@ export const projects: {
   href: string
   logo: string | null
   video?: string
-  webmFallback?: string
   showOnResume?: boolean
   stack: (keyof typeof technologies)[]
 }[] = [
@@ -53,7 +52,6 @@ export const projects: {
     href: "https://carbonhq.sh",
     logo: "/logos/carbon.svg",
     video: "/videos/carbon.mp4?v=4",
-    webmFallback: "/videos/carbon.webm?v=4",
     stack: ["rust", "typescript", "tauri"],
   },
   {
