@@ -1,3 +1,4 @@
+import { workerEnv } from "./cloudflare"
 import { catalogues, navigation } from "../app/inspirations/catalogues"
 import { siteConfig } from "../app/site-config"
 import { htmlToMarkdown } from "./markdown"
@@ -55,23 +56,17 @@ export async function readPublishedContent(id: string, requestUrl: string) {
   // Fetch only known public paths from a trusted deployment. Caller-supplied
   // URLs, query strings, cookies and authorization headers are never forwarded.
   let origin: string = siteConfig.url
-  if (process.env.VERCEL_URL) origin = `https://${process.env.VERCEL_URL}`
-  else if (process.env.NODE_ENV !== "production") {
+  if (process.env.NODE_ENV !== "production") {
     const local = new URL(requestUrl)
     if (["localhost", "127.0.0.1", "[::1]"].includes(local.hostname)) {
       origin = local.origin
     }
   }
   const headers = new Headers({ Accept: "text/html" })
-  if (process.env.VERCEL && process.env.VERCEL_AUTOMATION_BYPASS_SECRET) {
-    headers.set(
-      "x-vercel-protection-bypass",
-      process.env.VERCEL_AUTOMATION_BYPASS_SECRET
-    )
-  }
-  const response = await fetch(new URL(entry.path, origin), {
+  const deployment = workerEnv()?.WORKER_SELF_REFERENCE ?? globalThis
+  const response = await deployment.fetch(new URL(entry.path, origin).href, {
     headers,
-    redirect: "error",
+    redirect: "manual",
     next: { revalidate: 3600 },
     signal: AbortSignal.timeout(15_000),
   })

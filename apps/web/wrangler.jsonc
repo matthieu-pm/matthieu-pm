@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "matthieu-pm",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "matthieu.pm", "custom_domain": true },
+    { "pattern": "www.matthieu.pm", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "matthieu-pm" }
+  ],
+  "r2_buckets": [
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "matthieu-pm-cache" },
+    { "binding": "VIDEOS", "bucket_name": "matthieu-pm-videos" },
+    { "binding": "ACTIVITY", "bucket_name": "matthieu-pm-activity" }
+  ],
+  "images": { "binding": "IMAGES" }
+}

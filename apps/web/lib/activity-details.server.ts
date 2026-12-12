@@ -1,3 +1,4 @@
+import { workerEnv } from "./cloudflare"
 import {
   activityDetailsSchema,
   type ActivityDetailsSnapshot,
@@ -6,6 +7,12 @@ import { getActivityStorage } from "./activity-r2"
 
 export async function getActivityDetails(): Promise<ActivityDetailsSnapshot | null> {
   try {
+    const bucket = workerEnv()?.ACTIVITY
+    if (bucket) {
+      const object = await bucket.get("activity/details.json")
+      return object ? activityDetailsSchema.parse(await object.json()) : null
+    }
+
     const storage = getActivityStorage()
     if (!storage) return null
 

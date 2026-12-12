@@ -16,7 +16,6 @@ function responseHeaders(request: Request) {
     "https://claude.ai",
     "https://chatgpt.com",
     "https://chat.openai.com",
-    ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
   ])
   if (process.env.NODE_ENV !== "production") {
     const local = new URL(request.url)

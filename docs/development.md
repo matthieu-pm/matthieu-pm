@@ -15,7 +15,7 @@ monorepo. It is responsive, accessible, and optimized for fast loading.
 - Project, skills, impact, and contact sections
 - Downloadable résumé
 - Optimized images and locally optimized Geist typography
-- Vercel Analytics and Speed Insights
+- Cloudflare Web Analytics
 - Shared UI workspace configured for shadcn/ui components
 - No environment variables or external database required
 
@@ -51,8 +51,7 @@ not provide a persistent event stream.
 Published pages are explicitly listed in `apps/web/lib/site-content.ts`; drafts
 and hidden pages are excluded. Collection changes are picked up from the existing
 catalogues. Article metadata is shared with the writing pages. Full page text is
-converted from the current deployment’s rendered HTML and cached for up to an
-hour. External collection links are returned as references and never fetched.
+converted from the current deployment’s rendered HTML. External collection links are returned as references and never fetched.
 Results report temporarily unavailable pages instead of inventing content.
 
 To connect to a local development server, use `http://localhost:3001/api/mcp`.
@@ -94,7 +93,7 @@ the page. After deploying, scan the public URL with
 | [Bun](https://bun.sh/)                        | Package manager and script runner              |
 | [Turborepo](https://turborepo.com/)           | Monorepo task orchestration                    |
 | CSS Modules                                   | Component-scoped styling                       |
-| [Vercel](https://vercel.com/)                 | Hosting, analytics, and performance monitoring |
+| [Cloudflare](https://www.cloudflare.com/)     | Workers, R2, image delivery, and web analytics |
 
 ## Getting started
 
@@ -106,7 +105,7 @@ the page. After deploying, scan the public URL with
 ### Install and run locally
 
 ```bash
-git clone https://gitlab.com/wondertale-dev/matthieu-pm.git
+git clone https://github.com/matthieu-pm/matthieu-pm.git
 cd matthieu-pm
 bun install
 bun run dev
@@ -177,19 +176,38 @@ Import shared components in the web application like this:
 import { Button } from "@workspace/ui/components/button"
 ```
 
-## Deploying to Vercel
+## Deploying to Cloudflare
 
-1. Import the repository into Vercel.
-2. Select **Next.js** as the framework preset.
-3. Set the root directory to `apps/web`.
-4. Use `bun run build` as the build command.
-5. Leave the output directory on the Next.js default.
-6. Deploy the project.
+Use Bun 1.3.5 and Node.js 24. From the repository root, authenticate
+Wrangler with the account that owns `matthieu.pm` and check the account before deploying.
 
-The activity details use `ACTIVITY_DETAILS_URL`, the public URL of an aggregate
-JSON file in Vercel Blob. The rest of the site works without it. After deployment,
-enable Analytics and Speed Insights in the Vercel dashboard to collect their
-respective metrics.
+```sh
+bun install --frozen-lockfile
+cd apps/web
+bunx wrangler whoami
+bun run deploy:cloudflare
+```
+
+The deploy command builds Next.js with OpenNext, populates the private
+`matthieu-pm-cache` R2 bucket, and publishes the `matthieu-pm` Worker and its
+assets. Run `bun run build:cloudflare` followed by `bunx wrangler deploy --dry-run`
+to check the bundle without publishing.
+
+The build excludes MP4s from Workers static assets and maps their public URLs to
+SHA-256 keys. The deploy command uploads the originals to the private
+`matthieu-pm-videos` R2 bucket before publishing the Worker. This keeps older
+deployments usable and supports byte ranges for playback and seeking. Use the
+deploy script so the video and cache uploads run before the release.
+
+The Worker serves `matthieu.pm` and `www.matthieu.pm`. The zone's redirect
+rule sends HTTP and www requests to the HTTPS apex with a 308, preserving the
+path and query. Cloudflare injects Web Analytics at the zone level. OpenNext
+uses the Images binding for Next.js images and a self-reference binding to
+fetch published pages for Markdown and MCP.
+
+After deploying, check the homepage, an article with `Accept: text/markdown`,
+a `get_content` call at `/mcp`, and `/api/activity-details?week=YYYY-MM-DD`
+with a recent Sunday. The separate Dither app has its own deployment.
 
 ### Activity details sync
 
@@ -211,9 +229,13 @@ editor tab completions, so that metric is omitted.
 
 Only weekly totals and model labels are published. Prompts, messages, paths,
 repository names, commit SHAs, and call IDs remain local. The private cache and logs
-live in `~/.local/share/matthieu-activity`. Uploads use the linked project's Blob
-credentials through Vercel CLI; keep `.env.local` untracked. The website refreshes
-expanded week statistics every minute, and the public blob cache lasts 60 seconds.
+live in `~/.local/share/matthieu-activity`. The collector publishes
+`activity/details.json` to the private `matthieu-pm-activity` R2 bucket. The
+Worker reads the snapshot through its `ACTIVITY` binding and validates the data
+before returning a single week. Keep the collector's credentials local. Local
+Next.js development can use read-only R2 credentials via `ACTIVITY_R2_ENDPOINT`,
+`ACTIVITY_R2_BUCKET`, `ACTIVITY_R2_ACCESS_KEY_ID` and `ACTIVITY_R2_SECRET_ACCESS_KEY`
+in an untracked `.env.local`.
 
 ## Use it as a template
 
