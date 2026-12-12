@@ -43,7 +43,7 @@ const nextConfig: NextConfig = {
         has: [
           {
             type: "host",
-            value: "matthieu-pm.vercel.app",
+            value: "www.matthieu.pm",
           },
         ],
         destination: "https://matthieu.pm/:path*",

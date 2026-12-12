@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server"
 
+import { workerEnv } from "@/lib/cloudflare"
 import { htmlToMarkdown } from "@/lib/markdown"
 import { siteConfig } from "@/app/site-config"
 
@@ -9,13 +10,10 @@ export async function GET(request: NextRequest) {
     return new Response("Not found", { status: 404 })
   }
 
-  // Use this deployment's origin, never a caller-supplied fetch destination.
-  const origin = process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : request.nextUrl.origin
-  const source = new URL(origin)
+  const worker = workerEnv()?.WORKER_SELF_REFERENCE
+  const source = new URL(worker ? siteConfig.url : request.nextUrl.origin)
   if (
-    !process.env.VERCEL &&
+    !worker &&
     !["localhost", "127.0.0.1", "[::1]"].includes(source.hostname)
   ) {
     return new Response("Invalid origin", { status: 400 })
@@ -27,16 +25,9 @@ export async function GET(request: NextRequest) {
   }
 
   const headers = new Headers({ Accept: "text/html" })
-  if (process.env.VERCEL_AUTOMATION_BYPASS_SECRET) {
-    headers.set(
-      "x-vercel-protection-bypass",
-      process.env.VERCEL_AUTOMATION_BYPASS_SECRET
-    )
-  }
-
   let upstream: Response
   try {
-    upstream = await fetch(source, {
+    upstream = await (worker ?? globalThis).fetch(source.href, {
       headers,
       redirect: "manual",
       cache: "no-store",

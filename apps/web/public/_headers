@@ -1,0 +1,13 @@
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/llms.md
+  Content-Type: text/markdown; charset=utf-8
+
+/.well-known/ai-catalog.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+
+/.well-known/agent-skills/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate

@@ -5,6 +5,8 @@ export default [
   ...nextJsConfig,
   {
     ignores: [
+      ".open-next/**",
+      ".wrangler/**",
       "lib/vendor/ascii-sky/**",
       "public/writing/atoms-workspace/**",
       "public/writing/design-workspace/**",
