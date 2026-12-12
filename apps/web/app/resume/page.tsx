@@ -11,7 +11,7 @@ import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { projects, technologies } from "@/lib/portfolio-projects"
+import { resumeProjects, technologies } from "@/lib/portfolio-projects"
 import stack from "../inspirations/data/stack.json"
 import { InspirationsOrb } from "../inspirations/inspirations-orb"
 import { siteConfig } from "../site-config"
@@ -236,7 +236,7 @@ export default function ResumePage() {
           aria-labelledby="project-title"
         >
           <h2 id="project-title">Selected projects</h2>
-          {projects.map((project) => (
+          {resumeProjects.map((project) => (
             <ResumeRow
               key={project.name}
               entry={{
