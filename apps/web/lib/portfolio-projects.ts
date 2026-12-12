@@ -1,5 +1,7 @@
 export const technologies = {
   nextdotjs: "Next.js",
+  react: "React",
+  convex: "Convex",
   typescript: "TypeScript",
   tauri: "Tauri",
   rust: "Rust",
@@ -16,6 +18,7 @@ export const projects: {
   href: string
   logo: string | null
   video?: string
+  showOnResume?: boolean
   stack: (keyof typeof technologies)[]
 }[] = [
   {
@@ -25,6 +28,15 @@ export const projects: {
     logo: null,
     video: "/videos/inspirations.mp4",
     stack: ["bun", "nextdotjs", "modelcontextprotocol"],
+  },
+  {
+    name: "Atlas",
+    description: "Prepare your exams with AI-powered MCQs",
+    href: "https://atlasapp.fr",
+    logo: "/logos/atlas.svg",
+    video: "/videos/atlas.mp4?v=5",
+    showOnResume: false,
+    stack: ["nextdotjs", "react", "convex"],
   },
   {
     name: "Atrium",
@@ -51,3 +63,7 @@ export const projects: {
     stack: ["tanstack", "neon", "typescript"],
   },
 ]
+
+export const resumeProjects = projects.filter(
+  (project) => project.showOnResume !== false
+)
