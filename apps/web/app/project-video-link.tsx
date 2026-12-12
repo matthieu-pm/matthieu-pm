@@ -3,21 +3,17 @@
 import Link from "next/link"
 import { useEffect, useId, useRef, useState, type ComponentProps } from "react"
 import { createPortal } from "react-dom"
+import { VideoSources } from "@/components/video-sources"
 import styles from "./project-video-link.module.css"
 
 type Preview = { left: number; top: number; reducedMotion: boolean }
 
 export function ProjectVideoLink({
   videoSrc,
-  webmFallback,
   projectName,
   children,
   ...props
-}: ComponentProps<typeof Link> & {
-  videoSrc: string
-  webmFallback?: string
-  projectName: string
-}) {
+}: ComponentProps<typeof Link> & { videoSrc: string; projectName: string }) {
   const id = useId()
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [preview, setPreview] = useState<Preview | null>(null)
@@ -123,7 +119,6 @@ export function ProjectVideoLink({
           >
             <video
               className={styles.video}
-              src={webmFallback ? undefined : videoSrc}
               aria-label={`${projectName} product demo`}
               autoPlay={!preview.reducedMotion}
               loop
@@ -131,21 +126,8 @@ export function ProjectVideoLink({
               playsInline
               preload="auto"
               disablePictureInPicture
-              onError={webmFallback ? undefined : close}
             >
-              {webmFallback && (
-                <>
-                  <source
-                    src={videoSrc}
-                    type='video/mp4; codecs="avc1.640028"'
-                  />
-                  <source
-                    src={webmFallback}
-                    type="video/webm"
-                    onError={close}
-                  />
-                </>
-              )}
+              <VideoSources src={videoSrc} onError={close} />
             </video>
           </div>,
           document.body
