@@ -9,10 +9,15 @@ type Preview = { left: number; top: number; reducedMotion: boolean }
 
 export function ProjectVideoLink({
   videoSrc,
+  webmFallback,
   projectName,
   children,
   ...props
-}: ComponentProps<typeof Link> & { videoSrc: string; projectName: string }) {
+}: ComponentProps<typeof Link> & {
+  videoSrc: string
+  webmFallback?: string
+  projectName: string
+}) {
   const id = useId()
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [preview, setPreview] = useState<Preview | null>(null)
@@ -118,7 +123,7 @@ export function ProjectVideoLink({
           >
             <video
               className={styles.video}
-              src={videoSrc}
+              src={webmFallback ? undefined : videoSrc}
               aria-label={`${projectName} product demo`}
               autoPlay={!preview.reducedMotion}
               loop
@@ -126,8 +131,22 @@ export function ProjectVideoLink({
               playsInline
               preload="auto"
               disablePictureInPicture
-              onError={close}
-            />
+              onError={webmFallback ? undefined : close}
+            >
+              {webmFallback && (
+                <>
+                  <source
+                    src={videoSrc}
+                    type='video/mp4; codecs="avc1.640028"'
+                  />
+                  <source
+                    src={webmFallback}
+                    type="video/webm"
+                    onError={close}
+                  />
+                </>
+              )}
+            </video>
           </div>,
           document.body
         )}
