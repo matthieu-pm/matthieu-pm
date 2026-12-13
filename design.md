@@ -55,7 +55,7 @@ Give each gap one owner. Related text belongs close together; new sections need 
 - Use concrete nouns and active verbs. Explain what a project does before describing how impressive it is. Avoid hype, unsupported outcomes, and em dashes in newly authored prose.
 - Preserve qualifications, units, sources, and uncertainty when rewriting educational content. A rewrite should improve expression without changing the claim.
 
-The homepage uses 16px body text at 1.5 line height. Identity and section headings remain 16px with weight 500. Links gain weight and an underline; they do not need bright accent colors. Reserve smaller text for subordinate footer and feedback details.
+The homepage uses 16px body text at 1.5 line height. Identity and section headings remain 16px with weight 500. Intro links and the email button have dotted underlines that turn solid on hover or keyboard focus. Reserve smaller text for subordinate footer and feedback details.
 
 ## Homepage visual baseline
 
@@ -72,7 +72,7 @@ Values are owned by `apps/web/app/page.module.css`, not by a global token packag
 | Desktop page padding | 96px vertically, 24px horizontally |
 | Major section gap | 96px desktop, 64px at widths up to 680px |
 | Project grid | Two equal columns, 16px gap; one column up to 680px |
-| Homepage avatar | 44px pixel bot with headphones |
+| Homepage avatar | 44px pixel bot with a plain rectangular screen and headphones |
 | Project card | 26px padding, 238px minimum height; 250px on mobile |
 
 The shared card in `apps/web/app/card.module.css` has an 18px outer radius, a 4px inset shell, and a 14px inner radius. Its warm neutral shell, white inset, thin borders, and low-opacity shadows create restrained depth. Reuse that geometry where already composed; do not replace it with flat generic panels or stack more shells inside it.
@@ -90,6 +90,8 @@ Keep Matthieu's identity and genuine source attribution. Do not add third-party 
 The homepage's craft is quiet: a project card lifts by 1px, links change emphasis, the contact label rolls on hover, and email copying produces brief confirmation. Keep interactions interruptible and feedback close to its trigger.
 
 The homepage bot stays still. Only its eyes follow a nearby cursor. Center the eyes when the cursor moves away, on touch, and with reduced motion enabled. Keep the portrait on the résumé.
+
+On pointer hover, the intro’s Carbon link forms the halftone mark immediately before the word. The dots return to the letters on exit. Keep the text readable and clickable throughout, and show the mark instantly with reduced motion.
 
 Email confirmation is controlled by React state and resets after 1,800ms. Repeated clicks restart the timer. Hover and focus must not keep the copied confirmation visible after its timeout. Verify both pointer and keyboard behavior when touching this control.
 

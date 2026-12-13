@@ -65,14 +65,11 @@ export function BotAvatar() {
     >
       <path
         fill="currentColor"
-        d="M2 24V10h2V7h3V4h5V1h20v3h5v3h3v3h2v14h-3V11h-3V7h-5V5H13v2H8v4H5v13Z"
+        d="M1 22V10h2V7h3V4h5V1h22v3h5v3h3v3h2v12h-3V11h-3V7h-5V4H12v3H7v4H4v11Z"
       />
-      <path fill="#858585" d="M2 19h4v16H2v-3H0V22h2zm36 0h4v3h2v10h-2v3h-4z" />
-      <path
-        fill="currentColor"
-        d="M12 10h20v2h4v4h2v19h-2v3h-4v2h-6v2h-8v-2h-6v-2H8v-3H6V16h2v-4h4Z"
-      />
-      <path fill="#050505" d="M11 15h22v3h3v16h-3v3H11v-3H8V18h3Z" />
+      <path fill="#777" d="M2 19h2v16H2v-2H0V21h2zm38 0h2v2h2v12h-2v2h-2z" />
+      <path fill="currentColor" d="M7 11h30v2h2v26h-2v2H7v-2H5V13h2Z" />
+      <rect x="8" y="15" width="28" height="22" fill="#050505" />
       <g ref={eyesRef} className={styles.eyes} fill="#fff">
         <rect x="15" y="23" width="4" height="8" />
         <rect x="25" y="23" width="4" height="8" />

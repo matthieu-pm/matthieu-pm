@@ -6,6 +6,7 @@ import { projects, technologies } from "@/lib/portfolio-projects"
 import { articles as writing } from "@/lib/site-content"
 import { ActivityBarSkeleton } from "./activity-bar"
 import { BotAvatar } from "./bot-avatar"
+import { CarbonLink } from "./carbon-link"
 import { CodingActivity } from "./coding-activity"
 import { EmailCopy } from "./email-copy"
 import { HeroSky } from "./hero-sky"
@@ -70,11 +71,14 @@ export default function Page() {
       </header>
 
       <section className={styles.intro} aria-label="Introduction">
-        <p>
-          I love building AI products. Making my own, like Forge and Carbon, has
-          taught me a lot about engineering, and it’s changed how I approach
-          product and design. Currently, I&apos;m pursuing
-          a Product Management & UX Design MSc at{" "}
+        <p className={styles.opening}>
+          I love building AI products. Making my own, like{" "}
+          <span className={styles.products}>
+            Forge and <CarbonLink />, has taught me
+          </span>{" "}
+          a lot about engineering, and it’s changed how I approach product and
+          design. Currently, I&apos;m pursuing a Product Management & UX Design
+          MSc at{" "}
           <span className={styles.educationSchools}>SKEMA & POLIMI.</span>
         </p>
         <Suspense fallback={<ActivityBarSkeleton />}>
