@@ -25,9 +25,9 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 - [Utilities — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/utilities)
 - [Design Engineers — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/designers)
 - [Great UI](https://matthieu.pm/skills/great-ui)
-- [Designing Carbon’s onboarding](https://matthieu.pm/writing/designing-onboarding)
-- [Designing a canvas for agents](https://matthieu.pm/writing/designing-design-workspace)
-- [Designing Atoms in Carbon](https://matthieu.pm/writing/designing-atoms)
+- [From dots to your first task in Carbon](https://matthieu.pm/writing/designing-onboarding)
+- [Sharing a canvas with a coding agent](https://matthieu.pm/writing/designing-design-workspace)
+- [An assistant that remembers the brief](https://matthieu.pm/writing/designing-atoms)
 - [Write the interface](https://matthieu.pm/writing/ux-writing)
 - [From Prompt to Product](https://matthieu.pm/writing/ai-design-engineer)
 - [The AI-Augmented Product Manager](https://matthieu.pm/writing/ai-product-manager)
@@ -76,19 +76,19 @@ https://matthieu.pm/skills/great-ui
 
 ## Writing
 
-### Designing Carbon’s onboarding
+### From dots to your first task in Carbon
 
 How Carbon’s logo comes to life and what it takes to start a first task.
 
 https://matthieu.pm/writing/designing-onboarding
 
-### Designing a canvas for agents
+### Sharing a canvas with a coding agent
 
 How the Design workspace was designed and created in Carbon, a case study
 
 https://matthieu.pm/writing/designing-design-workspace
 
-### Designing Atoms in Carbon
+### An assistant that remembers the brief
 
 How Atoms were designed and created in Carbon, a case study
 
@@ -1443,11 +1443,11 @@ https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
 
 ---
 
-# Designing Carbon’s onboarding
+# From dots to your first task in Carbon
 
 Source: https://matthieu.pm/writing/designing-onboarding
 
-# Designing Carbon’s onboarding
+# From dots to your first task in Carbon
 
 How Carbon’s logo comes to life and what it takes to start a first task.
 
@@ -1557,11 +1557,11 @@ That’s where I wanted onboarding to end. You can check the choices you made in
 
 ---
 
-# Designing a canvas for agents
+# Sharing a canvas with a coding agent
 
 Source: https://matthieu.pm/writing/designing-design-workspace
 
-# Designing a canvas for agents
+# Sharing a canvas with a coding agent
 
 How the Design workspace was designed and created in Carbon, a case study
 
@@ -1783,11 +1783,11 @@ Keeping the board as HTML is what lets the rest of this article work. The canvas
 
 ---
 
-# Designing Atoms in Carbon
+# An assistant that remembers the brief
 
 Source: https://matthieu.pm/writing/designing-atoms
 
-# Designing Atoms in Carbon
+# An assistant that remembers the brief
 
 How Atoms were designed and created in Carbon, a case study
 
