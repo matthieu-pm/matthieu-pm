@@ -168,12 +168,6 @@ export function DesigningOnboardingArticle() {
           pick a repository from GitHub. By the time the server question comes
           up, you know exactly which project you’re deciding about.
         </p>
-        <p>
-          There’s a small flaw in “Skip for now”. It tells you what you can
-          avoid, but leaves you to infer where the task will run. I’d try “Use
-          this Mac” here. It names the result, and it matches the choice you’ll
-          see under the message box a moment later.
-        </p>
       </section>
 
       <section className={styles.prose} aria-labelledby="new-task">

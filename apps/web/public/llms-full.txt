@@ -1545,8 +1545,6 @@ A project and a machine sound almost interchangeable when everything lives on on
 
 I put the project first. You can point to a folder you already have or pick a repository from GitHub. By the time the server question comes up, you know exactly which project you’re deciding about.
 
-There’s a small flaw in “Skip for now”. It tells you what you can avoid, but leaves you to infer where the task will run. I’d try “Use this Mac” here. It names the result, and it matches the choice you’ll see under the message box a moment later.
-
 ## The first task is the confirmation
 
 With atlas attached, Carbon asks “What should we build in atlas?” The project name does two jobs. It makes the question specific and gives you a chance to catch a mistake before an agent touches any files.
