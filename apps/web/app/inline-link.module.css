@@ -1,0 +1,39 @@
+.link,
+.textLinks > p a,
+.textLinks > a {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: none;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--logo-space, 0px) 0;
+    bottom: 1px;
+    border-bottom: 1.5px dotted #c2c2c2;
+    pointer-events: none;
+  }
+
+  &::after {
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &::after {
+      transition: opacity 100ms ease;
+    }
+
+    &:hover::after {
+      opacity: 1;
+      transition-duration: 150ms;
+    }
+  }
+
+  &:is(:focus-visible, :active)::after {
+    opacity: 1;
+    transition: none;
+  }
+}

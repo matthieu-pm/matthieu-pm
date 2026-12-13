@@ -164,43 +164,10 @@
 }
 
 .socialLink {
-  position: relative;
-  display: inline-block;
+  composes: link from "./inline-link.module.css";
+
   color: var(--ink);
-  text-decoration: none;
   white-space: nowrap;
-}
-
-.socialLink::before,
-.socialLink::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-inline-start: var(--logo-space, 0px);
-  bottom: 1px;
-  border-bottom: 1.5px dotted #c2c2c2;
-  pointer-events: none;
-}
-
-.socialLink::after {
-  border-bottom: 1.5px solid currentColor;
-  opacity: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .socialLink::after {
-    transition: opacity 100ms ease;
-  }
-
-  .socialLink:hover::after {
-    opacity: 1;
-    transition-duration: 150ms;
-  }
-}
-
-.socialLink:is(:focus-visible, :active)::after {
-  opacity: 1;
-  transition: none;
 }
 
 .emailTooltipRoot {
