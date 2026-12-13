@@ -105,7 +105,13 @@
   margin-top: 16px;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (width >= 692px) {
+  .opening {
+    letter-spacing: -0.005em;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (width < 692px) {
   .opening {
     text-wrap: balance;
   }
