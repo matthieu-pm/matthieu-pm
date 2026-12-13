@@ -25,7 +25,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 - [Utilities — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/utilities)
 - [Design Engineers — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/designers)
 - [Great UI](https://matthieu.pm/skills/great-ui)
-- [Opening Carbon for the first time](https://matthieu.pm/writing/designing-onboarding)
+- [Opening Carbon for the very first time](https://matthieu.pm/writing/designing-onboarding)
 - [Sharing a canvas with a coding agent](https://matthieu.pm/writing/designing-design-workspace)
 - [An assistant that remembers the brief](https://matthieu.pm/writing/designing-atoms)
 - [Write the interface](https://matthieu.pm/writing/ux-writing)
@@ -76,21 +76,21 @@ https://matthieu.pm/skills/great-ui
 
 ## Writing
 
-### Opening Carbon for the first time
+### Opening Carbon for the very first time
 
-A case study in balancing a six-part animated tour with a quick path to the first task.
+Balancing a six-part animated tour with a quick path to your first task.
 
 https://matthieu.pm/writing/designing-onboarding
 
 ### Sharing a canvas with a coding agent
 
-How Carbon’s canvas lets a designer pick up where an agent left off, layer by layer.
+Inside Carbon’s canvas, where designers and agents edit the same layers.
 
 https://matthieu.pm/writing/designing-design-workspace
 
 ### An assistant that remembers the brief
 
-Why Carbon’s Atoms keep review instructions separate from what they learn about a project.
+Designing and building Atoms, Carbon’s assistants for recurring work.
 
 https://matthieu.pm/writing/designing-atoms
 
@@ -1443,13 +1443,13 @@ https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
 
 ---
 
-# Opening Carbon for the first time
+# Opening Carbon for the very first time
 
 Source: https://matthieu.pm/writing/designing-onboarding
 
-# Opening Carbon for the first time
+# Opening Carbon for the very first time
 
-A case study in balancing a six-part animated tour with a quick path to the first task.
+Balancing a six-part animated tour with a quick path to your first task.
 
  By Matthieu Duchatellier
 
@@ -1563,7 +1563,7 @@ Source: https://matthieu.pm/writing/designing-design-workspace
 
 # Sharing a canvas with a coding agent
 
-How Carbon’s canvas lets a designer pick up where an agent left off, layer by layer.
+Inside Carbon’s canvas, where designers and agents edit the same layers.
 
  By Matthieu Duchatellier
 
@@ -1791,7 +1791,7 @@ Source: https://matthieu.pm/writing/designing-atoms
 
 # An assistant that remembers the brief
 
-Why Carbon’s Atoms keep review instructions separate from what they learn about a project.
+Designing and building Atoms, Carbon’s assistants for recurring work.
 
  By Matthieu Duchatellier
 
