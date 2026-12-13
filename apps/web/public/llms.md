@@ -38,9 +38,9 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 ## Writing
 
-- [Opening Carbon for the first time](https://matthieu.pm/writing/designing-onboarding): A case study in balancing a six-part animated tour with a quick path to the first task.
-- [Sharing a canvas with a coding agent](https://matthieu.pm/writing/designing-design-workspace): How Carbon’s canvas lets a designer pick up where an agent left off, layer by layer.
-- [An assistant that remembers the brief](https://matthieu.pm/writing/designing-atoms): Why Carbon’s Atoms keep review instructions separate from what they learn about a project.
+- [Opening Carbon for the very first time](https://matthieu.pm/writing/designing-onboarding): Balancing a six-part animated tour with a quick path to your first task.
+- [Sharing a canvas with a coding agent](https://matthieu.pm/writing/designing-design-workspace): Inside Carbon’s canvas, where designers and agents edit the same layers.
+- [An assistant that remembers the brief](https://matthieu.pm/writing/designing-atoms): Designing and building Atoms, Carbon’s assistants for recurring work.
 - [Write the interface](https://matthieu.pm/writing/ux-writing): Guide to useful interface labels, buttons, and messages, with ten short exercises.
 - [From Prompt to Product](https://matthieu.pm/writing/ai-design-engineer): Introduction to prompting, building, and refining interfaces with AI.
 - [The AI-Augmented Product Manager](https://matthieu.pm/writing/ai-product-manager): Guide to using AI for product discovery, decisions, and delivery.
