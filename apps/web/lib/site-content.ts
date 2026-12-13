@@ -1,17 +1,17 @@
 // Only published pages belong here. Draft and archived skills stay private.
 export const articles = {
   "designing-onboarding": {
-    title: "Designing Carbon’s onboarding",
+    title: "From dots to your first task in Carbon",
     description:
       "How Carbon’s logo comes to life and what it takes to start a first task.",
   },
   "designing-design-workspace": {
-    title: "Designing a canvas for agents",
+    title: "Sharing a canvas with a coding agent",
     description:
       "How the Design workspace was designed and created in Carbon, a case study",
   },
   "designing-atoms": {
-    title: "Designing Atoms in Carbon",
+    title: "An assistant that remembers the brief",
     description:
       "How Atoms were designed and created in Carbon, a case study",
   },
