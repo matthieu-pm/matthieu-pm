@@ -5,6 +5,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { projects, technologies } from "@/lib/portfolio-projects"
 import { articles as writing } from "@/lib/site-content"
 import { ActivityBarSkeleton } from "./activity-bar"
+import { BotAvatar } from "./bot-avatar"
 import { CodingActivity } from "./coding-activity"
 import { EmailCopy } from "./email-copy"
 import { HeroSky } from "./hero-sky"
@@ -60,16 +61,7 @@ export default function Page() {
     <main className={styles.page}>
       <HeroSky />
       <header className={styles.identity}>
-        <div className={styles.avatar}>
-          <Image
-            className={styles.avatarImage}
-            src="/images/matthieu-picture.webp"
-            alt=""
-            width={44}
-            height={44}
-            aria-hidden="true"
-          />
-        </div>
+        <BotAvatar />
         <div className={styles.identityCopy}>
           <h1>Matthieu Duchatellier</h1>
           <p>Product Manager · Design Engineer</p>
