@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import process from "node:process"
 import { test } from "node:test"
 
 import {
@@ -114,13 +115,10 @@ test("unavailable sources remain unknown instead of reporting zero", () => {
   assert.equal(result.weeks[1].total, 5)
 })
 
-test("fetches the two public profiles with hourly caching and degrades independently", async () => {
-  const originalFetch = globalThis.fetch
-  let githubFails = false
-  let gitlabFails = false
-  const urls = []
+function mockProfiles() {
+  const state = { githubFails: false, gitlabFails: false, urls: [] }
   globalThis.fetch = async (url, options) => {
-    urls.push(String(url))
+    state.urls.push(String(url))
     assert.equal(options.next.revalidate, 3600)
     assert.ok(options.signal instanceof AbortSignal)
     if (
@@ -128,27 +126,73 @@ test("fetches the two public profiles with hourly caching and degrades independe
         "https://github.com/users/matthieu-pm/contributions?"
       )
     ) {
-      if (githubFails) return new Response("Rate limited", { status: 429 })
+      if (state.githubFails)
+        return new Response("Rate limited", { status: 429 })
       return new Response(githubHtml)
     }
     assert.equal(url, "https://gitlab.com/users/wondertale-dev/calendar.json")
-    if (gitlabFails) throw new DOMException("Timed out", "TimeoutError")
+    if (state.gitlabFails) throw new DOMException("Timed out", "TimeoutError")
     return Response.json({ "2026-01-05": 4 })
   }
+  return state
+}
+
+async function withEnv(env, run) {
+  const originalFetch = globalThis.fetch
+  const originalError = console.error
+  const original = Object.fromEntries(
+    Object.keys(env).map((key) => [key, process.env[key]])
+  )
+  Object.assign(process.env, env)
+  console.error = () => {}
   try {
-    const complete = await getCodingActivity()
-    assert.equal(complete.githubAvailable, true)
-    assert.equal(complete.gitlabAvailable, true)
-    assert.equal(urls.length, 2)
-    githubFails = true
-    const partial = await getCodingActivity()
-    assert.equal(partial.githubAvailable, false)
-    assert.equal(partial.gitlabAvailable, true)
-    gitlabFails = true
+    await run()
+  } finally {
+    globalThis.fetch = originalFetch
+    console.error = originalError
+    for (const [key, value] of Object.entries(original))
+      if (value === undefined) delete process.env[key]
+      else process.env[key] = value
+  }
+}
+
+test("fetches the two public profiles with hourly caching and degrades independently at build time", () =>
+  withEnv(
+    { NODE_ENV: "production", NEXT_PHASE: "phase-production-build" },
+    async () => {
+      const profiles = mockProfiles()
+      const complete = await getCodingActivity()
+      assert.equal(complete.githubAvailable, true)
+      assert.equal(complete.gitlabAvailable, true)
+      assert.equal(profiles.urls.length, 2)
+      profiles.githubFails = true
+      const partial = await getCodingActivity()
+      assert.equal(partial.githubAvailable, false)
+      assert.equal(partial.gitlabAvailable, true)
+      profiles.gitlabFails = true
+      const unavailable = await getCodingActivity()
+      assert.equal(unavailable.githubAvailable, false)
+      assert.equal(unavailable.gitlabAvailable, false)
+    }
+  ))
+
+test("fails a production refresh when either profile is unavailable, keeping the cached page", () =>
+  withEnv({ NODE_ENV: "production", NEXT_PHASE: "" }, async () => {
+    const profiles = mockProfiles()
+    assert.equal((await getCodingActivity()).githubAvailable, true)
+    profiles.gitlabFails = true
+    await assert.rejects(getCodingActivity(), /incomplete/)
+    profiles.gitlabFails = false
+    profiles.githubFails = true
+    await assert.rejects(getCodingActivity(), /incomplete/)
+  }))
+
+test("still renders the fallback in development", () =>
+  withEnv({ NODE_ENV: "development", NEXT_PHASE: "" }, async () => {
+    const profiles = mockProfiles()
+    profiles.githubFails = true
+    profiles.gitlabFails = true
     const unavailable = await getCodingActivity()
     assert.equal(unavailable.githubAvailable, false)
     assert.equal(unavailable.gitlabAvailable, false)
-  } finally {
-    globalThis.fetch = originalFetch
-  }
-})
+  }))

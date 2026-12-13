@@ -3,6 +3,7 @@
   "ui": "tui",
   "globalPassThroughEnv": [
     "NODE_ENV",
+    "NEXT_PHASE",
     "VERCEL",
     "VERCEL_URL",
     "VERCEL_AUTOMATION_BYPASS_SECRET",

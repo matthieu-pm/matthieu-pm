@@ -27,7 +27,8 @@ export async function getGitLabActivity(): Promise<{
       day: "2-digit",
     }).format(new Date())
     return { days, endDate }
-  } catch {
+  } catch (error) {
+    console.error("GitLab activity unavailable", error)
     return null
   }
 }
