@@ -108,6 +108,8 @@
 }
 
 .prose {
+  composes: textLinks from "../inline-link.module.css";
+
   margin-top: 80px;
 }
 .hero + .prose {
@@ -1050,6 +1052,8 @@
 }
 
 .footer {
+  composes: textLinks from "../inline-link.module.css";
+
   display: flex;
   align-items: center;
   justify-content: space-between;
