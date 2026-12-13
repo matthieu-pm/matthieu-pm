@@ -105,6 +105,34 @@
   margin-top: 16px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .opening {
+    text-wrap: balance;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (max-width: 620px) {
+  .products {
+    display: block;
+  }
+}
+
+.carbonLink {
+  padding-inline-start: var(--logo-space, 0px);
+}
+
+.carbonLink canvas {
+  position: absolute;
+  pointer-events: none;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+:global(.dark) .carbonLink canvas {
+  filter: invert(1);
+}
+
 .intro em,
 .intro a,
 .emailButton {
@@ -129,25 +157,44 @@
   font-weight: inherit;
 }
 
-.intro a,
-.emailButton {
+.socialLink {
+  position: relative;
+  display: inline-block;
   color: var(--ink);
-  text-decoration-line: underline;
-  text-decoration-color: #a5a5a5;
-  text-decoration-thickness: 1px;
-  text-underline-position: auto;
-  text-underline-offset: 2px;
-  transition:
-    color 160ms ease,
-    text-decoration-color 160ms ease;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.intro a,
-.intro .emailButton {
-  text-decoration-style: solid;
-  text-decoration-color: #c2c2c2;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
+.socialLink::before,
+.socialLink::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-inline-start: var(--logo-space, 0px);
+  bottom: 1px;
+  border-bottom: 1.5px dotted #c2c2c2;
+  pointer-events: none;
+}
+
+.socialLink::after {
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .socialLink::after {
+    transition: opacity 100ms ease;
+  }
+
+  .socialLink:hover::after {
+    opacity: 1;
+    transition-duration: 150ms;
+  }
+}
+
+.socialLink:is(:focus-visible, :active)::after {
+  opacity: 1;
+  transition: none;
 }
 
 .emailTooltipRoot {
@@ -157,7 +204,6 @@
 }
 
 .emailButton {
-  display: inline;
   margin: 0;
   border: 0;
   background: none;
@@ -165,9 +211,6 @@
   font-size: inherit;
   line-height: inherit;
   padding: 0;
-  text-decoration-color: #c2c2c2;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
 }
 
 .emailTooltip {
@@ -205,17 +248,6 @@
 .emailTooltipVisible {
   opacity: 1;
   transform: translate(-50%, 0);
-}
-
-.intro a:hover,
-.emailButton:hover {
-  color: var(--site-hover);
-  text-decoration-color: var(--site-ink);
-}
-
-.socialLink {
-  display: inline;
-  white-space: nowrap;
 }
 
 .section {
@@ -417,6 +449,10 @@
 .emailButton:focus-visible {
   outline: 2px solid var(--site-ink);
   outline-offset: 4px;
+}
+
+.intro .socialLink:focus-visible {
+  outline-offset: 1px;
 }
 
 .projectMark {
