@@ -1,3 +1,4 @@
+import { PHASE_PRODUCTION_BUILD } from "next/constants"
 import { getGitLabActivity, parseGitLabCalendar } from "./gitlab-activity"
 
 export const githubProfileUrl = "https://github.com/matthieu-pm"
@@ -132,9 +133,19 @@ export async function getCodingActivity(): Promise<CodingActivityData> {
     }),
     getGitLabActivity(),
   ])
-  return combineActivity(
+  if (github.status === "rejected")
+    console.error("GitHub activity unavailable", github.reason)
+  const data = combineActivity(
     github.status === "fulfilled" ? github.value : null,
     gitlab.status === "fulfilled" ? (gitlab.value?.days ?? null) : null,
     asOf
   )
+  // A thrown refresh keeps the last good cached page; builds and dev still render the fallback.
+  if (
+    (!data.githubAvailable || !data.gitlabAvailable) &&
+    process.env.NODE_ENV === "production" &&
+    process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD
+  )
+    throw new Error("Coding activity is incomplete")
+  return data
 }
