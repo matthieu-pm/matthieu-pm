@@ -252,8 +252,8 @@ export default function Page() {
             <div>
               <h3>Carbon Sans</h3>
               <p>
-                Carbon follows the design principles of simplicity, minimalism,
-                and speed.
+                A typeface that follows the design principles of simplicity,
+                minimalism, and speed.
               </p>
             </div>
           </a>
