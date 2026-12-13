@@ -38,6 +38,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 ## Writing
 
+- [Designing Carbon’s onboarding](https://matthieu.pm/writing/designing-onboarding): An interactive study of motion and setup decisions in Carbon’s first-launch prototype.
 - [Designing a canvas for agents](https://matthieu.pm/writing/designing-design-workspace): A case study in designing and building a canvas that people and coding agents edit together.
 - [Designing Atoms in Carbon](https://matthieu.pm/writing/designing-atoms): A case study in building persistent assistants for recurring work.
 - [Write the interface](https://matthieu.pm/writing/ux-writing): Guide to useful interface labels, buttons, and messages, with ten short exercises.

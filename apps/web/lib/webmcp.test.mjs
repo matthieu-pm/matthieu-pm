@@ -69,6 +69,7 @@ test("discovers the real MCP schemas and executes validated search calls", async
   const pages = await fixture.tools.get("search_content").execute({})
   expect(pages.structuredContent.total).toBe(publishedContent.length)
   const ids = pages.structuredContent.results.map(({ id }) => id)
+  expect(ids).toContain("designing-onboarding")
   expect(ids).toContain("designing-atoms")
   expect(ids).toContain("designing-design-workspace")
   fixture.controller.abort()
