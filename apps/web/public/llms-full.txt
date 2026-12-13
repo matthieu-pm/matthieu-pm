@@ -25,7 +25,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 - [Utilities — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/utilities)
 - [Design Engineers — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/designers)
 - [Great UI](https://matthieu.pm/skills/great-ui)
-- [From dots to your first task in Carbon](https://matthieu.pm/writing/designing-onboarding)
+- [Opening Carbon for the first time](https://matthieu.pm/writing/designing-onboarding)
 - [Sharing a canvas with a coding agent](https://matthieu.pm/writing/designing-design-workspace)
 - [An assistant that remembers the brief](https://matthieu.pm/writing/designing-atoms)
 - [Write the interface](https://matthieu.pm/writing/ux-writing)
@@ -76,21 +76,21 @@ https://matthieu.pm/skills/great-ui
 
 ## Writing
 
-### From dots to your first task in Carbon
+### Opening Carbon for the first time
 
-How Carbon’s logo comes to life and what it takes to start a first task.
+A case study in balancing a six-part animated tour with a quick path to the first task.
 
 https://matthieu.pm/writing/designing-onboarding
 
 ### Sharing a canvas with a coding agent
 
-How the Design workspace was designed and created in Carbon, a case study
+How Carbon’s canvas lets a designer pick up where an agent left off, layer by layer.
 
 https://matthieu.pm/writing/designing-design-workspace
 
 ### An assistant that remembers the brief
 
-How Atoms were designed and created in Carbon, a case study
+Why Carbon’s Atoms keep review instructions separate from what they learn about a project.
 
 https://matthieu.pm/writing/designing-atoms
 
@@ -1443,13 +1443,13 @@ https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
 
 ---
 
-# From dots to your first task in Carbon
+# Opening Carbon for the first time
 
 Source: https://matthieu.pm/writing/designing-onboarding
 
-# From dots to your first task in Carbon
+# Opening Carbon for the first time
 
-How Carbon’s logo comes to life and what it takes to start a first task.
+A case study in balancing a six-part animated tour with a quick path to the first task.
 
  By Matthieu Duchatellier
 
@@ -1497,7 +1497,7 @@ Let one agent build a feature while another writes tests in its own worktree.
 
 The house never has to finish. Each of the 2,880 points keeps its place in a list. A point on a ring in Tasks might become part of a window in Spaces and end up on a mountain in Design. When you interrupt a move, the next one starts from the last position drawn on screen, even if it’s halfway between the ring and the window.
 
-That works for the first five stops. For the sixth, I wanted you to meet an [Atom](<https://matthieu.pm/writing/designing-atoms>) as it looks in the app. The white dots give way to the blue avatar, drawn by the same renderer that gives an Atom its idle motion.
+That works for the first five stops. For the sixth, I wanted you to meet an [Atom](<https://matthieu.pm/writing/designing-atoms#atom-shapes>) as it looks in the app. The white dots give way to the blue avatar, drawn by the same renderer that gives an Atom its idle motion.
 
 ## The back of the house
 
@@ -1507,13 +1507,13 @@ There isn’t one. The house only turns a few degrees in each direction. I neede
 
 The hardest part to see at the size of the tour is the cross in the side window. I cut a square out of the wall by skipping the dots inside it, then kept one row and one column through the middle. That’s the whole window frame.
 
-The picture in [Design](<https://matthieu.pm/writing/designing-design-workspace>) uses a different trick. The mountains keep every other dot, the sun keeps every dot and the water gets a few broken horizontal lines. The different densities of the same white ink give the landscape its tones.
+The picture that represents [Carbon’s canvas](<https://matthieu.pm/writing/designing-design-workspace#beside-the-chat>) uses a different trick. The mountains keep every other dot, the sun keeps every dot and the water gets a few broken horizontal lines. The different densities of the same white ink give the landscape its tones.
 
 ## How much setup does one task need?
 
 Say you’ve just installed Carbon to work on a project called atlas. You already use Codex on your Mac. Why should you have to set up another agent or connect to a server before you can start?
 
-Carbon marks Claude Code and Codex as “Ready” in the prototype. If you use either one, click “Continue”. You only need “Set up” to add another agent.
+In the prototype, the [“Ready” label](<https://matthieu.pm/writing/ux-writing#microcopy-title>) next to Claude Code and Codex tells you that you can go straight to “Continue”. You only need “Set up” to add another agent.
 
 Try that path below. Keep Codex, attach atlas and choose “Skip for now” on the server screen. This walkthrough uses sample data. Nothing gets installed, connected or sent.
 
@@ -1563,7 +1563,7 @@ Source: https://matthieu.pm/writing/designing-design-workspace
 
 # Sharing a canvas with a coding agent
 
-How the Design workspace was designed and created in Carbon, a case study
+How Carbon’s canvas lets a designer pick up where an agent left off, layer by layer.
 
  By Matthieu Duchatellier
 
@@ -1577,7 +1577,7 @@ Below is Carbon’s real canvas editor, running on a made-up project with no age
 
 ## A canvas beside the chat
 
-The Design workspace shipped in Carbon 0.31.1 on 20 November 2026, with frames, rectangles, text, a layer inspector and theme tokens. It has its own place on the rail, between Automations and Issues, and opens with ⌘⇧B. A canvas belongs to a project. Its pages and layers sit in a sidebar on the left and the inspector on the right, the way they do in the design tools people already know.
+The Design workspace shipped in Carbon 0.31.1 on 20 November 2026, with frames, rectangles, text, a layer inspector and theme tokens. It has its own place on the rail, between Automations and Issues, and opens with ⌘⇧B. Each canvas belongs to a project, like the one you [attach during setup](<https://matthieu.pm/writing/designing-onboarding#setup>). Its pages and layers sit in a sidebar on the left and the inspector on the right, the way they do in the design tools people already know.
 
 The conversation is what’s new. The composer floats over the canvas as a card, the same one task tabs use, with the canvas conversation picker in its header. Click the header to unfold the transcript. Drag the top or left edge to resize it, or minimise it to a chat button in the corner. The inspector can stay open next to it, so you don’t have to choose between talking and editing.
 
@@ -1734,6 +1734,8 @@ Feedback on a canvas comes in two forms. Ask is for the conversation you’re ha
 
 Comments are for feedback that should outlast the conversation. A pin sits on the page and follows it as you pan and zoom. Its thread takes replies, and you can resolve and reopen it. Threads live in the canvas document, so undo covers them too.
 
+“Rename this button” belongs on the button itself. If you want every review to flag vague labels, you can make that part of [an Atom’s standing brief](<https://matthieu.pm/writing/designing-atoms#standing-brief>).
+
 Good morning, Sam
 
 Two plants need water today.
@@ -1789,7 +1791,7 @@ Source: https://matthieu.pm/writing/designing-atoms
 
 # An assistant that remembers the brief
 
-How Atoms were designed and created in Carbon, a case study
+Why Carbon’s Atoms keep review instructions separate from what they learn about a project.
 
  By Matthieu Duchatellier
 
@@ -1850,7 +1852,7 @@ Carbon’s own molecule became the starting point for the roster. Each Atom is b
 -    halo
 -    twin
 
-Shape and color can be chosen independently. The same choice follows the Atom from the small roster row to the larger avatar in its details panel.
+Shape and color can be chosen independently. The same choice follows the Atom from the small roster row to the larger avatar in its details panel. You can spot the blue Atom at the end of [Carbon’s onboarding tour](<https://matthieu.pm/writing/designing-onboarding#tour>).
 
 ## When to look up
 
@@ -1892,7 +1894,7 @@ None yet.
 
  Back  Next
 
-A rule like “Reproduce every finding you report” applies to the next review too. It carries forward when you reset the conversation or switch the agent the Atom runs on.
+A rule like “Reproduce every finding you report” applies to the next review too. It carries forward when you reset the conversation or switch the agent the Atom runs on. A design reviewer might have a more specific rule, like “Leave a [comment on the canvas](<https://matthieu.pm/writing/designing-design-workspace#comments>) next to each button whose label is unclear.”
 
 ## What an Atom remembers
 
@@ -2088,7 +2090,7 @@ UX writing names the action: “Save changes.” Content design decides which fi
 
  Onboarding  Empty state  Notification  Tooltip  Success message  Title  Button label  Confirmation  Label  Progress update  Alert  Transactional email
 
-These words appear in apps, websites, kiosks, and voice assistants. At each step, ask: what does the person need to know now, and what can they do next?
+In [Carbon’s setup flow](<https://matthieu.pm/writing/designing-onboarding#setup>), the word “Ready” next to an agent tells you that you can use it right away. At each step, ask what the person needs to know now and what they can do next.
 
 ## Find the microcopy
 

@@ -1,3 +1,4 @@
+import Link from "next/link"
 import type { ReactNode } from "react"
 import styles from "./article.module.css"
 import visuals from "./atoms-visuals.module.css"
@@ -57,7 +58,9 @@ export function DesigningDesignArticle() {
           The Design workspace shipped in Carbon 0.31.1 on 20 November 2026,
           with frames, rectangles, text, a layer inspector and theme tokens. It
           has its own place on the rail, between Automations and Issues, and
-          opens with ⌘⇧B. A canvas belongs to a project. Its pages and layers
+          opens with ⌘⇧B. Each canvas belongs to a project, like the one you{" "}
+          <Link href="/writing/designing-onboarding#setup">attach during setup</Link>.
+          Its pages and layers
           sit in a sidebar on the left and the inspector on the right, the way
           they do in the design tools people already know.
         </p>
@@ -228,6 +231,11 @@ export function DesigningDesignArticle() {
           sits on the page and follows it as you pan and zoom. Its thread takes
           replies, and you can resolve and reopen it. Threads live in the canvas
           document, so undo covers them too.
+        </p>
+        <p>
+          “Rename this button” belongs on the button itself. If you want
+          every review to flag vague labels, you can make that part of{" "}
+          <Link href="/writing/designing-atoms#standing-brief">an Atom’s standing brief</Link>.
         </p>
         <DesignFigure>
           <CommentThreadDemo />

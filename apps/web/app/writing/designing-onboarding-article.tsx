@@ -92,9 +92,9 @@ export function DesigningOnboardingArticle() {
         </p>
         <p>
           That works for the first five stops. For the sixth, I wanted you to
-          meet an <Link href="/writing/designing-atoms">Atom</Link> as it looks
-          in the app. The white dots give way to the blue avatar, drawn by the
-          same renderer that gives an Atom its idle motion.
+          meet an <Link href="/writing/designing-atoms#atom-shapes">Atom</Link>{" "}
+          as it looks in the app. The white dots give way to the blue avatar,
+          drawn by the same renderer that gives an Atom its idle motion.
         </p>
       </section>
 
@@ -115,10 +115,12 @@ export function DesigningOnboardingArticle() {
           the whole window frame.
         </p>
         <p>
-          The picture in{" "}
-          <Link href="/writing/designing-design-workspace">Design</Link> uses a
-          different trick. The mountains keep every other dot, the sun keeps
-          every dot and the water gets a few broken horizontal lines. The
+          The picture that represents{" "}
+          <Link href="/writing/designing-design-workspace#beside-the-chat">
+            Carbon’s canvas
+          </Link>{" "}
+          uses a different trick. The mountains keep every other dot, the sun
+          keeps every dot and the water gets a few broken horizontal lines. The
           different densities of the same white ink give the landscape its
           tones.
         </p>
@@ -132,9 +134,10 @@ export function DesigningOnboardingArticle() {
           another agent or connect to a server before you can start?
         </p>
         <p>
-          Carbon marks Claude Code and Codex as “Ready” in the prototype. If
-          you use either one, click “Continue”. You only need “Set up” to
-          add another agent.
+          In the prototype, the{" "}
+          <Link href="/writing/ux-writing#microcopy-title">“Ready” label</Link>{" "}
+          next to Claude Code and Codex tells you that you can go straight to
+          “Continue”. You only need “Set up” to add another agent.
         </p>
         <p>
           Try that path below. Keep Codex, attach atlas and choose “Skip for

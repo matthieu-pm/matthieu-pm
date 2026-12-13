@@ -1,3 +1,4 @@
+import Link from "next/link"
 import type { ReactNode } from "react"
 import styles from "./article.module.css"
 import visuals from "./atoms-visuals.module.css"
@@ -147,7 +148,8 @@ export function DesigningAtomsArticle() {
         <p>
           Shape and color can be chosen independently. The same choice follows
           the Atom from the small roster row to the larger avatar in its details
-          panel.
+          panel. You can spot the blue Atom at the end of{" "}
+          <Link href="/writing/designing-onboarding#tour">Carbon’s onboarding tour</Link>.
         </p>
       </section>
 
@@ -193,7 +195,10 @@ export function DesigningAtomsArticle() {
         <p>
           A rule like “Reproduce every finding you report” applies to the next
           review too. It carries forward when you reset the conversation or
-          switch the agent the Atom runs on.
+          switch the agent the Atom runs on. A design reviewer might have a
+          more specific rule, like “Leave a{" "}
+          <Link href="/writing/designing-design-workspace#comments">comment on the canvas</Link>{" "}
+          next to each button whose label is unclear.”
         </p>
       </section>
 
