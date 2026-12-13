@@ -1,5 +1,10 @@
 // Only published pages belong here. Draft and archived skills stay private.
 export const articles = {
+  "designing-onboarding": {
+    title: "Designing Carbon’s onboarding",
+    description:
+      "How Carbon’s logo comes to life and what it takes to start a first task.",
+  },
   "designing-design-workspace": {
     title: "Designing a canvas for agents",
     description:

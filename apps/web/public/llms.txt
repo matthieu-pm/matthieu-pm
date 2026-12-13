@@ -1,6 +1,6 @@
 # Matthieu Duchatellier — Full website content
 
-> Complete text of the 17 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
+> Complete text of the 18 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
 
 External project websites are linked rather than mirrored. The project descriptions explain their technology, architecture, features, and product decisions from the local project sources. Interactive examples are represented by their initial text and accompanying explanations.
 
@@ -25,6 +25,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 - [Utilities — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/utilities)
 - [Design Engineers — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/designers)
 - [Great UI](https://matthieu.pm/skills/great-ui)
+- [Designing Carbon’s onboarding](https://matthieu.pm/writing/designing-onboarding)
 - [Designing a canvas for agents](https://matthieu.pm/writing/designing-design-workspace)
 - [Designing Atoms in Carbon](https://matthieu.pm/writing/designing-atoms)
 - [Write the interface](https://matthieu.pm/writing/ux-writing)
@@ -74,6 +75,12 @@ Build and polish interfaces where every detail compounds.
 https://matthieu.pm/skills/great-ui
 
 ## Writing
+
+### Designing Carbon’s onboarding
+
+How Carbon’s logo comes to life and what it takes to start a first task.
+
+https://matthieu.pm/writing/designing-onboarding
 
 ### Designing a canvas for agents
 
@@ -1433,6 +1440,120 @@ https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
 `npx skills add matthieu-pm/great-ui`
 
 [Matthieu Duchatellier](<https://matthieu.pm/>) Better UI × Emil Design Engineering
+
+---
+
+# Designing Carbon’s onboarding
+
+Source: https://matthieu.pm/writing/designing-onboarding
+
+# Designing Carbon’s onboarding
+
+How Carbon’s logo comes to life and what it takes to start a first task.
+
+ By Matthieu Duchatellier
+
+## A logo you can take apart
+
+Two seconds into my onboarding prototype for Carbon, the animation pauses. For a third of a second, you see the logo in one piece. Then the letters come apart again.
+
+Watch the C in Carbon as you drag the slider from 1.7 to 2 seconds. The dots along its edge seem to melt into one smooth curve.
+
+Welcome to Carbon
+
+One workspace for you and your agents.
+
+[Get started](<https://matthieu.pm/writing/designing-onboarding#tour>)
+
+0
+
+ Mark  Scatter  Wordmark  Letters  Welcome
+
+At that size, even a tiny gap between dots makes the lettering look fuzzy. So just as the dots settle, I fade in the original vector artwork over them. When the letters start to move again, I reverse the fade.
+
+## Where the dots go
+
+Carbon’s mark is a circle of dots with gaps in it. The rows are staggered, like bricks. That gave me a starting position for every dot, but I still needed two sets of destinations. The first was the lettering in the logo. The second was a line of type that changes size with the window.
+
+I drew the logo on a hidden canvas and read the pixels back, checking every seventh pixel across and down. Wherever the grid hit ink, I kept the coordinates. You can see the grid in the little gaps between dots in the curved part of the C.
+
+For “Welcome to Carbon” I waited for Carbon Sans to load, measured the actual heading and drew it at three times its size. That gave me enough detail to pick out the letters even in a small window. The dots can now land where the heading is about to appear. By the time you can click Get started, the text is ordinary type again.
+
+The interesting part was getting from one drawing to the next. If every dot leaves at once and takes the shortest path, the whole thing looks like it’s stretching. In the opening, the dots leave in nine groups. Each group takes a slightly different arc. Scrub back to Scatter and you can follow the strands as they come off the mark.
+
+## A tour you can interrupt
+
+After a short profile step, the prototype offers a tour of six places in Carbon. You can skip the tour or jump straight to the part you’re interested in. That freedom gave me a problem I didn’t have with the opening. I could never be sure which two shapes I’d have to animate between.
+
+Try going from Tasks to Spaces. While the roof is still forming, pick Design.
+
+[Skip tour](<https://matthieu.pm/writing/designing-onboarding#setup>)
+
+Tasks · 1 of 6
+
+Work in parallel
+
+Let one agent build a feature while another writes tests in its own worktree.
+
+The house never has to finish. Each of the 2,880 points keeps its place in a list. A point on a ring in Tasks might become part of a window in Spaces and end up on a mountain in Design. When you interrupt a move, the next one starts from the last position drawn on screen, even if it’s halfway between the ring and the window.
+
+That works for the first five stops. For the sixth, I wanted you to meet an [Atom](<https://matthieu.pm/writing/designing-atoms>) as it looks in the app. The white dots give way to the blue avatar, drawn by the same renderer that gives an Atom its idle motion.
+
+## The back of the house
+
+There isn’t one. The house only turns a few degrees in each direction. I needed a front, one side and a roof. Pull the pieces apart below to see everything the tour draws.
+
+ Assemble 55 Pull apart
+
+The hardest part to see at the size of the tour is the cross in the side window. I cut a square out of the wall by skipping the dots inside it, then kept one row and one column through the middle. That’s the whole window frame.
+
+The picture in [Design](<https://matthieu.pm/writing/designing-design-workspace>) uses a different trick. The mountains keep every other dot, the sun keeps every dot and the water gets a few broken horizontal lines. The different densities of the same white ink give the landscape its tones.
+
+## How much setup does one task need?
+
+Say you’ve just installed Carbon to work on a project called atlas. You already use Codex on your Mac. Why should you have to set up another agent or connect to a server before you can start?
+
+Carbon marks Claude Code and Codex as “Ready” in the prototype. If you use either one, click “Continue”. You only need “Set up” to add another agent.
+
+Try that path below. Keep Codex, attach atlas and choose “Skip for now” on the server screen. This walkthrough uses sample data. Nothing gets installed, connected or sent.
+
+ Step 1 of 5  Replay
+
+Set up your agents
+
+Choose which agents you’d like to use in Carbon.
+
+Claude Code Ready
+
+Codex Ready
+
+Mistral Vibe Set up
+
+Grok Build Set up
+
+fx Set up
+
+pi Set up
+
+ Continue
+
+Why ask about agents twice? The first screen asks which ones you want available. The second asks which one should do this task. Those answers can be different. Go back and set up Mistral Vibe. It joins the list on the next screen, but Codex is still selected.
+
+## Where will the agent work?
+
+A project and a machine sound almost interchangeable when everything lives on one laptop. They’re two separate decisions as soon as you work across computers. The project tells the agent which files to work on. The machine is where it runs.
+
+I put the project first. You can point to a folder you already have or pick a repository from GitHub. By the time the server question comes up, you know exactly which project you’re deciding about.
+
+## The first task is the confirmation
+
+With atlas attached, Carbon asks “What should we build in atlas?” The project name does two jobs. It makes the question specific and gives you a chance to catch a mistake before an agent touches any files.
+
+Try typing a draft in the walkthrough, then click atlas underneath it and pick handbook instead. The question changes with the project. The draft stays put in this example. The agent and machine are editable there too.
+
+That’s where I wanted onboarding to end. You can check the choices you made in the same place you’ll make them on your second task.
+
+[Matthieu Duchatellier](<https://matthieu.pm/>) Writing about product, design, and AI.
 
 ---
 

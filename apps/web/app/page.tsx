@@ -24,6 +24,12 @@ const capabilities = [
 
 const articles = [
   {
+    title: writing["designing-onboarding"].title,
+    detail: writing["designing-onboarding"].description,
+    href: "/writing/designing-onboarding",
+    compactDetail: true,
+  },
+  {
     title: writing["designing-design-workspace"].title,
     detail: writing["designing-design-workspace"].description,
     href: "/writing/designing-design-workspace",
