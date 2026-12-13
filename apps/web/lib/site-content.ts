@@ -1,19 +1,19 @@
 // Only published pages belong here. Draft and archived skills stay private.
 export const articles = {
   "designing-onboarding": {
-    title: "From dots to your first task in Carbon",
+    title: "Opening Carbon for the first time",
     description:
-      "How Carbon’s logo comes to life and what it takes to start a first task.",
+      "A case study in balancing a six-part animated tour with a quick path to the first task.",
   },
   "designing-design-workspace": {
     title: "Sharing a canvas with a coding agent",
     description:
-      "How the Design workspace was designed and created in Carbon, a case study",
+      "How Carbon’s canvas lets a designer pick up where an agent left off, layer by layer.",
   },
   "designing-atoms": {
     title: "An assistant that remembers the brief",
     description:
-      "How Atoms were designed and created in Carbon, a case study",
+      "Why Carbon’s Atoms keep review instructions separate from what they learn about a project.",
   },
   "ux-writing": {
     title: "Write the interface",

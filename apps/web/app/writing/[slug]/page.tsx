@@ -170,9 +170,10 @@ function UxWritingArticle() {
           ))}
         </div>
         <p>
-          These words appear in apps, websites, kiosks, and voice assistants. At
-          each step, ask: what does the person need to know now, and what can
-          they do next?
+          In <Link href="/writing/designing-onboarding#setup">Carbon’s setup flow</Link>,
+          the word “Ready” next to an agent tells you that you can use it
+          right away. At each step, ask what the person needs to know now
+          and what they can do next.
         </p>
       </section>
 
