@@ -964,6 +964,13 @@
         "name": "Lucas Huang",
         "preview": "/inspirations/catalogues/lucas-huang-preview.webp",
         "previewVideo": "/inspirations/catalogues/lucas-huang-preview.mp4"
+      },
+      {
+        "description": "Product designer in Seoul building work software, design systems, and agents.",
+        "href": "https://www.freaktion.xyz/",
+        "icon": "/inspirations/catalogues/freaktion-icon.webp",
+        "name": "Freaktion",
+        "preview": "/inspirations/catalogues/freaktion-preview.webp"
       }
     ],
     "title": "Design engineers to follow"

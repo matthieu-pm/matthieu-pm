@@ -1296,6 +1296,7 @@ Curated design engineers and creative developers to follow.
 - [Ryo Lu](<https://ryo.lu/>): Cursor head of design, designed at Notion and Stripe.
 - [Ramsey Hatoum](<https://ramsey.page/>): Product designer trying to merge the physical and digital worlds.
 - [Lucas Huang](<https://itslucas.works/>): Product designer creating digital interactive experiences.
+- [Freaktion](<https://www.freaktion.xyz/>): Product designer in Seoul building work software, design systems, and agents.
 
 ---
 
