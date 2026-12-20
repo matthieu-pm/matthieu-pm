@@ -452,6 +452,7 @@ Design galleries, interface patterns, and web inspiration.
 - [Crafio](<https://crafio.app/>): Build with AI. We handle backend. You create. 🌱
 - [BrandCenter Gallery](<https://brandcenter.gallery/>): Brand guidelines and brand portal examples
 - [Page Flows](<https://pageflows.com/>): Recorded user flows and interaction patterns from real products.
+- [Pretty DMG](<https://prettydmg.com/>): A gallery of macOS installer windows organized by style.
 
 ## Interface Design
 
