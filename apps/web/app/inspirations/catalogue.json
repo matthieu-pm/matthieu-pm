@@ -618,6 +618,13 @@
         "icon": "/inspirations/catalogues/page-flows-icon.webp",
         "name": "Page Flows",
         "preview": null
+      },
+      {
+        "description": "A gallery of macOS installer windows organized by style.",
+        "href": "https://prettydmg.com/",
+        "icon": "/inspirations/catalogues/pretty-dmg-icon.webp",
+        "name": "Pretty DMG",
+        "preview": "/inspirations/catalogues/pretty-dmg-preview.webp"
       }
     ],
     "title": "Design Galleries"
