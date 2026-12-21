@@ -1,7 +1,9 @@
 import assert from "node:assert/strict"
-import { mkdtemp, rm, writeFile } from "node:fs/promises"
+import { execFileSync } from "node:child_process"
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import process from "node:process"
 import { test } from "node:test"
 import {
   aggregate,
@@ -69,6 +71,64 @@ test("background uploads use scoped R2 credentials and publish JSON", async () =
 test("uses Paris calendar weeks, including Sunday night and year boundaries", () => {
   assert.equal(weekKey("2026-11-07T23:30:00Z"), "2026-11-08")
   assert.equal(weekKey("2025-12-31T23:30:00Z"), "2026-01-01")
+})
+
+test("collects remote commits across Projects, Carbon and home checkouts once", async (t) => {
+  const home = await mkdtemp(join(tmpdir(), "activity-home-"))
+  t.after(() => rm(home, { recursive: true, force: true }))
+  const date = `${weekKey(Date.now()).slice(0, 4)}-01-01T10:00:00Z`
+  const env = {
+    ...process.env,
+    HOME: home,
+    ACTIVITY_STATE_DIR: join(home, ".state"),
+    GIT_AUTHOR_DATE: date,
+    GIT_COMMITTER_DATE: date,
+  }
+  delete env.ACTIVITY_PROJECTS_ROOT
+  for (const [path, remote] of [
+    ["Projects/group/app", "https://github.com/example/app.git"],
+    ["carbon/app", "git@github.com:example/app.git"],
+    ["game", "git@github.com:example/game.git"],
+    ["other/ignored", "git@github.com:example/ignored.git"],
+  ]) {
+    const root = join(home, path)
+    const git = (...args) => execFileSync("git", ["-C", root, ...args], { env })
+    execFileSync("git", ["init", "-q", root], { env })
+    git("remote", "add", "origin", remote)
+    await writeFile(join(root, "file"), path + "\n")
+    git("add", "file")
+    git(
+      "-c",
+      "user.name=Matthieu",
+      "-c",
+      "user.email=m@example.org",
+      "commit",
+      "-qm",
+      "test"
+    )
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    if (path === "carbon/app")
+      git("worktree", "add", "-q", "--detach", join(home, "linked"))
+  }
+  async function collect() {
+    execFileSync(process.execPath, ["activity-collector.mjs"], {
+      cwd: import.meta.dirname,
+      env,
+    })
+    const snapshot = JSON.parse(
+      await readFile(
+        join(env.ACTIVITY_STATE_DIR, "activity-details.json"),
+        "utf8"
+      )
+    )
+    return snapshot.weeks[weekKey(date)]
+  }
+  const week = await collect()
+  assert.equal(week.commits, 3)
+  assert.equal(week.repositories, 2)
+  assert.equal(week.linesAdded, 3)
+  env.ACTIVITY_PROJECTS_ROOT = join(home, "carbon")
+  assert.equal((await collect()).commits, 1)
 })
 
 test("extracts patch operations from syntax without executing recorded code", () => {
