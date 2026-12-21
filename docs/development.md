@@ -216,11 +216,16 @@ The collector requires Node.js 24. From `apps/web`, run `bun run activity:collec
 a macOS LaunchAgent that runs at login and every five minutes while the Mac is
 awake. `bun run activity:status` inspects it; `bun run activity:stop` stops it.
 
-The collector scans GitHub/GitLab repositories under `~/Projects`, reading the
-remote-tracking histories already present on this Mac. It counts commits authored
-by the configured personal author names, including remote branches, and deduplicates
-commit SHAs across mirrors and worktrees. Line totals are committed text changes;
-binary files have no line count. Repositories not cloned here are not included.
+The collector scans GitHub and GitLab repositories recursively under `~/Projects`.
+It also checks for repositories directly inside `~/carbon` and the home directory.
+Set `ACTIVITY_PROJECTS_ROOT` to limit the scan to a single directory tree.
+
+Code activity counts commits by the configured author names, including merges,
+from remote-tracking histories already present on this Mac. The collector counts
+each commit SHA once across mirrors and worktrees and groups SSH and HTTPS clones
+of the same repo together. Line totals cover committed text changes and exclude
+binary files. The separate profile totals come from the contribution calendars
+on GitHub and GitLab.
 
 Codex and Carbon records supply successful patch/file-edit counts and the most-used
 model by completed turns. Repeated call/turn IDs are deduplicated. Shell-based edits

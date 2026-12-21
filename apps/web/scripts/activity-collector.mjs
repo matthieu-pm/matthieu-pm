@@ -290,48 +290,67 @@ async function git(root, args) {
 
 async function repositories(root) {
   const found = new Map()
-  async function visit(path) {
+  async function addCheckout(path) {
+    const remotes = (
+      await git(path, ["remote", "-v"]).catch((error) => {
+        if (/not a git repository/.test(error.stderr ?? "")) return ""
+        throw error
+      })
+    )
+      .split("\n")
+      .filter((line) => /(?:github|gitlab)\.com[:/]/.test(line))
+    if (remotes.length) {
+      const common = (
+        await git(path, [
+          "rev-parse",
+          "--path-format=absolute",
+          "--git-common-dir",
+        ])
+      ).trim()
+      const remoteNames = [
+        ...new Set(remotes.map((line) => line.split(/\s+/)[0])),
+      ]
+      if (!found.has(common))
+        found.set(common, {
+          root: path,
+          remotes: remoteNames,
+          identity: remotes
+            .map((line) =>
+              line
+                .split(/\s+/)[1]
+                .replace(/^.*?((?:github|gitlab)\.com)[:/]/, "$1/")
+                .replace(/\.git$/, "")
+            )
+            .sort()[0],
+        })
+    }
+  }
+  async function visit(path, recursive) {
     let entries
     try {
       entries = await readdir(path, { withFileTypes: true })
     } catch {
       return
     }
-    if (entries.some((entry) => entry.name === ".git")) {
-      const remotes = (
-        await git(path, ["remote", "-v"]).catch((error) => {
-          if (/not a git repository/.test(error.stderr ?? "")) return ""
-          throw error
-        })
+    if (recursive && entries.some((entry) => entry.name === ".git"))
+      await addCheckout(path)
+    for (const entry of entries) {
+      if (!entry.isDirectory() || ignored.has(entry.name)) continue
+      const child = join(path, entry.name)
+      if (recursive) await visit(child, true)
+      else if (
+        !entry.name.startsWith(".") &&
+        (await stat(join(child, ".git")).catch(() => null))
       )
-        .split("\n")
-        .filter((line) => /(?:github|gitlab)\.com[:/]/.test(line))
-      if (remotes.length) {
-        const common = (
-          await git(path, [
-            "rev-parse",
-            "--path-format=absolute",
-            "--git-common-dir",
-          ])
-        ).trim()
-        const remoteNames = [
-          ...new Set(remotes.map((line) => line.split(/\s+/)[0])),
-        ]
-        if (!found.has(common))
-          found.set(common, {
-            root: path,
-            remotes: remoteNames,
-            identity: remotes
-              .map((line) => line.split(/\s+/)[1].replace(/\.git$/, ""))
-              .sort()[0],
-          })
-      }
+        await addCheckout(child)
     }
-    for (const entry of entries)
-      if (entry.isDirectory() && !ignored.has(entry.name))
-        await visit(join(path, entry.name))
   }
-  await visit(root)
+  if (root) await visit(root, true)
+  else {
+    await visit(join(home, "Projects"), true)
+    await visit(join(home, "carbon"), false)
+    await visit(home, false)
+  }
   return [...found.values()]
 }
 
@@ -511,9 +530,7 @@ async function main() {
       /* First run. */
     }
     const year = formatter.format(new Date()).slice(0, 4)
-    const repos = await repositories(
-      process.env.ACTIVITY_PROJECTS_ROOT || join(home, "Projects")
-    )
+    const repos = await repositories(process.env.ACTIVITY_PROJECTS_ROOT)
     if (!repos.length) throw new Error("No GitHub/GitLab repositories found")
     const commits = []
     for (const repo of repos) {
