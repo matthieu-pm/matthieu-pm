@@ -6,6 +6,7 @@ import {
   Prompt,
   PromptBuilder,
   StackMap,
+  VocabularyPicker,
 } from "./creating-with-ai-demos"
 import local from "./creating-with-ai.module.css"
 
@@ -27,9 +28,9 @@ export function CreatingWithAiArticle() {
           out on 13 December 2026.
         </p>
         <p>
-          I’m a product manager. Before Carbon I knew HTML, CSS and some React.
-          Rust, databases and servers were new to me, and Carbon needed all
-          three. Agents wrote the code I couldn’t. My part was deciding what to
+          I’m a product manager and a design engineer. I’d already made apps and
+          worked with databases, but Rust, the language behind much of Carbon,
+          was a first. I leaned on agents for that. My part was deciding what to
           make, explaining it well, and noticing when it wasn’t good enough.
         </p>
         <p>
@@ -180,6 +181,34 @@ export function CreatingWithAiArticle() {
         >
           Search for dead / stale code and clean it up. Don’t touch the features
           that are coming soon, like login, workspaces, cloud, etc.
+        </Prompt>
+      </section>
+
+      <section className={styles.prose} aria-labelledby="vocabulary">
+        <h2 id="vocabulary">Learn the words for what you’re making</h2>
+        <p>
+          Every field has its own words, and agents know them. If you’re making
+          an app, learn the words people use for software. If you’re making a
+          game, learn the ones game developers use. The right word can replace a
+          whole paragraph, and it leaves less room for a wrong guess.
+        </p>
+        <p>
+          Further down, I ask for “halftone shapes” with an animation for “each
+          state”. Halftone means a picture made of dots in different sizes. A
+          state is what something is doing right now, like working or done.
+          Those two words carry most of that prompt.
+        </p>
+        <div className={local.demo}>
+          <VocabularyPicker />
+        </div>
+        <p>
+          You don’t have to learn these by heart. When you see something you
+          like and can’t name it, take a screenshot and ask.
+        </p>
+        <Prompt label="vocabulary prompt">
+          What is this called? Give me the words a designer and a developer
+          would use for it, then use them to write the prompt I should have sent
+          you.
         </Prompt>
       </section>
 
