@@ -1,0 +1,5 @@
+{
+  "worktree": {
+    "setup": "PATH=\"$HOME/.bun/bin:$PATH\" bun install --frozen-lockfile"
+  }
+}
