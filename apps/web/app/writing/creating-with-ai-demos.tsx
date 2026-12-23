@@ -12,6 +12,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import article from "./article.module.css"
 import styles from "./creating-with-ai.module.css"
 import { needs, pieces, type NeedId } from "./creating-with-ai-stack"
+import { vocabularies } from "./creating-with-ai-vocabulary"
 
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle")
@@ -89,6 +90,54 @@ export function Prompt({
       </div>
       {note && <figcaption>{note}</figcaption>}
     </figure>
+  )
+}
+
+export function VocabularyPicker() {
+  const [selected, setSelected] = useState<string>(vocabularies[0].id)
+
+  return (
+    <div className={article.lab}>
+      <div className={article.labBody}>
+        <p className={article.prompt}>Show me words for…</p>
+        <div className={article.choiceRow} role="group" aria-label="Subject">
+          {vocabularies.map(({ id, label }) => (
+            <button
+              type="button"
+              key={id}
+              aria-pressed={selected === id}
+              className={selected === id ? article.choiceSelected : ""}
+              onClick={() => setSelected(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {vocabularies.map((vocabulary) => (
+          <div key={vocabulary.id} hidden={selected !== vocabulary.id}>
+            <h3 className={article.srOnly}>{vocabulary.label} words</h3>
+            <dl className={styles.words}>
+              {vocabulary.words.map(([word, meaning]) => (
+                <div key={word}>
+                  <dt>{word}</dt>
+                  <dd>{meaning}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className={styles.wording}>
+              <span>Without the words</span>
+              {vocabulary.before}
+            </p>
+            <p className={styles.wording}>
+              <span>With them</span>
+            </p>
+            <Prompt label={`${vocabulary.label} example prompt`}>
+              {vocabulary.after}
+            </Prompt>
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }
 
