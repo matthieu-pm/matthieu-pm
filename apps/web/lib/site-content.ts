@@ -1,5 +1,10 @@
 // Only published pages belong here. Draft and archived skills stay private.
 export const articles = {
+  "creating-a-product-with-ai": {
+    title: "Creating a product with AI",
+    description:
+      "How I made Carbon, the prompts I used, and how to make something of your own.",
+  },
   "designing-onboarding": {
     title: "Opening Carbon for the very first time",
     description:

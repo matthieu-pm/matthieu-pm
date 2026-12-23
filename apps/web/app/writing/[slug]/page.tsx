@@ -6,6 +6,7 @@ import { articles } from "@/lib/site-content"
 import { siteConfig } from "../../site-config"
 import { SectionNavigator } from "../../section-navigator"
 import { ArticleControls } from "../article-controls"
+import { CreatingWithAiArticle } from "../creating-with-ai-article"
 import { DesigningOnboardingArticle } from "../designing-onboarding-article"
 import { DesigningAtomsArticle } from "../designing-atoms-article"
 import { DesigningDesignArticle } from "../designing-design-article"
@@ -671,6 +672,7 @@ export default async function WritingPage({
       <SectionNavigator key={slug} />
       <div className={styles.column}>
         <ArticleHeader slug={slug} />
+        {slug === "creating-a-product-with-ai" && <CreatingWithAiArticle />}
         {slug === "designing-onboarding" && <DesigningOnboardingArticle />}
         {slug === "designing-design-workspace" && <DesigningDesignArticle />}
         {slug === "designing-atoms" && <DesigningAtomsArticle />}

@@ -1,6 +1,6 @@
 # Matthieu Duchatellier — Full website content
 
-> Complete text of the 18 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
+> Complete text of the 19 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
 
 External project websites are linked rather than mirrored. The project descriptions explain their technology, architecture, features, and product decisions from the local project sources. Interactive examples are represented by their initial text and accompanying explanations.
 
@@ -25,6 +25,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 - [Utilities — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/utilities)
 - [Design Engineers — My collection — Matthieu Duchatellier](https://matthieu.pm/inspirations/designers)
 - [Great UI](https://matthieu.pm/skills/great-ui)
+- [Creating a product with AI](https://matthieu.pm/writing/creating-a-product-with-ai)
 - [Opening Carbon for the very first time](https://matthieu.pm/writing/designing-onboarding)
 - [Sharing a canvas with a coding agent](https://matthieu.pm/writing/designing-design-workspace)
 - [An assistant that remembers the brief](https://matthieu.pm/writing/designing-atoms)
@@ -75,6 +76,12 @@ Build and polish interfaces where every detail compounds.
 https://matthieu.pm/skills/great-ui
 
 ## Writing
+
+### Creating a product with AI
+
+How I made Carbon, the prompts I used, and how to make something of your own.
+
+https://matthieu.pm/writing/creating-a-product-with-ai
 
 ### Opening Carbon for the very first time
 
@@ -248,7 +255,7 @@ My GitLab activity as an interactive skyline. Switch between the calendar and 3D
 
 [GitLab](<https://gitlab.com/wondertale-dev>)
 
-###  1,834  contributions in the last year
+###  1,462  contributions in the last year
 
  Drag to orbit · double-click to reset
 
@@ -1442,6 +1449,310 @@ https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
 `npx skills add matthieu-pm/great-ui`
 
 [Matthieu Duchatellier](<https://matthieu.pm/>) Better UI × Emil Design Engineering
+
+---
+
+# Creating a product with AI
+
+Source: https://matthieu.pm/writing/creating-a-product-with-ai
+
+# Creating a product with AI
+
+How I made Carbon, the prompts I used, and how to make something of your own.
+
+ By Matthieu Duchatellier
+
+## Why I made Carbon
+
+I was paying for several AI subscriptions, and each one lived in its own app or terminal window. I designed in one place and built in another. I tried the apps that promised to bring it all together, and none of them felt right to me.
+
+So I made [Carbon](<https://carbonhq.sh/>), a desktop app where you can run Claude Code, Codex and other coding agents side by side, and design with them on a canvas. The first stable version came out on 13 December 2026.
+
+I’m a product manager. Before Carbon I knew HTML, CSS and some React. Rust, databases and servers were new to me, and Carbon needed all three. Agents wrote the code I couldn’t. My part was deciding what to make, explaining it well, and noticing when it wasn’t good enough.
+
+This is how I work, with the prompts I really typed. I’ve fixed the typos. Bring an idea of your own and you can follow along.
+
+## You don’t have to start from zero
+
+Someone may have already built half of your idea and shared the code. Starting from an open-source project gives you something that runs on day one, so you can spend your time on the parts you want to be different.
+
+Look for a project that’s close to what you have in mind, and read its license before you write a line. Licenses like MIT and Apache 2.0 let you change the code and release your own version if you keep their license and notices. Others ask for more, and a project with no license hasn’t given you permission. Then say where you started.
+
+## Install your agents
+
+A coding agent is an AI that can read a folder on your computer, write files in it and run commands. The best-known ones come as a CLI, which is a program you use by typing in a terminal. On a Mac, open the Terminal app and paste these in one at a time.
+
+ Install Claude Code
+
+```
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+ Sign in to Claude
+
+```
+claude auth login
+```
+
+ Install Codex
+
+```
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+```
+
+ Sign in to ChatGPT
+
+```
+codex login
+```
+
+Choose your subscription when you’re asked how to sign in. Your work then counts toward your plan’s limits. If you use an API key instead, you pay for every request. Claude Code needs a paid Claude plan, and for Codex, check what your ChatGPT plan includes. One agent is enough to begin with.
+
+On Windows, follow the guides for [Claude Code](<https://code.claude.com/docs/en/setup>) and [Codex](<https://learn.chatgpt.com/docs/codex/cli>). You’ll also want [Node.js](<https://nodejs.org/en/download>), which runs most web projects, and a free [GitHub](<https://github.com/>) account to keep your code and its history.
+
+## Bring them into one place
+
+You can do everything in this article from the terminal. I find it much easier when I can see the conversation, the changes and the running app together, which is why I use Carbon. It’s free and works without an account.
+
+1.  [Download Carbon](<https://carbonhq.sh/download>) and open it. It finds the agents you’ve installed and uses the sign-in they already have.
+2.  Open Settings → Accounts to check that each subscription is connected.
+3.  Start a new thread and attach a project. An empty folder is fine.
+4.  Pick an agent and a model, then write what you want.
+
+When you’re ready to run two agents on the same project, turn on **New worktree**. Each one gets its own copy of the files, so they can’t overwrite each other. I like having a second agent for another reason too: it can review what the first one made.
+
+## How I write a prompt
+
+Most of my prompts are one or two sentences. They work because the agent can already see the project, and because I tell it something it couldn’t guess.
+
+### Say who needs it and why
+
+This is a user story, straight out of the product manager’s handbook. The reason at the end matters most. It lets the agent make good decisions about details I forgot.
+
+As a user, I want to be able to rename the canvas files in order to recognize them easily.
+
+It added renaming to the card’s menu, the tab and the title in the editor.
+
+### Say what you don’t like
+
+“Make it better” gives an agent nothing to work with. A strong opinion does, especially with a picture of something you love next to it.
+
+Can you improve the Carbon crew members’ avatars? I’m not the biggest fan. I hate those with antennas. Improve them based on this reference.
+
+I attached a reference image. The new set had 13 flat shapes, and no antennas.
+
+### Show the problem
+
+I record my screen when something feels wrong. It’s quicker than describing it, and the agent can see what I see.
+
+When in a long conversation, it’s lagging a LOT as you can see from the video. The recording was made in Atoms but it also happens in threads. Improve the performance by 100X at least.
+
+In a test on one very long chat, opening it went from 15.5 seconds to about 0.3. Scrolling got about four times faster, so I didn’t get my 100 everywhere.
+
+### Say what to leave alone
+
+Agents like to be thorough. If something looks unfinished but is there on purpose, say so.
+
+Search for dead / stale code and clean it up. Don’t touch the features that are coming soon, like login, workspaces, cloud, etc.
+
+About 2,700 lines went away. The unfinished features stayed.
+
+## Write your first prompt
+
+A first prompt needs more than my usual two sentences, because there is no project to look at yet. Fill in what you know. The rest of the text asks the agent to plan, show you options and check its work.
+
+ What are you making?a website for swapping houseplants  Who is it for?people in the same neighborhood  What should they be able to do first?post a plant and arrange a swap  How should it look and feel?calm, lots of photos, like a good seed catalog  What can wait?payments, chat and a mobile app
+
+### Your first prompt
+
+I want to make \[your idea\] for \[who it’s for\]. The first version has one job: \[the first thing people can do\]. Look and feel: \[a few words, plus a reference\]. If I attached a reference, tell me what makes it work before you use it. Leave these out for now: \[what can wait\]. Before you build anything, ask me the questions you need answered. Then write a short plan in plain words, and explain any service you suggest. Start with a demo page that uses sample data and shows three different layouts. I’ll pick one before you connect a database or accounts. When it runs, open it and try the main job yourself on desktop and mobile. Tell me what you checked and what you couldn’t check.
+
+## See it before you build it
+
+I rarely know what I want until I see it. So before a big change, I ask for a demo page: a real page with made-up data that isn’t connected to anything. It’s cheap to make and easy to throw away.
+
+Can you create 3 variants to improve the servers settings page design in a demo page?
+
+I got three working layouts I could switch between. Eighteen minutes later I sent this.
+
+Let’s implement version C.
+
+Ask for versions that differ in structure. Three sets of colors on the same layout don’t teach you much. And when a result falls short of your reference, ask why before you ask for a fix. I once wrote “How is the reference so much better?” and got a list of the differences, starting with where the labels sat. That’s a brief you can act on.
+
+## Make it feel alive
+
+An app can work perfectly and still feel dead. Usually it’s because nothing happens between your click and the result. Water a plant in both versions below.
+
+ It works  It feels alive
+
+-    **Fern** — Needs water  Water
+-    **Monstera** — Needs water  Water
+-    **Basil** — Needs water  Water
+
+Both versions take 1.1 seconds to save. Only one tells you.
+
+In the second version, the button moves when you press it, the wait has a name, the change is animated and you can undo it. Ask for those four things on every action that matters. Then ask about the moments people forget: when a list is empty, when something is loading and when it fails.
+
+Movement should explain what changed. I used this one for the small pictures that stand for each agent in Carbon, so you can tell what an agent is doing without reading.
+
+Can you replace the subagents’ avatars with coded halftone shapes that have different animations for each state?
+
+Working shapes morph, finished ones settle, and a failed one turns into an X and shakes.
+
+It’s also easy to overdo. One afternoon I asked for “a smooth animation” when a project opens in the sidebar. By the evening I was back.
+
+The opening / closing of projects in the sidebar is clunky, make a simpler animation.
+
+Every row had been moving on its own. Now the whole group folds as one, in 200 milliseconds.
+
+Use your app every day while you build it. That’s how you find these.
+
+## Teach your agents once
+
+If you’ve corrected an agent twice for the same thing, write it down where every agent will find it. There are three places for that.
+
+### Project rules
+
+A file called `AGENTS.md` or `CLAUDE.md` in your project is read at the start of a conversation. Carbon’s covers how to write, what the design looks like and what counts as done. One line says to test the work for real: “run it, not just compile it.” Start with five lines and add one each time you repeat yourself.
+
+### Skills
+
+A skill is a folder of instructions an agent opens when a task calls for it, like a recipe. The one I use most for interface details is [Great UI](<https://matthieu.pm/skills/great-ui>), which I put together from skills by Jakub Krehel and Emil Kowalski. When a screen is nearly there, I type “And now improve it using /great-ui”.
+
+ Install Great UI
+
+```
+npx skills add matthieu-pm/great-ui
+```
+
+Read a skill before you install it. You’re giving its author a say in what your agent does.
+
+### MCP servers
+
+MCP is a standard way to connect an agent to other tools. With the right server, it can read a Figma file, look up an issue in Linear or check your database. In Carbon you add one in Settings → MCP and every agent can use it. Connect what you need for the work in front of you, and give it read-only access when you can.
+
+## The technologies you’ll meet
+
+You don’t need to be able to build these. You need to know what each one is for, so you can follow the agent’s plan and question it.
+
+The **front end** is what people see. The **back end** is code that runs on a server, where people can’t read or change it. The **database** remembers things. An **API** is how one program asks another for something: your front end asks your back end, and your back end asks a payment service. An **API key** is the password for that. **Hosting** puts it all online.
+
+An MCP server and an API sound alike. Your app uses APIs while people are using it. Your agent uses MCP while it’s helping you build.
+
+## Work out what your app needs
+
+Choose what your first version has to do. Each piece comes with a few good options and a prompt to get started. Fewer pieces means less to break.
+
+My app needs to…
+
+ Remember what people do  Let people sign in  Store photos or files  Take payments  Send emails  Use an AI model  Show me how it’s used
+
+You need 3 of these 9 pieces. Open one to see your options.
+
+ Front end — The screens people see and use  Needed
+
+-   [Next.js](<https://nextjs.org/>). Pages and server code in one React project.
+-   [TanStack Start](<https://tanstack.com/start>). Also React, a good fit for apps with a lot of interaction.
+-   [Astro](<https://astro.build/>). Made for sites that are mostly content, like a blog or docs.
+
+**In Carbon:** React and Vite for the app, Next.js for the website.
+
+Compare Next.js, TanStack Start and Astro for this project. Recommend one in plain words and tell me what would make you change your mind.
+
+ Hosting — The computers that put your app online  Needed
+
+-   [Vercel](<https://vercel.com/>). Made by the team behind Next.js.
+-   [Cloudflare Workers](<https://workers.cloudflare.com/>). Runs your code close to visitors, in cities around the world.
+-   [Netlify](<https://www.netlify.com/>). Deploys sites and small server functions from a repository.
+
+**In Carbon:** The website runs on Cloudflare, with Vercel as a fallback.
+
+Put this project online on a preview address first. List every account and setting I need to create myself, then wait for my OK before you publish the real one.
+
+ Database — Where your app keeps what it knows  Needed
+
+-   [Neon](<https://neon.com/>). Postgres, a widely used database, with branches for trying changes safely.
+-   [Supabase](<https://supabase.com/>). Postgres with login, file storage and live updates around it.
+-   [Convex](<https://www.convex.dev/>). A database and server code in TypeScript. Screens update when data changes.
+
+**In Carbon:** Postgres, in the cloud service I’m still building.
+
+List what this app has to remember, as a table I can read. Tell me who can see and change each thing. Don’t create the database until I’ve agreed to the list.
+
+ Login — How your app knows who someone is  Not yet
+
+-   [Better Auth](<https://www.better-auth.com/>). Open source. Accounts live in your own database.
+-   [Clerk](<https://clerk.com/>). A hosted service with ready-made sign-in screens.
+-   [Supabase Auth](<https://supabase.com/auth>). The simple choice if your database is already on Supabase.
+
+**In Carbon:** Better Auth, in the same cloud service.
+
+Add sign-in with an existing library, never your own. Then create two test accounts and prove that one can’t read or change the other’s data.
+
+ File storage — A place for photos, videos and documents  Not yet
+
+-   [Cloudflare R2](<https://www.cloudflare.com/products/r2/>). File storage that works well next to Workers.
+-   [Supabase Storage](<https://supabase.com/storage>). File storage with access rules tied to your users.
+-   [Amazon S3](<https://aws.amazon.com/s3/>). The long-standing standard, with more to configure.
+
+Add photo uploads. Limit the size and file types, keep private files private, and show me what happens when an upload fails.
+
+ Payments — Checkout, subscriptions and refunds  Not yet
+
+-   [Stripe](<https://stripe.com/>). Handles most ways of paying, online and in person.
+-   [Polar](<https://polar.sh/>). Sells on your behalf as merchant of record, so it takes care of sales tax and VAT.
+
+**In Carbon:** Polar, tested in its sandbox with pretend money.
+
+Set up payments in test mode only. Walk me through a successful payment, a declined card, a cancellation and a refund before we talk about real money.
+
+ Email — Sign-in links, receipts and reminders  Not yet
+
+-   [Resend](<https://resend.com/>). An email service for developers, to send and receive.
+-   [Postmark](<https://postmarkapp.com/>). Focused on getting receipts and sign-in emails delivered.
+
+Send a welcome email when someone signs up. Show me the email first, and only send tests to my own address.
+
+ AI model — Lets your own app write, read or answer  Not yet
+
+-   [Claude API](<https://platform.claude.com/docs>). Anthropic’s models, paid for by use.
+-   [OpenAI API](<https://platform.openai.com/docs>). OpenAI’s models, paid for by use.
+-   [Gemini API](<https://ai.google.dev/>). Google’s models, through the same kind of key.
+
+Add this AI feature on the server so the key never reaches the browser. Set a spending limit, and show me what people see when the model is slow, wrong or unavailable.
+
+ Analytics — What people do once they’re inside  Not yet
+
+-   [PostHog](<https://posthog.com/>). Product analytics and session replay.
+-   [Plausible](<https://plausible.io/>). Simple website numbers without cookies.
+
+**In Carbon:** PostHog.
+
+I want to know whether people finish the main job. Suggest at most five events to track, and leave out anything personal.
+
+## Check it, then ship it
+
+Ask your agent to save each finished change in Git, which keeps every version of your project. On GitHub, a change waiting to be accepted is called a pull request, or PR. That’s where I bring in the second agent.
+
+Review the PR, fix any issues you find, then merge into main when tests pass and checks are all green.
+
+A review like this found eight problems on the servers page. One could have wiped out what you’d just typed.
+
+Leave out the merging part until you trust your checks, and open the app yourself first. Do the main job from start to finish, on your phone too. Type something silly in every field. An agent telling you it works is a good sign, but you’re the one who knows what it was supposed to do.
+
+Slow down for three things, because mistakes there hurt other people.
+
+-   **Keys and passwords.** Keep them out of your code and out of the chat. Ask the agent where to put them and paste them there yourself.
+-   **Other people’s data.** Sign in as two different people and check that neither can see the other’s things.
+-   **Money and deletion.** Stay in test mode until you’ve tried every path. If real customers depend on it, ask an experienced engineer to look too.
+
+When that’s done, put it online and send it to one person. Watch them use it without helping. You’ll have your next prompt within a minute.
+
+## Start with one small thing
+
+Install one agent, copy the prompt you wrote above and ask for the demo page. Choose a version. Tell the agent what you don’t like about it. That’s how Carbon got made, one short prompt after another.
+
+[Matthieu Duchatellier](<https://matthieu.pm/>) Writing about product, design, and AI.
 
 ---
 

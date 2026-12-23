@@ -9,6 +9,7 @@ Help a reader learn a practical idea and apply it. Use approachable explanations
 | Article route | Teaching emphasis |
 | --- | --- |
 | `/writing/ux-writing` | Interface language, context, clarity, consistency, and accessibility; includes interactive exercises |
+| `/writing/creating-a-product-with-ai` | Matthieu's account of making Carbon, quoting real prompts with only typos fixed; includes copyable commands, a prompt builder, a feedback comparison, and a technology picker |
 | `/writing/ai-design-engineer` | Briefing, exploring directions, building small slices, evaluating the rendered result, and polishing |
 | `/writing/ai-product-manager` | Supplying context, verifying synthesis, challenging assumptions, improving artifacts, and recording decisions |
 
@@ -72,4 +73,5 @@ Check all three slugs when changing shared CSS or controls. Inspect long heading
 - `article-controls.tsx`: home navigation and page-link copying.
 - `ux-writing-lab.tsx`: exercise content, state, and evaluation rules.
 
+- `creating-with-ai-article.tsx`, `creating-with-ai-demos.tsx`, `creating-with-ai-stack.ts`: the Carbon guide, its interactive parts, and the technology options. Install commands and service descriptions go out of date; check them against the linked docs when editing.
 - `ux-writing-examples.tsx`: illustrative interfaces and local practice flows for the prose sections.
