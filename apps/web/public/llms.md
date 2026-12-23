@@ -38,6 +38,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 ## Writing
 
+- [Creating a product with AI](https://matthieu.pm/writing/creating-a-product-with-ai): How Matthieu made Carbon, with real prompts, agent setup, and the technologies a first app needs.
 - [Opening Carbon for the very first time](https://matthieu.pm/writing/designing-onboarding): Balancing a six-part animated tour with a quick path to your first task.
 - [Sharing a canvas with a coding agent](https://matthieu.pm/writing/designing-design-workspace): Inside Carbon’s canvas, where designers and agents edit the same layers.
 - [An assistant that remembers the brief](https://matthieu.pm/writing/designing-atoms): Designing and building Atoms, Carbon’s assistants for recurring work.

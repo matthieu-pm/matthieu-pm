@@ -1,0 +1,379 @@
+.commands {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+.demo.demo + p,
+.commands.commands + p,
+.steps.steps + p,
+.prompt.prompt + p {
+  margin-top: 24px;
+}
+.commandLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.commandRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.commandRow pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-block: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+.commandRow pre:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.copy {
+  position: relative;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    scale 150ms ease;
+}
+/* Keeps the tap target at 40px without making the button look bigger. */
+.copy::after {
+  position: absolute;
+  inset: -4px;
+  content: "";
+}
+.copy:active {
+  scale: 0.96;
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-left: 22px;
+  color: var(--muted);
+}
+.steps li {
+  padding-left: 4px;
+}
+.steps strong {
+  color: var(--ink);
+  font-weight: var(--font-weight-medium);
+}
+
+.subheading.subheading {
+  margin-top: 36px;
+  font-size: 17px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.prompt {
+  margin: 20px 0 0;
+}
+.promptBubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 8px 12px 18px;
+  border-radius: 18px;
+  background: light-dark(#efefec, var(--site-soft));
+}
+.promptBubble p {
+  flex: 1;
+  min-width: 0;
+  padding-block: 4px;
+  color: var(--ink);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.prompt figcaption {
+  margin-top: 8px;
+  padding-inline: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  text-wrap: pretty;
+}
+
+.fields {
+  display: grid;
+  gap: 16px;
+}
+.fields label {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+.fields input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid light-dark(#dcdcd8, var(--site-line));
+  border-radius: 10px;
+  background: light-dark(#fff, var(--site-surface));
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: var(--font-weight-body);
+}
+.fields input::placeholder {
+  color: light-dark(#767676, var(--site-muted));
+  opacity: 1;
+}
+.fields input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.result {
+  margin-top: 24px;
+  padding: 12px 12px 18px 18px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.resultHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.resultHeading h3 {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+.result.result > p {
+  margin-top: 6px;
+  padding-right: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.plants {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.plants li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.plantIcon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: light-dark(#e3e3e0, var(--site-line));
+  color: transparent;
+}
+.plants [data-state="done"] .plantIcon {
+  background: light-dark(#2f7a4d, #7fcf9e);
+  color: light-dark(#fff, #14251b);
+}
+.plantCopy {
+  flex: 1;
+}
+.plantCopy strong,
+.plantCopy small {
+  display: block;
+  line-height: 1.35;
+}
+.plantCopy strong {
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+}
+.plantCopy small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.plants button {
+  min-width: 92px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--site-strong);
+  color: var(--site-on-strong);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+.plants button.undo {
+  background: transparent;
+  color: var(--muted);
+}
+/* The plain version stays as flat as possible so the comparison is fair to feel. */
+.plants[data-alive="false"] button {
+  scale: 1;
+  transition: none;
+}
+.plants[data-alive="false"] [data-state="done"] button {
+  opacity: 0.35;
+}
+.plants[data-alive="true"] [data-state="watering"] button {
+  opacity: 0.6;
+}
+.plants[data-alive="true"] .plantIcon {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.demoNote.demoNote {
+  margin-top: 14px;
+  padding-inline: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.count.count {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.pieces {
+  margin-top: 8px;
+}
+.pieces details + details {
+  border-top: 1px solid var(--line);
+}
+.pieces summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding-block: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.pieces summary::-webkit-details-marker {
+  display: none;
+}
+.pieces summary:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.pieces summary svg {
+  flex: none;
+  color: var(--muted);
+  transition: rotate 180ms ease;
+}
+.pieces details[open] summary svg {
+  rotate: 180deg;
+}
+.pieceName {
+  flex: 1;
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+}
+.pieceName small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-body);
+}
+.badge {
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+}
+[data-needed="true"] .badge {
+  border-color: transparent;
+  background: var(--site-strong);
+  color: var(--site-on-strong);
+}
+.pieceBody {
+  padding: 2px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.pieceBody ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+}
+.pieceBody a {
+  color: var(--ink);
+  font-weight: var(--font-weight-medium);
+}
+.pieceBody.pieceBody > p {
+  margin-top: 14px;
+}
+.pieceBody > p strong {
+  color: var(--ink);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover {
+    background: light-dark(#e3e3e0, var(--site-line));
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plants[data-alive="true"] button {
+    transition:
+      scale 150ms ease-out,
+      opacity 150ms ease;
+  }
+  .plants[data-alive="true"] [data-state="done"] .plantIcon {
+    animation: pop 320ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .plants[data-alive="true"] .plantCopy small {
+    animation: settle 220ms ease-out;
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.7;
+  }
+  60% {
+    scale: 1.12;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
