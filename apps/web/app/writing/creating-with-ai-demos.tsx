@@ -114,7 +114,11 @@ export function VocabularyPicker() {
           ))}
         </div>
         {vocabularies.map((vocabulary) => (
-          <div key={vocabulary.id} hidden={selected !== vocabulary.id}>
+          <div
+            key={vocabulary.id}
+            className={styles.vocabulary}
+            data-active={selected === vocabulary.id}
+          >
             <h3 className={article.srOnly}>{vocabulary.label} words</h3>
             <dl className={styles.words}>
               {vocabulary.words.map(([word, meaning]) => (

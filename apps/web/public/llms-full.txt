@@ -1603,6 +1603,114 @@ The title and description shown in search and links.
 
 Make the hero shorter and give it one call to action. Below the mobile breakpoint, stack the image under the headline.
 
+### App words
+
+Component
+
+A reusable piece of the interface, like a button.
+
+State
+
+What something is doing now: loading, selected, failed.
+
+Empty state
+
+What a screen shows before there’s anything in it.
+
+Modal
+
+A window on top that you deal with before going back.
+
+Toast
+
+A short message that appears, then goes away.
+
+Validation
+
+Checking what someone typed before accepting it.
+
+Edge case
+
+A rare situation that still has to work.
+
+ Without the words Show a little message when it saves, and it looks broken at first.
+
+ With them
+
+Show a toast when it saves. Add an empty state for new accounts, and a loading state while the list arrives.
+
+### Game words
+
+Core loop
+
+What the player does again and again.
+
+Mechanic
+
+A rule or action the game is built on, like jumping.
+
+Sprite
+
+A 2D image used for a character or an object.
+
+Hitbox
+
+The invisible shape that decides what counts as a hit.
+
+Spawn
+
+When and where a player, enemy or item appears.
+
+HUD
+
+Information on top of the game, like health or score.
+
+Game feel
+
+How good it is to control, often called juice.
+
+ Without the words Jumping feels bad and I get hit when I shouldn’t.
+
+ With them
+
+Add a small squash when the player lands. Make the enemy’s hitbox slightly smaller than its sprite.
+
+### Look and motion words
+
+Hierarchy
+
+What you notice first, second and third.
+
+Padding
+
+The space inside a box, around its content.
+
+Gap
+
+The space between one item and the next.
+
+Corner radius
+
+How rounded the corners are.
+
+Contrast
+
+How clearly something stands out from what’s behind it.
+
+Easing
+
+How a movement speeds up and slows down.
+
+Stagger
+
+Starting items one after another, not all at once.
+
+ Without the words It’s cramped, and the cards should come in more smoothly.
+
+ With them
+
+Add padding inside the cards. Stagger them in 40 milliseconds apart, with an ease-out.
+
 You don’t have to learn these by heart. When you see something you like and can’t name it, take a screenshot and ask.
 
 What is this called? Give me the words a designer and a developer would use for it, then use them to write the prompt I should have sent you.

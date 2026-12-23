@@ -120,6 +120,10 @@
   text-wrap: pretty;
 }
 
+/* The text exports drop [hidden] content, so inactive lists are hidden here. */
+.vocabulary[data-active="false"] {
+  display: none;
+}
 .words {
   margin: 20px 0 0;
 }
