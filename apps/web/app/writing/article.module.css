@@ -136,6 +136,16 @@
   color: light-dark(#3a3a3a, var(--site-ink));
   font-weight: var(--font-weight-bold);
 }
+.prose > p code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: light-dark(var(--site-control), #2c2c2c);
+  color: light-dark(var(--ink), #fafafa);
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125em;
+  font-weight: 400;
+  box-decoration-break: clone;
+}
 .componentCloud {
   display: flex;
   flex-wrap: wrap;
