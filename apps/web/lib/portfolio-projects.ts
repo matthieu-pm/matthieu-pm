@@ -68,6 +68,7 @@ export const projects: {
     description: "Move unfinished work between coding agents",
     href: "/handoff",
     logo: "/logos/handoff.svg",
+    video: "/videos/handoff.mp4",
     showOnResume: false,
     stack: ["blood", "typescript"],
   },
