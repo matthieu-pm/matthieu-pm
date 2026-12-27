@@ -147,13 +147,13 @@ Build https://github.com/matthieu-pm/handoffSDK and run its local demo.
 
  copy
 
-[Star on GitHub](<https://github.com/matthieu-pm/handoffSDK>)[Docs ↗](<https://github.com/matthieu-pm/handoffSDK#try-it-locally>)[TypeScript ↗](<https://github.com/matthieu-pm/handoffSDK#typescript>)
+[Star on GitHub](<https://github.com/matthieu-pm/handoffSDK>)[Docs](<https://github.com/matthieu-pm/handoffSDK#try-it-locally>)[TypeScript](<https://github.com/matthieu-pm/handoffSDK#typescript>)
 
 ## benchmarks
 
 21/21 local transfers preserved all five parts of an unfinished HTTP retry fix.
 
-[full results ↗](<https://github.com/matthieu-pm/handoffSDK/tree/main/benchmark>)
+[full results](<https://github.com/matthieu-pm/handoffSDK/tree/main/benchmark>)
 
  total  capture  transfer  restore  prompt
 
@@ -189,7 +189,7 @@ seven runs per size on an Apple M5. local TLS transfer, shared Git base. each me
 
 you staged three retries, then tried four. send both versions and the conversation to a new Codex or Claude Code session.
 
-[CLI guide ↗](<https://github.com/matthieu-pm/handoffSDK#move-a-task>)
+[CLI guide](<https://github.com/matthieu-pm/handoffSDK#move-a-task>)
 
  capture  send  receive  resume
 
@@ -207,7 +207,7 @@ handoff prompt retry.handoff
 
 the same 21 trials compared handoffSDK with a single binary Git diff applied to a fresh clone.
 
-[archive format ↗](<https://github.com/matthieu-pm/handoffSDK/blob/main/FORMAT.md>)
+[archive format](<https://github.com/matthieu-pm/handoffSDK/blob/main/FORMAT.md>)
 
 restored state
 
@@ -247,7 +247,7 @@ goal, messages and next step
 
 the patch used `git diff --binary origin/main`. both methods left the unselected `.env` behind.
 
-[← matthieu.pm](<https://matthieu.pm/>)[engine in Blood ↗](<https://blood-lang.org/>)[MIT ↗](<https://github.com/matthieu-pm/handoffSDK/blob/main/LICENSE>)
+[matthieu.pm](<https://matthieu.pm/>)[engine in Blood](<https://blood-lang.org/>)[MIT](<https://github.com/matthieu-pm/handoffSDK/blob/main/LICENSE>)
 
 ---
 

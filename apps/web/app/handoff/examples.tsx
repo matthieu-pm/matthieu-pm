@@ -1,6 +1,9 @@
 "use client"
 
 import { useState } from "react"
+
+import { CaretRightGlyph18 } from "@/components/icons/CaretRightGlyph18"
+
 import styles from "./page.module.css"
 
 function Choices<T extends string>({
@@ -228,7 +231,9 @@ export function Transfer() {
         onChange={setStep}
       />
       <div aria-live="polite">
-        <p className={styles.instruction}>{text}</p>
+        <p className={styles.instruction}>
+          <CaretRightGlyph18 aria-hidden="true" width={10} height={10} /> {text}
+        </p>
         <div className={styles.diagram} aria-hidden="true">
           <div className={styles.machine}>
             <div>{retries}</div>
