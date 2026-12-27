@@ -26,6 +26,20 @@ const title = "handoffSDK"
 const description =
   "Move an unfinished coding task between agents or machines. Keep local commits, staged changes, working files and the conversation together."
 
+const roundTrips = [
+  ["Astra 6.3", "Opus 5.6", 397],
+  ["Opus 5.6", "Sol 6.2", 402],
+  ["Astra 6.3", "Sonnet 5.6", 272],
+  ["Sol 6.2", "Sonnet 5.6", 216],
+  ["Opus 5.6", "Sonnet 5.6", 380],
+  ["Astra 6.3", "Sol 6.2", 289],
+  ["Astra 6.3", "Astra 6.3", 290],
+  ["Opus 5.6", "Opus 5.6", 342],
+  ["Sonnet 5.6", "Sonnet 5.6", 163],
+  ["Sol 6.2", "Sol 6.2", 334],
+] as const
+const longestTrip = Math.max(...roundTrips.map(([, , seconds]) => seconds))
+
 export const metadata: Metadata = {
   title,
   description,
@@ -72,8 +86,8 @@ export default function HandoffPage() {
             account.
           </p>
           <p className={styles.note}>
-            <strong>experimental v0.1.</strong> review the files and
-            conversation before sharing a plaintext archive.
+            <strong>experimental v0.1.3.</strong> archives are plaintext unless
+            you seal them. review the files and conversation before sharing.
           </p>
           <Setup repo={repo} />
           <div className={styles.links}>
@@ -95,7 +109,7 @@ export default function HandoffPage() {
               </svg>
               Star on GitHub
             </a>
-            <ExternalLink href={`${repo}#try-it-locally`}>Docs</ExternalLink>
+            <ExternalLink href={`${repo}#readme`}>Docs</ExternalLink>
             <ExternalLink href={`${repo}#typescript`}>TypeScript</ExternalLink>
           </div>
         </header>
@@ -105,7 +119,7 @@ export default function HandoffPage() {
             <h2>benchmarks</h2>
             <p>
               <mark>21/21</mark> local transfers preserved all five parts of an
-              unfinished HTTP retry fix.
+              unfinished HTTP retry fix. the largest took a median 0.37 seconds.
             </p>
             <ExternalLink href={`${repo}/tree/main/benchmark`}>
               full results
@@ -119,7 +133,8 @@ export default function HandoffPage() {
             <h2>move a task</h2>
             <p>
               you staged three retries, then tried four. send both versions and
-              the conversation to a new Codex or Claude Code session.
+              the conversation to a new Codex or Claude Code session, then bring
+              the result back.
             </p>
             <ExternalLink href={`${repo}#move-a-task`}>CLI guide</ExternalLink>
           </div>
@@ -165,6 +180,57 @@ export default function HandoffPage() {
             <p className={styles.caption}>
               the patch used <code>git diff --binary origin/main</code>. both
               methods left the unselected <code>.env</code> behind.
+            </p>
+          </div>
+        </section>
+
+        <section className={styles.section} id="round-trips">
+          <div>
+            <h2>switch models</h2>
+            <p>
+              <mark>30/30</mark> transfers verified. two models took turns on a
+              worker reuse fix, from a Mac to Linux and back. all ten results
+              passed eight independent checks.
+            </p>
+            <ExternalLink
+              href={`${repo}/blob/main/benchmark/roundtrip/README.md`}
+            >
+              round trips
+            </ExternalLink>
+          </div>
+          <div>
+            <table className={styles.chart}>
+              <thead>
+                <tr>
+                  <th scope="col">first</th>
+                  <th scope="col">second</th>
+                  <th scope="col">four turns</th>
+                  <th scope="col">total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {roundTrips.map(([first, second, seconds]) => (
+                  <tr key={`${first} ${second}`}>
+                    <th scope="row">{first}</th>
+                    <td>{second}</td>
+                    <td>
+                      <div className={styles.track}>
+                        <div
+                          style={{ width: `${(100 * seconds) / longestTrip}%` }}
+                        />
+                      </div>
+                    </td>
+                    <td>
+                      {Math.floor(seconds / 60)}m{" "}
+                      {String(seconds % 60).padStart(2, "0")}s
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className={styles.caption}>
+              one run per pair at high effort, interrupted three times. times
+              exclude transfers and cannot rank the models.
             </p>
           </div>
         </section>

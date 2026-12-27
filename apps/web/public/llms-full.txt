@@ -137,21 +137,21 @@ move an unfinished task between [coding agents](<https://matthieu.pm/handoff#tra
 keep [local commits](<https://matthieu.pm/handoff#state>), [staged changes](<https://matthieu.pm/handoff#state>) and working files.
 bring the [conversation](<https://matthieu.pm/handoff#transfer>) with you. no hosted account.
 
-**experimental v0.1.** review the files and conversation before sharing a plaintext archive.
+**experimental v0.1.3.** archives are plaintext unless you seal them. review the files and conversation before sharing.
 
  agent  terminal
 
 ```
-Build https://github.com/matthieu-pm/handoffSDK and run its local demo.
+Install the Handoff CLI from https://github.com/matthieu-pm/handoffSDK and show me how to move a task.
 ```
 
  copy
 
-[Star on GitHub](<https://github.com/matthieu-pm/handoffSDK>)[Docs](<https://github.com/matthieu-pm/handoffSDK#try-it-locally>)[TypeScript](<https://github.com/matthieu-pm/handoffSDK#typescript>)
+[Star on GitHub](<https://github.com/matthieu-pm/handoffSDK>)[Docs](<https://github.com/matthieu-pm/handoffSDK#readme>)[TypeScript](<https://github.com/matthieu-pm/handoffSDK#typescript>)
 
 ## benchmarks
 
-21/21 local transfers preserved all five parts of an unfinished HTTP retry fix.
+21/21 local transfers preserved all five parts of an unfinished HTTP retry fix. the largest took a median 0.37 seconds.
 
 [full results](<https://github.com/matthieu-pm/handoffSDK/tree/main/benchmark>)
 
@@ -169,29 +169,29 @@ median
 
 none
 
-598 ms
+78 ms
 
 250
 
 128 KiB
 
-678 ms
+134 ms
 
 2,000
 
 1 MiB
 
-1,029 ms
+375 ms
 
 seven runs per size on an Apple M5. local TLS transfer, shared Git base. each median is independent. excludes model time.
 
 ## move a task
 
-you staged three retries, then tried four. send both versions and the conversation to a new Codex or Claude Code session.
+you staged three retries, then tried four. send both versions and the conversation to a new Codex or Claude Code session, then bring the result back.
 
 [CLI guide](<https://github.com/matthieu-pm/handoffSDK#move-a-task>)
 
- capture  send  receive  resume
+ capture  send  receive  resume  return  apply
 
 run in the source checkout after the agent finishes its turn. review the selected conversation and changes before sending.
 
@@ -246,6 +246,82 @@ goal, messages and next step
 0/21
 
 the patch used `git diff --binary origin/main`. both methods left the unselected `.env` behind.
+
+## switch models
+
+30/30 transfers verified. two models took turns on a worker reuse fix, from a Mac to Linux and back. all ten results passed eight independent checks.
+
+[round trips](<https://github.com/matthieu-pm/handoffSDK/blob/main/benchmark/roundtrip/README.md>)
+
+first
+
+second
+
+four turns
+
+total
+
+Astra 6.3
+
+Opus 5.6
+
+6m 37s
+
+Opus 5.6
+
+Sol 6.2
+
+6m 42s
+
+Astra 6.3
+
+Sonnet 5.6
+
+4m 32s
+
+Sol 6.2
+
+Sonnet 5.6
+
+3m 36s
+
+Opus 5.6
+
+Sonnet 5.6
+
+6m 20s
+
+Astra 6.3
+
+Sol 6.2
+
+4m 49s
+
+Astra 6.3
+
+Astra 6.3
+
+4m 50s
+
+Opus 5.6
+
+Opus 5.6
+
+5m 42s
+
+Sonnet 5.6
+
+Sonnet 5.6
+
+2m 43s
+
+Sol 6.2
+
+Sol 6.2
+
+5m 34s
+
+one run per pair at high effort, interrupted three times. times exclude transfers and cannot rank the models.
 
 [matthieu.pm](<https://matthieu.pm/>)[engine in Blood](<https://blood-lang.org/>)[MIT](<https://github.com/matthieu-pm/handoffSDK/blob/main/LICENSE>)
 
