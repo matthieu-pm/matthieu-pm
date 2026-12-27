@@ -2,6 +2,9 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 import Link from "next/link"
 
+import { ArrowLeftOutline18 } from "@/components/icons/ArrowLeftOutline18"
+import { ArrowUpRightOutline18 } from "@/components/icons/ArrowUpRightOutline18"
+
 import { Benchmarks, Setup, Transfer } from "./examples"
 import styles from "./page.module.css"
 
@@ -31,11 +34,29 @@ export const metadata: Metadata = {
   twitter: { title, description, card: "summary" },
 }
 
+function PortfolioLink() {
+  return (
+    <Link href="/" className={styles.arrowLink}>
+      <ArrowLeftOutline18 aria-hidden="true" />
+      matthieu.pm
+    </Link>
+  )
+}
+
+function ExternalLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href} className={styles.arrowLink}>
+      {children}
+      <ArrowUpRightOutline18 aria-hidden="true" />
+    </a>
+  )
+}
+
 export default function HandoffPage() {
   return (
     <main className={`${styles.page} ${mono.className} ${condensed.variable}`}>
       <nav className={styles.nav} aria-label="Portfolio">
-        <Link href="/">← matthieu.pm</Link>
+        <PortfolioLink />
       </nav>
       <div className={styles.sheet}>
         <header className={styles.hero}>
@@ -74,8 +95,8 @@ export default function HandoffPage() {
               </svg>
               Star on GitHub
             </a>
-            <a href={`${repo}#try-it-locally`}>Docs ↗</a>
-            <a href={`${repo}#typescript`}>TypeScript ↗</a>
+            <ExternalLink href={`${repo}#try-it-locally`}>Docs</ExternalLink>
+            <ExternalLink href={`${repo}#typescript`}>TypeScript</ExternalLink>
           </div>
         </header>
 
@@ -86,7 +107,9 @@ export default function HandoffPage() {
               <mark>21/21</mark> local transfers preserved all five parts of an
               unfinished HTTP retry fix.
             </p>
-            <a href={`${repo}/tree/main/benchmark`}>full results ↗</a>
+            <ExternalLink href={`${repo}/tree/main/benchmark`}>
+              full results
+            </ExternalLink>
           </div>
           <Benchmarks />
         </section>
@@ -98,7 +121,7 @@ export default function HandoffPage() {
               you staged three retries, then tried four. send both versions and
               the conversation to a new Codex or Claude Code session.
             </p>
-            <a href={`${repo}#move-a-task`}>CLI guide ↗</a>
+            <ExternalLink href={`${repo}#move-a-task`}>CLI guide</ExternalLink>
           </div>
           <Transfer />
         </section>
@@ -110,7 +133,9 @@ export default function HandoffPage() {
               the same 21 trials compared handoffSDK with a single binary Git
               diff applied to a fresh clone.
             </p>
-            <a href={`${repo}/blob/main/FORMAT.md`}>archive format ↗</a>
+            <ExternalLink href={`${repo}/blob/main/FORMAT.md`}>
+              archive format
+            </ExternalLink>
           </div>
           <div>
             <table className={styles.results}>
@@ -145,9 +170,11 @@ export default function HandoffPage() {
         </section>
 
         <footer className={styles.footer}>
-          <Link href="/">← matthieu.pm</Link>
-          <a href="https://blood-lang.org/">engine in Blood ↗</a>
-          <a href={`${repo}/blob/main/LICENSE`}>MIT ↗</a>
+          <PortfolioLink />
+          <ExternalLink href="https://blood-lang.org/">
+            engine in Blood
+          </ExternalLink>
+          <ExternalLink href={`${repo}/blob/main/LICENSE`}>MIT</ExternalLink>
         </footer>
       </div>
     </main>

@@ -63,6 +63,11 @@
   padding: 18px 24px;
   background: linear-gradient(225deg, var(--paper), transparent);
 }
+.arrowLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
 .nav a {
   color: var(--muted);
 }
@@ -249,7 +254,6 @@
   margin: 1em 0;
 }
 .section > div:first-child > a {
-  display: inline-block;
   margin-top: 1.6em;
 }
 .page mark {
@@ -311,8 +315,7 @@
   color: var(--muted);
   min-height: 3.3em;
 }
-.instruction::before {
-  content: "▸ ";
+.instruction svg {
   color: var(--ink);
 }
 .diagram {
