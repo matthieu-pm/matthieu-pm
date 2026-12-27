@@ -706,7 +706,12 @@
   }
 }
 
-:global(.dark) .projectMarkImage:not([src*="researchie"], [src$="/carbon.svg"]) {
+.projectMarkImage[src$="/handoff.svg"] {
+  scale: 1.28;
+}
+
+:global(.dark)
+  .projectMarkImage:not([src*="researchie"], [src$="/carbon.svg"], [src$="/handoff.svg"]) {
   filter: invert(1);
 }
 
