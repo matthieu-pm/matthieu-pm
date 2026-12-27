@@ -11,6 +11,7 @@ import { WebMcp } from "./webmcp"
 
 const agentPaths = [
   "/",
+  "/handoff",
   "/mcp",
   ...navigation.map((item) => item.href),
   ...publishedContent.map((item) => item.path),

@@ -3,6 +3,7 @@ export const technologies = {
   react: "React",
   convex: "Convex",
   typescript: "TypeScript",
+  blood: "Blood",
   tauri: "Tauri",
   rust: "Rust",
   bun: "Bun",
@@ -61,6 +62,14 @@ export const projects: {
     logo: "/logos/forge.svg",
     video: "/videos/forge.mp4?v=6",
     stack: ["tanstack", "neon", "typescript"],
+  },
+  {
+    name: "handoffSDK",
+    description: "Move unfinished work between coding agents",
+    href: "/handoff",
+    logo: "/logos/handoff.svg",
+    showOnResume: false,
+    stack: ["blood", "typescript"],
   },
 ]
 

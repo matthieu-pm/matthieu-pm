@@ -1,6 +1,6 @@
 # Matthieu Duchatellier — Full website content
 
-> Complete text of the 19 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
+> Complete text of the 20 public pages at https://matthieu.pm, including the portfolio, collection, skills, writing, guides, and archives, plus repository-based project descriptions.
 
 External project websites are linked rather than mirrored. The project descriptions explain their technology, architecture, features, and product decisions from the local project sources. Interactive examples are represented by their initial text and accompanying explanations.
 
@@ -15,6 +15,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 ## Contents
 
 - [Matthieu Duchatellier](https://matthieu.pm)
+- [handoffSDK](https://matthieu.pm/handoff)
 - [Résumé · Matthieu Duchatellier](https://matthieu.pm/resume)
 - [Building, day by day](https://matthieu.pm/archive/building-day-by-day)
 - [HomeView — a home display concept](https://matthieu.pm/archive/homeview)
@@ -58,6 +59,7 @@ You can reach me at [**@matthieu\_pm**](<https://x.com/matthieu_pm>) or via ** e
 -   [**Atrium** ~ Revenue teams meet agentic CRM workflows](<https://atriumcrm.com/>)
 -   [**Carbon** ~ A desktop home for your coding agents](<https://carbonhq.sh/>)
 -   [**Forge** ~ An agentic issue tracking workspace](<https://forgenow.tech/>)
+-   [**handoffSDK** ~ Move unfinished work between coding agents](<https://matthieu.pm/handoff>)
 
 ## Typeface
 
@@ -122,6 +124,130 @@ A year of GitLab activity, drawn as an interactive skyline.
 https://matthieu.pm/archive/building-day-by-day
 
  ![Matthieu Duchatellier signature](<https://matthieu.pm/_next/image?url=%2Fimages%2Fsignature-matthieu.webp&w=640&q=75>)
+
+---
+
+# handoffSDK
+
+Source: https://matthieu.pm/handoff
+
+# handoffSDK
+
+move an unfinished task between [coding agents](<https://matthieu.pm/handoff#transfer>) or machines.
+keep [local commits](<https://matthieu.pm/handoff#state>), [staged changes](<https://matthieu.pm/handoff#state>) and working files.
+bring the [conversation](<https://matthieu.pm/handoff#transfer>) with you. no hosted account.
+
+**experimental v0.1.** review the files and conversation before sharing a plaintext archive.
+
+ agent  terminal
+
+```
+Build https://github.com/matthieu-pm/handoffSDK and run its local demo.
+```
+
+ copy
+
+[Star on GitHub](<https://github.com/matthieu-pm/handoffSDK>)[Docs ↗](<https://github.com/matthieu-pm/handoffSDK#try-it-locally>)[TypeScript ↗](<https://github.com/matthieu-pm/handoffSDK#typescript>)
+
+## benchmarks
+
+21/21 local transfers preserved all five parts of an unfinished HTTP retry fix.
+
+[full results ↗](<https://github.com/matthieu-pm/handoffSDK/tree/main/benchmark>)
+
+ total  capture  transfer  restore  prompt
+
+files
+
+binary edit
+
+total
+
+median
+
+3
+
+none
+
+598 ms
+
+250
+
+128 KiB
+
+678 ms
+
+2,000
+
+1 MiB
+
+1,029 ms
+
+seven runs per size on an Apple M5. local TLS transfer, shared Git base. each median is independent. excludes model time.
+
+## move a task
+
+you staged three retries, then tried four. send both versions and the conversation to a new Codex or Claude Code session.
+
+[CLI guide ↗](<https://github.com/matthieu-pm/handoffSDK#move-a-task>)
+
+ capture  send  receive  resume
+
+run in the source checkout after the agent finishes its turn. review the selected conversation and changes before sending.
+
+```
+handoff capture retry.handoff
+handoff inspect retry.handoff
+handoff prompt retry.handoff
+```
+
+ copy
+
+## what arrives
+
+the same 21 trials compared handoffSDK with a single binary Git diff applied to a fresh clone.
+
+[archive format ↗](<https://github.com/matthieu-pm/handoffSDK/blob/main/FORMAT.md>)
+
+restored state
+
+handoffSDK
+
+Git patch
+
+tracked edits
+
+21/21
+
+21/21
+
+local commit ID
+
+21/21
+
+0/21
+
+separate staged tree
+
+21/21
+
+0/21
+
+selected untracked test
+
+21/21
+
+0/21
+
+goal, messages and next step
+
+21/21
+
+0/21
+
+the patch used `git diff --binary origin/main`. both methods left the unselected `.env` behind.
+
+[← matthieu.pm](<https://matthieu.pm/>)[engine in Blood ↗](<https://blood-lang.org/>)[MIT ↗](<https://github.com/matthieu-pm/handoffSDK/blob/main/LICENSE>)
 
 ---
 

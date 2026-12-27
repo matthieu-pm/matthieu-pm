@@ -6,4 +6,6 @@ oRPC: MIT; see ORPC-LICENSE.txt. The project's [official icon](https://github.co
 
 OpenAI: the existing brand SVG used by Forge, copied from `apps/forge/public/img/integrations/openai.svg` in its owning repository.
 
+Blood: a simple drop drawn for this site, based on the [Blood wordmark](https://blood-lang.org/).
+
 Brand names and trademarks belong to their respective owners.
