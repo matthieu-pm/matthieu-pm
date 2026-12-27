@@ -72,12 +72,8 @@ function Snippet({
 
 export function Setup({ repo }: { repo: string }) {
   const [mode, setMode] = useState<"agent" | "terminal">("agent")
-  const terminal = `export PATH="$HOME/.blood/bin:$PATH"
-git clone ${repo} && cd handoffSDK &&
-pnpm install --frozen-lockfile &&
-pnpm build && pnpm demo &&
-export HANDOFF_CLI="$PWD/dist/cli.js" &&
-handoff() { node "$HANDOFF_CLI" "$@"; }`
+  const terminal = `npm install -g @carbonhq_/handoff-sdk
+handoff --help`
   return (
     <div className={styles.setup}>
       <Choices
@@ -89,18 +85,19 @@ handoff() { node "$HANDOFF_CLI" "$@"; }`
       <Snippet
         key={mode}
         prompt={mode === "agent"}
-        link={repo}
+        link={mode === "agent" ? repo : undefined}
         text={
-          mode === "agent" ? `Build ${repo} and run its local demo.` : terminal
+          mode === "agent"
+            ? `Install the Handoff CLI from ${repo} and show me how to move a task.`
+            : terminal
         }
       />
       {mode === "terminal" && (
         <p className={styles.caption}>
-          requires Node 24, pnpm 12, Git and{" "}
-          <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.19">
-            Blood 0.0.19
-          </a>
-          . sending also needs OpenSSL 3+. tested on Apple Silicon macOS.
+          runs on macOS, Linux and Windows with Node 24+ and Git. sending also
+          needs OpenSSL 3+. run{" "}
+          <code>handoff integrate codex carbon claude</code> in a project to add
+          agent commands.
         </p>
       )}
     </div>
@@ -112,28 +109,28 @@ const trials = [
   {
     files: "3",
     edit: "none",
-    total: 598,
-    capture: 407,
-    transfer: 15,
-    restore: 156,
-    prompt: 2,
+    total: 78,
+    capture: 42,
+    transfer: 9,
+    restore: 27,
+    prompt: 0.17,
   },
   {
     files: "250",
     edit: "128 KiB",
-    total: 678,
-    capture: 445,
-    transfer: 16,
-    restore: 206,
-    prompt: 2,
+    total: 134,
+    capture: 62,
+    transfer: 9,
+    restore: 61,
+    prompt: 0.62,
   },
   {
     files: "2,000",
     edit: "1 MiB",
-    total: 1029,
-    capture: 620,
-    transfer: 26,
-    restore: 354,
+    total: 375,
+    capture: 204,
+    transfer: 18,
+    restore: 155,
     prompt: 3,
   },
 ]
@@ -168,7 +165,7 @@ export function Benchmarks() {
                   <div style={{ width: `${(100 * trial[stage]) / max}%` }} />
                 </div>
               </td>
-              <td>{trial[stage].toLocaleString("en-US")} ms</td>
+              <td>{trial[stage] < 1 ? "<1" : trial[stage]} ms</td>
             </tr>
           ))}
         </tbody>
@@ -187,31 +184,56 @@ const steps = {
     code: "handoff capture retry.handoff\nhandoff inspect retry.handoff\nhandoff prompt retry.handoff",
     left: "retry.js",
     right: "retry.handoff",
+    position: 5,
   },
   send: {
     text: "start the sender on a shared network. keep it running and share the one-use pairing code privately.",
     code: "handoff send retry.handoff",
     left: "retry.handoff",
     right: "receiver",
+    position: 35,
   },
   receive: {
-    text: "run in an empty directory on the second machine. paste the code when prompted and review the archive.",
-    code: "handoff receive --output retry.handoff\nhandoff inspect retry.handoff",
+    text: "run in a trusted clone containing the shared base on the second machine. paste the code when prompted and review the archive.",
+    code: "handoff receive --output ../retry.handoff\nhandoff inspect ../retry.handoff",
     left: "source",
     right: "receiver",
+    position: 65,
   },
   resume: {
-    text: "replace the seed path with a trusted clone containing the shared base. review the prompt before approving a new Codex session.",
-    code: "handoff resume retry.handoff --seed /path/to/clone --to ./retry --agent codex",
+    text: "run in the same clone. review the task and access level before approving a new Codex session. use --agent claude for Claude Code.",
+    code: "handoff resume ../retry.handoff --to ../retry --agent codex",
     left: "retry.handoff",
-    right: "./retry",
+    right: "../retry",
+    position: 95,
+  },
+  return: {
+    text: "run in ../retry when the work is done. keep the original archive on both machines.",
+    code: "handoff return ../result.handoff --original ../retry.handoff\nhandoff send ../result.handoff",
+    left: "source",
+    right: "result.handoff",
+    position: 65,
+  },
+  apply: {
+    text: "run in the source checkout. preview the merge, then apply it to your working files. your HEAD and staging area stay unchanged.",
+    code: "handoff receive --output result.handoff\nhandoff apply result.handoff --original retry.handoff --check\nhandoff apply result.handoff --original retry.handoff",
+    left: "retry.js",
+    right: "result.handoff",
+    position: 5,
   },
 }
-const stepNames = ["capture", "send", "receive", "resume"] as const
+const stepNames = [
+  "capture",
+  "send",
+  "receive",
+  "resume",
+  "return",
+  "apply",
+] as const
 
 export function Transfer() {
   const [step, setStep] = useState<keyof typeof steps>("capture")
-  const { text, code, left, right } = steps[step]
+  const { text, code, left, right, position } = steps[step]
   const retries = (
     <>
       <span>
@@ -240,7 +262,7 @@ export function Transfer() {
             {left}
           </div>
           <div className={styles.wire}>
-            <div style={{ left: `${stepNames.indexOf(step) * 30 + 5}%` }} />
+            <div style={{ left: `${position}%` }} />
           </div>
           <div className={styles.machine}>
             <div>{step === "send" ? "waiting…" : retries}</div>
