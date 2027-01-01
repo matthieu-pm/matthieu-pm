@@ -1,4 +1,5 @@
 import { PHASE_PRODUCTION_BUILD } from "next/constants"
+import { recentWeekStarts } from "./activity-weeks"
 import { getGitLabActivity, parseGitLabCalendar } from "./gitlab-activity"
 
 export const githubProfileUrl = "https://github.com/matthieu-pm"
@@ -17,7 +18,6 @@ export type ActivityWeek = {
 }
 
 export type CodingActivityData = {
-  year: number
   asOf: string
   weeks: ActivityWeek[]
   githubAvailable: boolean
@@ -63,35 +63,27 @@ export function combineActivity(
   gitlab: Day[] | null,
   asOf: string
 ): CodingActivityData {
-  const year = Number(asOf.slice(0, 4))
   const dayMs = 86_400_000
-  const yearStart = Date.UTC(year, 0, 1)
-  const yearEnd = Date.UTC(year, 11, 31)
   const today = Date.parse(`${asOf}T00:00:00Z`)
-  const firstSunday = yearStart - new Date(yearStart).getUTCDay() * dayMs
   const key = (ms: number) => new Date(ms).toISOString().slice(0, 10)
   const githubDays = new Map(github?.map((day) => [day.date, day.count]))
   const gitlabDays = new Map(gitlab?.map((day) => [day.date, day.count]))
-  const weeks: ActivityWeek[] = []
 
-  for (let start = firstSunday; start <= today; start += 7 * dayMs) {
-    const end = Math.min(start + 6 * dayMs, yearEnd)
+  const weeks = recentWeekStarts(asOf).map((weekStart): ActivityWeek => {
+    const start = Date.parse(`${weekStart}T00:00:00Z`)
+    const end = start + 6 * dayMs
     let githubCount = 0
     let gitlabCount = 0
     let activeDays = 0
-    for (
-      let day = Math.max(start, yearStart);
-      day <= Math.min(end, today);
-      day += dayMs
-    ) {
+    for (let day = start; day <= Math.min(end, today); day += dayMs) {
       const gh = githubDays.get(key(day)) ?? 0
       const gl = gitlabDays.get(key(day)) ?? 0
       githubCount += gh
       gitlabCount += gl
       if (gh + gl > 0) activeDays++
     }
-    weeks.push({
-      start: key(Math.max(start, yearStart)),
+    return {
+      start: weekStart,
       end: key(end),
       github: github === null ? null : githubCount,
       gitlab: gitlab === null ? null : gitlabCount,
@@ -99,10 +91,9 @@ export function combineActivity(
       activeDays,
       future: start > today,
       current: start <= today && end >= today,
-    })
-  }
+    }
+  })
   return {
-    year,
     asOf,
     weeks,
     githubAvailable: github !== null,
@@ -117,10 +108,10 @@ export async function getCodingActivity(): Promise<CodingActivityData> {
     month: "2-digit",
     day: "2-digit",
   }).format(new Date())
-  const year = asOf.slice(0, 4)
   const [github, gitlab] = await Promise.allSettled([
+    // Without a range GitHub returns the past year; a from/to range is cut to one calendar year.
     fetch(
-      `${githubProfileUrl.replace("github.com/", "github.com/users/")}/contributions?from=${year}-01-01&to=${asOf}`,
+      `${githubProfileUrl.replace("github.com/", "github.com/users/")}/contributions`,
       {
         next: { revalidate: 3600 },
         headers: { Accept: "text/html" },

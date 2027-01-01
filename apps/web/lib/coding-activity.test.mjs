@@ -46,10 +46,10 @@ test("combines both platforms into calendar weeks, preserving source counts", ()
     ],
     "2026-01-05"
   )
-  assert.equal(result.weeks.length, 2)
-  assert.equal(result.weeks[0].start, "2026-01-01")
-  assert.equal(result.weeks[0].total, 2)
-  assert.deepEqual(result.weeks[1], {
+  assert.equal(result.weeks.length, 52)
+  assert.equal(result.weeks.at(-2).start, "2025-12-28")
+  assert.equal(result.weeks.at(-2).total, 52)
+  assert.deepEqual(result.weeks.at(-1), {
     start: "2026-01-04",
     end: "2026-01-10",
     github: 4,
@@ -66,6 +66,31 @@ test("combines both platforms into calendar weeks, preserving source counts", ()
   )
 })
 
+test("keeps the previous year's activity on New Year's Day", () => {
+  const result = combineActivity(
+    [
+      { date: "2026-01-03", count: 100 },
+      { date: "2026-01-04", count: 1 },
+      { date: "2026-06-15", count: 2 },
+      { date: "2026-12-31", count: 3 },
+      { date: "2027-01-01", count: 4 },
+    ],
+    [],
+    "2027-01-01"
+  )
+  assert.equal(result.weeks.length, 52)
+  assert.equal(result.weeks[0].start, "2026-01-04")
+  assert.equal(
+    result.weeks.reduce((sum, week) => sum + week.total, 0),
+    10
+  )
+  assert.deepEqual(
+    [result.weeks.at(-1).start, result.weeks.at(-1).end],
+    ["2026-12-27", "2027-01-02"]
+  )
+  assert.equal(result.weeks.at(-1).total, 7)
+})
+
 test("always ends with the current week, including at year boundaries", () => {
   for (const asOf of [
     "2026-01-01",
@@ -75,6 +100,7 @@ test("always ends with the current week, including at year boundaries", () => {
     "2026-12-31",
   ]) {
     const result = combineActivity([], [], asOf)
+    assert.equal(result.weeks.length, 52)
     assert.equal(result.weeks.at(-1).current, true)
     assert.ok(result.weeks.every((week) => week.start <= asOf && !week.future))
     assert.equal(result.weeks.filter((week) => week.current).length, 1)
@@ -111,8 +137,8 @@ test("unavailable sources remain unknown instead of reporting zero", () => {
   )
   assert.equal(result.githubAvailable, false)
   assert.equal(result.gitlabAvailable, true)
-  assert.equal(result.weeks[1].github, null)
-  assert.equal(result.weeks[1].total, 5)
+  assert.equal(result.weeks.at(-1).github, null)
+  assert.equal(result.weeks.at(-1).total, 5)
 })
 
 function mockProfiles() {
@@ -121,11 +147,7 @@ function mockProfiles() {
     state.urls.push(String(url))
     assert.equal(options.next.revalidate, 3600)
     assert.ok(options.signal instanceof AbortSignal)
-    if (
-      String(url).startsWith(
-        "https://github.com/users/matthieu-pm/contributions?"
-      )
-    ) {
+    if (String(url) === "https://github.com/users/matthieu-pm/contributions") {
       if (state.githubFails)
         return new Response("Rate limited", { status: 429 })
       return new Response(githubHtml)

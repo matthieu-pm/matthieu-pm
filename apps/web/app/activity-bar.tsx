@@ -10,6 +10,7 @@ import {
 } from "react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
+import { ACTIVITY_WEEKS } from "@/lib/activity-weeks"
 import type { ActivityWeek, CodingActivityData } from "@/lib/coding-activity"
 import type {
   ActivityDetails,
@@ -185,7 +186,7 @@ export function ActivityBar({
       <div
         className={styles.track}
         role="group"
-        aria-label={`Weekly GitHub and GitLab activity in ${data.year}. Use arrow keys to explore and Enter to view a week.`}
+        aria-label={`Weekly GitHub and GitLab activity over the last ${data.weeks.length} weeks. Use arrow keys to explore and Enter to view a week.`}
         onPointerLeave={() => setHovered(null)}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget))
@@ -391,7 +392,7 @@ export function ActivityBarSkeleton() {
       role="status"
       aria-label="Loading coding activity"
     >
-      {Array.from({ length: 53 }, (_, index) => (
+      {Array.from({ length: ACTIVITY_WEEKS }, (_, index) => (
         <span key={index} />
       ))}
     </div>
