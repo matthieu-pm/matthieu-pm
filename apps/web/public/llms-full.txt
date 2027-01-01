@@ -1640,9 +1640,9 @@ Removing the repeated entrance animation makes filtering immediate and keeps att
 
 Better UI supplies exact recipes. Emil’s v2 skills supply the judgment for when to use them, and when not to animate at all.
 
-01 **better-ui** — Exact values for surfaces, icons, and motion.
+01 **better-ui + better-motion** — Exact values for surfaces, icons, and motion.
 
-https://github.com/jakubkrehel/skills/tree/main/skills/better-ui
+https://github.com/jakubkrehel/skills
 
 02 **emil-design-eng v2** — Motion judgment, gestures, and choreography.
 

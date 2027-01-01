@@ -123,12 +123,12 @@ export default function GreatUiPage() {
           <div className={styles.sourceGrid}>
             <a
               className={styles.sourceCard}
-              href="https://github.com/jakubkrehel/skills/tree/main/skills/better-ui"
+              href="https://github.com/jakubkrehel/skills"
               target="_blank"
               rel="noreferrer"
             >
               <span>01</span>
-              <strong>better-ui</strong>
+              <strong>better-ui + better-motion</strong>
               <small>Exact values for surfaces, icons, and motion.</small>
             </a>
             <a
