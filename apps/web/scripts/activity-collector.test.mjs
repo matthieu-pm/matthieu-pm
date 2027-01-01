@@ -70,13 +70,13 @@ test("background uploads use scoped R2 credentials and publish JSON", async () =
 
 test("uses Paris calendar weeks, including Sunday night and year boundaries", () => {
   assert.equal(weekKey("2026-11-07T23:30:00Z"), "2026-11-08")
-  assert.equal(weekKey("2025-12-31T23:30:00Z"), "2026-01-01")
+  assert.equal(weekKey("2025-12-31T23:30:00Z"), "2025-12-28")
 })
 
 test("collects remote commits across Projects, Carbon and home checkouts once", async (t) => {
   const home = await mkdtemp(join(tmpdir(), "activity-home-"))
   t.after(() => rm(home, { recursive: true, force: true }))
-  const date = `${weekKey(Date.now()).slice(0, 4)}-01-01T10:00:00Z`
+  const date = new Date(Date.now() - 30 * 86_400_000).toISOString()
   const env = {
     ...process.env,
     HOME: home,
@@ -199,7 +199,7 @@ test("deduplicates mirrored commits and copied agent events and exports aggregat
     [ai, { ...ai, diffs: [{ ...ai.diffs[0], count: 2 }] }],
     new Date("2026-11-09T12:00:00Z")
   )
-  assert.equal(Object.keys(snapshot.weeks).length, 46)
+  assert.equal(Object.keys(snapshot.weeks).length, 52)
   assert.deepEqual(snapshot.weeks["2026-11-08"], {
     commits: 1,
     repositories: 1,
@@ -208,7 +208,7 @@ test("deduplicates mirrored commits and copied agent events and exports aggregat
     aiDiffs: 2,
     mostUsedModel: "GPT-6.1 Sol High",
   })
-  assert.equal(snapshot.weeks["2026-01-01"].aiDiffs, null)
+  assert.equal(snapshot.weeks["2025-12-28"].aiDiffs, null)
   const output = JSON.stringify(snapshot)
   for (const secret of [
     "private-call",
@@ -218,6 +218,29 @@ test("deduplicates mirrored commits and copied agent events and exports aggregat
     "mirror",
   ])
     assert.ok(!output.includes(secret))
+})
+
+test("keeps the previous year's weeks in January and drops older ones", () => {
+  const commit = (sha, week) => ({
+    sha,
+    week,
+    repository: "repo",
+    added: 1,
+    deleted: 0,
+  })
+  const { weeks } = aggregate(
+    [
+      commit("a", "2025-12-28"),
+      commit("b", "2026-01-04"),
+      commit("c", "2026-12-27"),
+    ],
+    [],
+    new Date("2027-01-01T12:00:00Z")
+  )
+  assert.equal(Object.keys(weeks).length, 52)
+  assert.equal(weeks["2025-12-28"], undefined)
+  assert.equal(weeks["2026-01-04"].commits, 1)
+  assert.equal(weeks["2026-12-27"].commits, 1)
 })
 
 test("counts only completed patch/edit tools and completed model turns", async () => {

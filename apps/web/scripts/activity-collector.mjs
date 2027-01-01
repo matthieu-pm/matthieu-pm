@@ -22,8 +22,11 @@ import { parseEnv, promisify } from "node:util"
 import ts from "typescript"
 import { activityDetailsSchema } from "../lib/activity-details.ts"
 import { getActivityStorage } from "../lib/activity-r2.ts"
+import { recentWeekStarts, weekStart } from "../lib/activity-weeks.ts"
 
 const run = promisify(execFile)
+// Cached results hold week keys, so bump this when weekKey changes.
+const CACHE_VERSION = 2
 
 export async function uploadStorage(envFile, env = process.env) {
   let settings = {}
@@ -87,13 +90,7 @@ const formatter = new Intl.DateTimeFormat("en-CA", {
 })
 
 export function weekKey(timestamp) {
-  const day = formatter.format(new Date(timestamp))
-  const midnight = new Date(`${day}T00:00:00Z`)
-  midnight.setUTCDate(midnight.getUTCDate() - midnight.getUTCDay())
-  const sunday = midnight.toISOString().slice(0, 10)
-  return sunday < `${day.slice(0, 4)}-01-01`
-    ? `${day.slice(0, 4)}-01-01`
-    : sunday
+  return weekStart(formatter.format(new Date(timestamp)))
 }
 
 export function patchFileCount(patch) {
@@ -425,8 +422,6 @@ async function aiFiles() {
 }
 
 export function aggregate(commits, ai, now = new Date()) {
-  const year = formatter.format(now).slice(0, 4)
-  const weeks = {}
   const repoSets = new Map()
   const modelCounts = new Map()
   const firstAI = ai
@@ -434,31 +429,24 @@ export function aggregate(commits, ai, now = new Date()) {
     .filter(Boolean)
     .sort((a, b) => new Date(a) - new Date(b))[0]
   const firstAIWeek = firstAI ? weekKey(firstAI) : null
-  function week(key) {
-    if (!weeks[key])
-      weeks[key] = {
+  const weeks = Object.fromEntries(
+    recentWeekStarts(formatter.format(now)).map((key) => [
+      key,
+      {
         commits: 0,
         repositories: 0,
         linesAdded: 0,
         linesDeleted: 0,
         aiDiffs: firstAIWeek && key >= firstAIWeek ? 0 : null,
         mostUsedModel: null,
-      }
-    return weeks[key]
-  }
-  const today = formatter.format(now)
-  const cursor = new Date(`${year}-01-01T00:00:00Z`)
-  cursor.setUTCDate(cursor.getUTCDate() - cursor.getUTCDay())
-  while (cursor.toISOString().slice(0, 10) <= today) {
-    const key = cursor.toISOString().slice(0, 10)
-    week(key < `${year}-01-01` ? `${year}-01-01` : key)
-    cursor.setUTCDate(cursor.getUTCDate() + 7)
-  }
+      },
+    ])
+  )
   const seenCommits = new Set()
   for (const commit of commits) {
-    if (!commit.week.startsWith(year) || seenCommits.has(commit.sha)) continue
+    if (!weeks[commit.week] || seenCommits.has(commit.sha)) continue
     seenCommits.add(commit.sha)
-    const value = week(commit.week)
+    const value = weeks[commit.week]
     value.commits++
     value.linesAdded += commit.added
     value.linesDeleted += commit.deleted
@@ -470,32 +458,29 @@ export function aggregate(commits, ai, now = new Date()) {
   const seenTurns = new Set()
   for (const file of ai) {
     for (const edit of file.diffs) {
-      if (!edit.week.startsWith(year)) continue
+      if (!weeks[edit.week]) continue
       const previousCount = seenDiffs.get(edit.id) ?? 0
       if (previousCount >= edit.count) continue
       seenDiffs.set(edit.id, edit.count)
-      const value = week(edit.week)
+      const value = weeks[edit.week]
       value.aiDiffs = (value.aiDiffs ?? 0) + edit.count - previousCount
     }
     for (const turn of file.turns) {
-      if (!turn.week.startsWith(year) || seenTurns.has(turn.id)) continue
+      if (!weeks[turn.week] || seenTurns.has(turn.id)) continue
       seenTurns.add(turn.id)
-      week(turn.week)
       if (!modelCounts.has(turn.week)) modelCounts.set(turn.week, new Map())
       const counts = modelCounts.get(turn.week)
       counts.set(turn.model, (counts.get(turn.model) ?? 0) + 1)
     }
   }
   for (const [key, counts] of modelCounts)
-    week(key).mostUsedModel = [...counts].sort(
+    weeks[key].mostUsedModel = [...counts].sort(
       (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
     )[0][0]
   return {
     version: 1,
     updatedAt: now.toISOString(),
-    weeks: Object.fromEntries(
-      Object.entries(weeks).sort(([a], [b]) => a.localeCompare(b))
-    ),
+    weeks,
   }
 }
 
@@ -519,17 +504,22 @@ async function main() {
   }
   await lock.writeFile(String(process.pid))
   try {
-    let cache = { version: 1, files: {}, uploadedHash: null }
+    let cache = { files: {}, uploadedHash: null }
     try {
       const saved = JSON.parse(
         await readFile(join(stateRoot, "cache.json"), "utf8")
       )
-      if (saved.version === 1 && saved.files && typeof saved.files === "object")
+      if (
+        saved.version === CACHE_VERSION &&
+        saved.files &&
+        typeof saved.files === "object"
+      )
         cache = saved
     } catch {
       /* First run. */
     }
-    const year = formatter.format(new Date()).slice(0, 4)
+    const now = new Date()
+    const [since] = recentWeekStarts(formatter.format(now))
     const repos = await repositories(process.env.ACTIVITY_PROJECTS_ROOT)
     if (!repos.length) throw new Error("No GitHub/GitLab repositories found")
     const commits = []
@@ -537,7 +527,7 @@ async function main() {
       const log = await git(repo.root, [
         "log",
         ...repo.remotes.map((name) => `--remotes=${name}`),
-        `--since=${year}-01-01T00:00:00+01:00`,
+        `--since=${since}T00:00:00+02:00`,
         "--extended-regexp",
         "--regexp-ignore-case",
         "--author=^(Matthieu|Matthieu Duchatellier|matthieu-pm|孟德) <",
@@ -563,7 +553,7 @@ async function main() {
       nextFiles[path] = { size: meta.size, modified: meta.mtimeMs, result }
       ai.push(result)
     }
-    const snapshot = activityDetailsSchema.parse(aggregate(commits, ai))
+    const snapshot = activityDetailsSchema.parse(aggregate(commits, ai, now))
     const body = JSON.stringify(snapshot) + "\n"
     const outputPath = join(stateRoot, "activity-details.json")
     await writeFile(outputPath, body, {
@@ -585,7 +575,7 @@ async function main() {
     await writeFile(
       join(stateRoot, "cache.next.json"),
       JSON.stringify({
-        version: 1,
+        version: CACHE_VERSION,
         files: nextFiles,
         uploadedHash: cache.uploadedHash,
       }),

@@ -220,6 +220,9 @@ The collector scans GitHub and GitLab repositories recursively under `~/Projects
 It also checks for repositories directly inside `~/carbon` and the home directory.
 Set `ACTIVITY_PROJECTS_ROOT` to limit the scan to a single directory tree.
 
+Both the homepage chart and the collector cover the last 52 weeks, Sunday to
+Saturday, ending with the current one (`lib/activity-weeks.ts`).
+
 Code activity counts commits by the configured author names, including merges,
 from remote-tracking histories already present on this Mac. The collector counts
 each commit SHA once across mirrors and worktrees and groups SSH and HTTPS clones
