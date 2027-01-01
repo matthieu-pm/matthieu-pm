@@ -4,9 +4,9 @@
     {
       "name": "great-ui",
       "type": "archive",
-      "description": "Faithful single-skill merge of Jakub Krehel's better-ui and Emil Kowalski's emil-design-eng. Use to build, polish, animate, or review interfaces with the complete source guidance on surfaces, optical alignment, icons, interaction motion, gestures, animation performance, accessibility, component craft, perceived speed, and UI review.",
+      "description": "Build, polish, animate, and review interfaces with Jakub Krehel's better-ui and Emil Kowalski's v2 design engineering skills in one place. Use for surfaces, radii, shadows, optical alignment, and icons; for adding or changing an animation, transition, hover, or press state; for drags, swipes, sheets, and drawers; for staggers, hero entrances, and view swaps; and for reviewing, auditing, removing, or fixing motion that is janky, jumps when interrupted, or feels like too much. Also use when asked what would make a component or page feel better.",
       "url": "/.well-known/agent-skills/great-ui.zip",
-      "digest": "sha256:17cdb2c29316767ccfd1541cf69ce498c6c4d3f295f1e13d2739c5408966ce46"
+      "digest": "sha256:a40623fd3ef9662a79a8016189c778e8b05dc74e1a57c7689aeebb135fedf504"
     },
     {
       "name": "visit",
