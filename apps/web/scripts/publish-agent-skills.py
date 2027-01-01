@@ -14,7 +14,7 @@ from urllib.request import urlopen
 import zipfile
 
 
-SOURCE_REVISION = "a356843933b2ed0a9eece4aabb16bb8e159e93c9"
+SOURCE_REVISION = "bda37b0ada7cd1afbbd3b745fc91465939f0ac8a"
 SOURCE_URL = f"https://codeload.github.com/matthieu-pm/great-ui/zip/{SOURCE_REVISION}"
 DESTINATION = Path(__file__).resolve().parents[1] / "public/.well-known/agent-skills"
 

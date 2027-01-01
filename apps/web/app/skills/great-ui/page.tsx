@@ -55,7 +55,7 @@ export default function GreatUiPage() {
           <h1>/great-ui</h1>
           <p className={styles.lead}>Make every interface detail feel right.</p>
           <p>
-            A faithful merge of{" "}
+            One skill that combines{" "}
             <a
               href="https://github.com/jakubkrehel/skills/tree/main/skills/better-ui"
               target="_blank"
@@ -65,14 +65,14 @@ export default function GreatUiPage() {
             </a>{" "}
             and{" "}
             <a
-              href="https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng"
+              href="https://aiforui.dev/skills/changelog"
               target="_blank"
               rel="noreferrer"
             >
-              Emil Design Engineering
+              Emil Kowalski’s v2 skills
             </a>
             {
-              ". It brings together surfaces, icons, and motion that feel right."
+              ". It covers surfaces, icons, motion, gestures, and the animations you already have."
             }
           </p>
           <InstallCommand />
@@ -108,8 +108,8 @@ export default function GreatUiPage() {
         <section className={styles.section} aria-labelledby="details-title">
           <h2 id="details-title">Polish is a system, not a flourish.</h2>
           <p>
-            Great UI combines both source skills rather than selecting a few
-            memorable tricks.
+            Great UI carries the full source guides and opens only the ones your
+            task needs.
           </p>
           <CraftExamples />
         </section>
@@ -117,29 +117,29 @@ export default function GreatUiPage() {
         <section className={styles.section} aria-labelledby="sources-title">
           <h2 id="sources-title">Two perspectives. One working method.</h2>
           <p>
-            Better UI supplies exact recipes. Emil Design Engineering supplies
-            the judgment for when and why to use them.
+            Better UI supplies exact recipes. Emil’s v2 skills supply the
+            judgment for when to use them, and when not to animate at all.
           </p>
           <div className={styles.sourceGrid}>
             <a
               className={styles.sourceCard}
-              href="https://github.com/jakubkrehel/skills/tree/main/skills/better-ui"
+              href="https://github.com/jakubkrehel/skills"
               target="_blank"
               rel="noreferrer"
             >
               <span>01</span>
-              <strong>better-ui</strong>
+              <strong>better-ui + better-motion</strong>
               <small>Exact values for surfaces, icons, and motion.</small>
             </a>
             <a
               className={styles.sourceCard}
-              href="https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng"
+              href="https://github.com/emilkowalski/skills"
               target="_blank"
               rel="noreferrer"
             >
               <span>02</span>
-              <strong>emil-design-eng</strong>
-              <small>Craft judgment, interaction purpose, and restraint.</small>
+              <strong>emil-design-eng v2</strong>
+              <small>Motion judgment, gestures, and choreography.</small>
             </a>
           </div>
         </section>

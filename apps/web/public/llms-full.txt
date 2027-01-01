@@ -1518,7 +1518,7 @@ Source: https://matthieu.pm/skills/great-ui
 
 Make every interface detail feel right.
 
-A faithful merge of [Better UI](<https://github.com/jakubkrehel/skills/tree/main/skills/better-ui>) and [Emil Design Engineering](<https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng>). It brings together surfaces, icons, and motion that feel right.
+One skill that combines [Better UI](<https://github.com/jakubkrehel/skills/tree/main/skills/better-ui>) and [Emil Kowalski’s v2 skills](<https://aiforui.dev/skills/changelog>). It covers surfaces, icons, motion, gestures, and the animations you already have.
 
 `npx skills add matthieu-pm/great-ui`
 
@@ -1560,7 +1560,7 @@ Change the values to see how the border radius adapts.
 
 ## Polish is a system, not a flourish.
 
-Great UI combines both source skills rather than selecting a few memorable tricks.
+Great UI carries the full source guides and opens only the ones your task needs.
 
 ### Surfaces
 
@@ -1638,15 +1638,15 @@ Removing the repeated entrance animation makes filtering immediate and keeps att
 
 ## Two perspectives. One working method.
 
-Better UI supplies exact recipes. Emil Design Engineering supplies the judgment for when and why to use them.
+Better UI supplies exact recipes. Emil’s v2 skills supply the judgment for when to use them, and when not to animate at all.
 
-01 **better-ui** — Exact values for surfaces, icons, and motion.
+01 **better-ui + better-motion** — Exact values for surfaces, icons, and motion.
 
-https://github.com/jakubkrehel/skills/tree/main/skills/better-ui
+https://github.com/jakubkrehel/skills
 
-02 **emil-design-eng** — Craft judgment, interaction purpose, and restraint.
+02 **emil-design-eng v2** — Motion judgment, gestures, and choreography.
 
-https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
+https://github.com/emilkowalski/skills
 
 `npx skills add matthieu-pm/great-ui`
 
